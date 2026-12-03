@@ -58,62 +58,62 @@ Installation consists of applying a patch in code and replacing DBC files on the
 
 - Stop servers (no need to stop database if only one server)
 
-```
-sudo service ac-worldserver stop
-sudo service ac-authserver stop
-```
+  ```
+  sudo service ac-worldserver stop
+  sudo service ac-authserver stop
+  ```
 
 - Apply patch to core (patch files located in "base mod" folder).
 
-```
-cd $AC_CODE_DIR && git apply highelf.patch
-```
+  ```
+  cd $AC_CODE_DIR && git apply highelf.patch
+  ```
 
 - Use the highelf branch of Playerbots (if you have Playerbots)
 
-**Option 1: you haven't checked out Playerbots yet.** Just check out the highelf branch of the forked repository.
+  **Option 1: you haven't checked out Playerbots yet.** Just check out the highelf branch of the forked repository.
 
-```
-cd $AC_CODE_DIR/modules/
-git clone -b highelf https://github.com/abracadaniel22/mod-playerbots.git 
-```
+  ```
+  cd $AC_CODE_DIR/modules/
+  git clone -b highelf https://github.com/abracadaniel22/mod-playerbots.git 
+  ```
 
-**Option 2: you have already checked out Playerbots from its github repo.** Just add the forked repository and switch to the highelf branch.
+  **Option 2: you have already checked out Playerbots from its github repo.** Just add the forked repository and switch to the highelf branch.
 
-```
-cd $AC_CODE_DIR/modules/mod-playerbots/
-git remote add highelf-remote https://github.com/abracadaniel22/mod-playerbots.git
-git fetch highelf-remote
-git switch -c highelf highelf-remote/highelf
-```
+  ```
+  cd $AC_CODE_DIR/modules/mod-playerbots/
+  git remote add highelf-remote https://github.com/abracadaniel22/mod-playerbots.git
+  git fetch highelf-remote
+  git switch -c highelf highelf-remote/highelf
+  ```
 
 - Recompile
 
-```
-cd $AC_CODE_DIR/build && \
-cmake ../ -DCMAKE_INSTALL_PREFIX=$AC_CODE_DIR/env/dist/ -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DWITH_WARNINGS=0 -DENABLE_EXTRA_LOGS=0 -DTOOLS_BUILD=all -DSCRIPTS=static -DMODULES=static && \
-make -j$(nproc --ignore=1) && \
-make install
-```
+  ```
+  cd $AC_CODE_DIR/build && \
+  cmake ../ -DCMAKE_INSTALL_PREFIX=$AC_CODE_DIR/env/dist/ -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DWITH_WARNINGS=0 -DENABLE_EXTRA_LOGS=0 -DTOOLS_BUILD=all -DSCRIPTS=static -DMODULES=static && \
+  make -j$(nproc --ignore=1) && \
+  make install
+  ```
 
 - Copy DBC files to the server and replace
 
-```
-cp -a "base mod/server/." $AC_CODE_DIR/build/data/dbc
-```
+  ```
+  cp -a "base mod/server/." $AC_CODE_DIR/build/data/dbc
+  ```
 
 - Run database updates in the database server:
 
-```
-sudo ./highelf_post_install.sh
-```
+  ```
+  sudo ./highelf_post_install.sh
+  ```
 
 - Start server
 
-```
-sudo service ac-authserver start
-sudo service ac-worldserver start
-```
+  ```
+  sudo service ac-authserver start
+  sudo service ac-worldserver start
+  ```
 
 ### Client installation
 
