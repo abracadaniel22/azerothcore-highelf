@@ -18,6 +18,7 @@ Anything extra or too intrusive should be added as optional features in the "ext
   - It shares the same starting zone, reputation, skills as the humans
   - High Elves can be any class except shaman or druid
 - Compatible with HD models
+- Compatible with Playerbots
 
 ### Extra features
 
@@ -68,10 +69,22 @@ sudo service ac-authserver stop
 cd $AC_CODE_DIR && git apply highelf.patch
 ```
 
-- Apply patch to playerbots (if you have playerbots)
+- Use the highelf branch of Playerbots (if you have Playerbots)
+
+**Option 1: you haven't checked out Playerbots yet.** Just check out the highelf branch of the forked repository.
 
 ```
-cd $AC_CODE_DIR/modules/mod-playerbots && git apply highelf_playerbots.patch
+cd $AC_CODE_DIR/modules/
+git clone -b highelf https://github.com/abracadaniel22/mod-playerbots.git 
+```
+
+**Option 2: you have already checked out Playerbots from its github repo.** Just add the forked repository and switch to the highelf branch.
+
+```
+cd $AC_CODE_DIR/modules/mod-playerbots/
+git remote add highelf-remote https://github.com/abracadaniel22/mod-playerbots.git
+git fetch highelf-remote
+git switch -c highelf highelf-remote/highelf
 ```
 
 - Recompile
