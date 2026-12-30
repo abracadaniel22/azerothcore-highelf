@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.mpq
+*.MPQ
+*.dbc
+build/
+receipts/
+
+*.blp
+
+*.exe
+
+*.dll
+
+*.dmp

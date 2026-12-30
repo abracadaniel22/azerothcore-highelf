@@ -1,0 +1,261 @@
+{
+  "description": "Silver Covenant and explicitly named High Elf NPCs; original Blood Elf-derived display slots only",
+  "slots": [
+    {
+      "CreatureID": 19000,
+      "Idx": 0,
+      "CreatureDisplayID": 18435
+    },
+    {
+      "CreatureID": 19000,
+      "Idx": 1,
+      "CreatureDisplayID": 18436
+    },
+    {
+      "CreatureID": 19000,
+      "Idx": 2,
+      "CreatureDisplayID": 18829
+    },
+    {
+      "CreatureID": 19000,
+      "Idx": 3,
+      "CreatureDisplayID": 18830
+    },
+    {
+      "CreatureID": 19076,
+      "Idx": 0,
+      "CreatureDisplayID": 18520
+    },
+    {
+      "CreatureID": 19076,
+      "Idx": 1,
+      "CreatureDisplayID": 18521
+    },
+    {
+      "CreatureID": 23765,
+      "Idx": 0,
+      "CreatureDisplayID": 21741
+    },
+    {
+      "CreatureID": 27747,
+      "Idx": 0,
+      "CreatureDisplayID": 24769
+    },
+    {
+      "CreatureID": 27752,
+      "Idx": 0,
+      "CreatureDisplayID": 24778
+    },
+    {
+      "CreatureID": 29254,
+      "Idx": 0,
+      "CreatureDisplayID": 26067
+    },
+    {
+      "CreatureID": 29254,
+      "Idx": 1,
+      "CreatureDisplayID": 26068
+    },
+    {
+      "CreatureID": 29254,
+      "Idx": 2,
+      "CreatureDisplayID": 26069
+    },
+    {
+      "CreatureID": 29254,
+      "Idx": 3,
+      "CreatureDisplayID": 26070
+    },
+    {
+      "CreatureID": 30238,
+      "Idx": 0,
+      "CreatureDisplayID": 26885
+    },
+    {
+      "CreatureID": 30238,
+      "Idx": 1,
+      "CreatureDisplayID": 26886
+    },
+    {
+      "CreatureID": 30238,
+      "Idx": 2,
+      "CreatureDisplayID": 26887
+    },
+    {
+      "CreatureID": 30238,
+      "Idx": 3,
+      "CreatureDisplayID": 26888
+    },
+    {
+      "CreatureID": 30263,
+      "Idx": 0,
+      "CreatureDisplayID": 26885
+    },
+    {
+      "CreatureID": 30263,
+      "Idx": 1,
+      "CreatureDisplayID": 26886
+    },
+    {
+      "CreatureID": 30263,
+      "Idx": 2,
+      "CreatureDisplayID": 26887
+    },
+    {
+      "CreatureID": 30263,
+      "Idx": 3,
+      "CreatureDisplayID": 26888
+    },
+    {
+      "CreatureID": 30266,
+      "Idx": 0,
+      "CreatureDisplayID": 26909
+    },
+    {
+      "CreatureID": 33643,
+      "Idx": 0,
+      "CreatureDisplayID": 28756
+    },
+    {
+      "CreatureID": 33643,
+      "Idx": 1,
+      "CreatureDisplayID": 28754
+    },
+    {
+      "CreatureID": 33643,
+      "Idx": 2,
+      "CreatureDisplayID": 28755
+    },
+    {
+      "CreatureID": 36656,
+      "Idx": 0,
+      "CreatureDisplayID": 28756
+    },
+    {
+      "CreatureID": 36656,
+      "Idx": 1,
+      "CreatureDisplayID": 28754
+    },
+    {
+      "CreatureID": 36656,
+      "Idx": 2,
+      "CreatureDisplayID": 28755
+    },
+    {
+      "CreatureID": 36774,
+      "Idx": 0,
+      "CreatureDisplayID": 30310
+    },
+    {
+      "CreatureID": 36774,
+      "Idx": 1,
+      "CreatureDisplayID": 30311
+    },
+    {
+      "CreatureID": 38013,
+      "Idx": 0,
+      "CreatureDisplayID": 30311
+    },
+    {
+      "CreatureID": 38014,
+      "Idx": 0,
+      "CreatureDisplayID": 30310
+    },
+    {
+      "CreatureID": 38048,
+      "Idx": 0,
+      "CreatureDisplayID": 30898
+    },
+    {
+      "CreatureID": 38048,
+      "Idx": 1,
+      "CreatureDisplayID": 30899
+    },
+    {
+      "CreatureID": 38048,
+      "Idx": 2,
+      "CreatureDisplayID": 30900
+    },
+    {
+      "CreatureID": 38048,
+      "Idx": 3,
+      "CreatureDisplayID": 30901
+    },
+    {
+      "CreatureID": 38200,
+      "Idx": 0,
+      "CreatureDisplayID": 30310
+    },
+    {
+      "CreatureID": 38200,
+      "Idx": 1,
+      "CreatureDisplayID": 30311
+    }
+  ],
+  "templates": [
+    {
+      "entry": 19000,
+      "name": "High Elf Ranger"
+    },
+    {
+      "entry": 19076,
+      "name": "High Elf Refugee"
+    },
+    {
+      "entry": 23765,
+      "name": "Sylvanas Windrunner (High Elf)"
+    },
+    {
+      "entry": 27747,
+      "name": "High Elf Mage-Priest"
+    },
+    {
+      "entry": 27752,
+      "name": "High Elf Sorceress"
+    },
+    {
+      "entry": 29254,
+      "name": "Silver Covenant Guardian Mage"
+    },
+    {
+      "entry": 30238,
+      "name": "Silver Covenant Scout"
+    },
+    {
+      "entry": 30263,
+      "name": "Silver Covenant Horseman"
+    },
+    {
+      "entry": 30266,
+      "name": "Injured Silver Covenant Scout"
+    },
+    {
+      "entry": 33643,
+      "name": "Silver Covenant Guardian"
+    },
+    {
+      "entry": 36656,
+      "name": "Silver Covenant Sentinel"
+    },
+    {
+      "entry": 36774,
+      "name": "Silver Covenant Agent"
+    },
+    {
+      "entry": 38013,
+      "name": "Silver Covenant Disguise (Female)"
+    },
+    {
+      "entry": 38014,
+      "name": "Silver Covenant Disguise (Male)"
+    },
+    {
+      "entry": 38048,
+      "name": "High Elf Pilgrim"
+    },
+    {
+      "entry": 38200,
+      "name": "Silver Covenant Agent"
+    }
+  ]
+}

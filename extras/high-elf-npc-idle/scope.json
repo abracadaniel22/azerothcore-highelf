@@ -1,0 +1,733 @@
+{
+  "description": "Curated WotLK High Elves using compatible modular Blood Elf models; legacy/unique source slots excluded",
+  "display_order": [
+    18435,
+    18436,
+    18520,
+    18521,
+    18829,
+    18830,
+    21741,
+    24769,
+    24778,
+    26067,
+    26068,
+    26069,
+    26070,
+    26885,
+    26886,
+    26887,
+    26888,
+    26909,
+    28754,
+    28755,
+    28756,
+    30310,
+    30311,
+    30898,
+    30899,
+    30900,
+    30901,
+    18086,
+    18100,
+    18106,
+    18146,
+    18711,
+    18910,
+    18931,
+    19801,
+    19803,
+    19804,
+    19807,
+    19808,
+    19809,
+    19810,
+    19811,
+    19812,
+    19813,
+    19814,
+    19816,
+    19824,
+    19826,
+    21016,
+    21017,
+    24359,
+    24365,
+    24552,
+    24553,
+    24554,
+    24941,
+    25604,
+    25607,
+    25622,
+    25882,
+    26911,
+    27524,
+    28222,
+    29475,
+    29477,
+    29483,
+    29893,
+    30260
+  ],
+  "slots": [
+    {
+      "CreatureDisplayID": 19826,
+      "CreatureID": 1156,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 18931,
+      "CreatureID": 1752,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 19809,
+      "CreatureID": 2691,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 19810,
+      "CreatureID": 2691,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 19813,
+      "CreatureID": 2692,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 19814,
+      "CreatureID": 2692,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 19807,
+      "CreatureID": 2693,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 19808,
+      "CreatureID": 2693,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 19811,
+      "CreatureID": 2694,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 19812,
+      "CreatureID": 2694,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 19801,
+      "CreatureID": 3339,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 19804,
+      "CreatureID": 4456,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 19803,
+      "CreatureID": 5498,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 19816,
+      "CreatureID": 8214,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 18910,
+      "CreatureID": 10304,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 19824,
+      "CreatureID": 10824,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 21016,
+      "CreatureID": 12322,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 21017,
+      "CreatureID": 12322,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 18100,
+      "CreatureID": 18390,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 18106,
+      "CreatureID": 18565,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 18086,
+      "CreatureID": 18704,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 18146,
+      "CreatureID": 18745,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 18435,
+      "CreatureID": 19000,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 18436,
+      "CreatureID": 19000,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 18829,
+      "CreatureID": 19000,
+      "Idx": 2
+    },
+    {
+      "CreatureDisplayID": 18830,
+      "CreatureID": 19000,
+      "Idx": 3
+    },
+    {
+      "CreatureDisplayID": 18520,
+      "CreatureID": 19076,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 18521,
+      "CreatureID": 19076,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 18711,
+      "CreatureID": 19296,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 21741,
+      "CreatureID": 23765,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 24359,
+      "CreatureID": 27158,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 24941,
+      "CreatureID": 27158,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 24365,
+      "CreatureID": 27164,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 24552,
+      "CreatureID": 27164,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 24553,
+      "CreatureID": 27164,
+      "Idx": 2
+    },
+    {
+      "CreatureDisplayID": 24554,
+      "CreatureID": 27164,
+      "Idx": 3
+    },
+    {
+      "CreatureDisplayID": 24769,
+      "CreatureID": 27747,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 24778,
+      "CreatureID": 27752,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 25604,
+      "CreatureID": 28686,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 25607,
+      "CreatureID": 28690,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 25622,
+      "CreatureID": 28706,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 25882,
+      "CreatureID": 29049,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 26067,
+      "CreatureID": 29254,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 26068,
+      "CreatureID": 29254,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 26069,
+      "CreatureID": 29254,
+      "Idx": 2
+    },
+    {
+      "CreatureDisplayID": 26070,
+      "CreatureID": 29254,
+      "Idx": 3
+    },
+    {
+      "CreatureDisplayID": 28222,
+      "CreatureID": 30115,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 26885,
+      "CreatureID": 30238,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 26886,
+      "CreatureID": 30238,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 26887,
+      "CreatureID": 30238,
+      "Idx": 2
+    },
+    {
+      "CreatureDisplayID": 26888,
+      "CreatureID": 30238,
+      "Idx": 3
+    },
+    {
+      "CreatureDisplayID": 26885,
+      "CreatureID": 30263,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 26886,
+      "CreatureID": 30263,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 26887,
+      "CreatureID": 30263,
+      "Idx": 2
+    },
+    {
+      "CreatureDisplayID": 26888,
+      "CreatureID": 30263,
+      "Idx": 3
+    },
+    {
+      "CreatureDisplayID": 26909,
+      "CreatureID": 30266,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 26911,
+      "CreatureID": 30271,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 27524,
+      "CreatureID": 31238,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 28756,
+      "CreatureID": 33643,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 28754,
+      "CreatureID": 33643,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 28755,
+      "CreatureID": 33643,
+      "Idx": 2
+    },
+    {
+      "CreatureDisplayID": 29475,
+      "CreatureID": 34880,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 29477,
+      "CreatureID": 34881,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 29483,
+      "CreatureID": 34912,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 29893,
+      "CreatureID": 35005,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 28754,
+      "CreatureID": 35604,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 30260,
+      "CreatureID": 36624,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 28756,
+      "CreatureID": 36656,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 28754,
+      "CreatureID": 36656,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 28755,
+      "CreatureID": 36656,
+      "Idx": 2
+    },
+    {
+      "CreatureDisplayID": 30310,
+      "CreatureID": 36774,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 30311,
+      "CreatureID": 36774,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 18146,
+      "CreatureID": 37765,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 30311,
+      "CreatureID": 38013,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 30310,
+      "CreatureID": 38014,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 30898,
+      "CreatureID": 38048,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 30899,
+      "CreatureID": 38048,
+      "Idx": 1
+    },
+    {
+      "CreatureDisplayID": 30900,
+      "CreatureID": 38048,
+      "Idx": 2
+    },
+    {
+      "CreatureDisplayID": 30901,
+      "CreatureID": 38048,
+      "Idx": 3
+    },
+    {
+      "CreatureDisplayID": 30310,
+      "CreatureID": 38200,
+      "Idx": 0
+    },
+    {
+      "CreatureDisplayID": 30311,
+      "CreatureID": 38200,
+      "Idx": 1
+    }
+  ],
+  "templates": [
+    {
+      "entry": 1156,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Vyrin_Swiftwind",
+      "name": "Vyrin Swiftwind"
+    },
+    {
+      "entry": 1752,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Caledra_Dawnbreeze",
+      "name": "Caledra Dawnbreeze"
+    },
+    {
+      "entry": 2691,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Message_to_the_Wildhammer",
+      "name": "Highvale Outrunner"
+    },
+    {
+      "entry": 2692,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Message_to_the_Wildhammer",
+      "name": "Highvale Scout"
+    },
+    {
+      "entry": 2693,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Message_to_the_Wildhammer",
+      "name": "Highvale Marksman"
+    },
+    {
+      "entry": 2694,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Message_to_the_Wildhammer",
+      "name": "Highvale Ranger"
+    },
+    {
+      "entry": 3339,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Thalo%27thas_Brightsun",
+      "name": "Captain Thalo'thas Brightsun"
+    },
+    {
+      "entry": 4456,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Fiora_Longears",
+      "name": "Fiora Longears"
+    },
+    {
+      "entry": 5498,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Elsharin",
+      "name": "Elsharin"
+    },
+    {
+      "entry": 8214,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Jalinde_Summerdrake",
+      "name": "Jalinde Summerdrake"
+    },
+    {
+      "entry": 10304,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Highborne",
+      "name": "Aurora Skycaller"
+    },
+    {
+      "entry": 10824,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Death-Hunter_Hawkspear",
+      "name": "Ranger Lord Hawkspear"
+    },
+    {
+      "entry": 12322,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Quel%27Lithien_Protector",
+      "name": "Quel'Lithien Protector"
+    },
+    {
+      "entry": 18390,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Ros%27eleth",
+      "name": "Ros'eleth"
+    },
+    {
+      "entry": 18565,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Theloria_Shadecloak",
+      "name": "Theloria Shadecloak"
+    },
+    {
+      "entry": 18704,
+      "identity_source": "https://warcraft.wiki.gg/wiki/High_Elf",
+      "name": "Taela Everstride"
+    },
+    {
+      "entry": 18745,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Captain_Auric_Sunchaser",
+      "name": "Captain Auric Sunchaser"
+    },
+    {
+      "entry": 19000,
+      "identity_source": "https://warcraft.wiki.gg/wiki/High_Elf_Ranger",
+      "name": "High Elf Ranger"
+    },
+    {
+      "entry": 19076,
+      "identity_source": "https://warcraft.wiki.gg/wiki/High_Elf_Refugee",
+      "name": "High Elf Refugee"
+    },
+    {
+      "entry": 19296,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Innkeeper_Biribi",
+      "name": "Innkeeper Biribi"
+    },
+    {
+      "entry": 23765,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Sylvanas_Windrunner_(High_Elf)",
+      "name": "Sylvanas Windrunner (High Elf)"
+    },
+    {
+      "entry": 27158,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Vas_the_Unstable",
+      "name": "Vas the Unstable"
+    },
+    {
+      "entry": 27164,
+      "identity_source": "https://warcraft.wiki.gg/wiki/7th_Legion_Battle_Mage",
+      "name": "7th Legion Battle Mage"
+    },
+    {
+      "entry": 27747,
+      "identity_source": "https://warcraft.wiki.gg/wiki/High_Elf_Mage-Priest",
+      "name": "High Elf Mage-Priest"
+    },
+    {
+      "entry": 27752,
+      "identity_source": "https://warcraft.wiki.gg/wiki/High_Elf_Sorceress",
+      "name": "High Elf Sorceress"
+    },
+    {
+      "entry": 28686,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Caliel_Brightwillow",
+      "name": "Caliel Brightwillow"
+    },
+    {
+      "entry": 28690,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Tassia_Whisperglen",
+      "name": "Tassia Whisperglen"
+    },
+    {
+      "entry": 28706,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Olisarra_the_Kind",
+      "name": "Olisarra the Kind"
+    },
+    {
+      "entry": 29049,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arille_Azuregaze",
+      "name": "Arille Azuregaze"
+    },
+    {
+      "entry": 29254,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Silver_Covenant_Guardian_Mage",
+      "name": "Silver Covenant Guardian Mage"
+    },
+    {
+      "entry": 30115,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Vereesa_Windrunner",
+      "name": "Vereesa Windrunner"
+    },
+    {
+      "entry": 30238,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Silver_Covenant_Scout",
+      "name": "Silver Covenant Scout"
+    },
+    {
+      "entry": 30263,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Silver_Covenant_Horseman",
+      "name": "Silver Covenant Horseman"
+    },
+    {
+      "entry": 30266,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Injured_Silver_Covenant_Scout",
+      "name": "Injured Silver Covenant Scout"
+    },
+    {
+      "entry": 30271,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Galendror_Whitewing",
+      "name": "Galendror Whitewing"
+    },
+    {
+      "entry": 31238,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Hira_Snowdawn",
+      "name": "Hira Snowdawn"
+    },
+    {
+      "entry": 33643,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Silver_Covenant_Guardian",
+      "name": "Silver Covenant Guardian"
+    },
+    {
+      "entry": 34880,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Narasi_Snowdawn",
+      "name": "Narasi Snowdawn"
+    },
+    {
+      "entry": 34881,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Hiren_Loresong",
+      "name": "Hiren Loresong"
+    },
+    {
+      "entry": 34912,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Savinia_Loresong",
+      "name": "Savinia Loresong"
+    },
+    {
+      "entry": 35005,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arelas_Brightstar",
+      "name": "Arelas Brightstar"
+    },
+    {
+      "entry": 35604,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arelas_Brightstar",
+      "name": "Arelas Brightstar"
+    },
+    {
+      "entry": 36624,
+      "identity_source": "https://warcraft.wiki.gg/wiki/The_Purification_of_Quel%27Delar_%28Alliance%29",
+      "name": "Caladis Brightspear"
+    },
+    {
+      "entry": 36656,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Silver_Covenant_Sentinel",
+      "name": "Silver Covenant Sentinel"
+    },
+    {
+      "entry": 36774,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Silver_Covenant_Agent",
+      "name": "Silver Covenant Agent"
+    },
+    {
+      "entry": 37765,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Captain_Auric_Sunchaser",
+      "name": "Captain Auric Sunchaser"
+    },
+    {
+      "entry": 38013,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Silver_Covenant_Disguise_(Female)",
+      "name": "Silver Covenant Disguise (Female)"
+    },
+    {
+      "entry": 38014,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Silver_Covenant_Disguise_(Male)",
+      "name": "Silver Covenant Disguise (Male)"
+    },
+    {
+      "entry": 38048,
+      "identity_source": "https://warcraft.wiki.gg/wiki/High_Elf_Pilgrim",
+      "name": "High Elf Pilgrim"
+    },
+    {
+      "entry": 38200,
+      "identity_source": "https://warcraft.wiki.gg/wiki/Silver_Covenant_Agent",
+      "name": "Silver Covenant Agent"
+    }
+  ],
+  "version": 2
+}
