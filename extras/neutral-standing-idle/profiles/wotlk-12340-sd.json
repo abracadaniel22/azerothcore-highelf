@@ -1,0 +1,19 @@
+{
+  "name": "wotlk-12340-sd",
+  "m2_version": 264,
+  "upstream_base_commit": "b32772ec58c57a0d1d4f4ad3c894ede9027cc029",
+  "models": {
+    "Male": {
+      "target_sha256": "9ecb63d46a6c1068fc35e3bae554102cd24d712e816d561867d4dffe48bd5aa4",
+      "donor_sha256": "7a952dcce6bf1f8e1adf065788676fc213ec1a631dc88316836c9b693e408185",
+      "bones": 151,
+      "standing_variants": 3
+    },
+    "Female": {
+      "target_sha256": "37c8e03e551e3020a74e249b8c7858c4c30a66a113f3733c615aac636280a5ed",
+      "donor_sha256": "33ca943dc11a49774bc57f1398a81ba6f813c6233770005cdcb1b1c33e14c1eb",
+      "bones": 162,
+      "standing_variants": 5
+    }
+  }
+}
