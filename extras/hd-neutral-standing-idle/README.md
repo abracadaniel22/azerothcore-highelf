@@ -6,6 +6,10 @@ Source release candidate for the **upstream High Elf + converted HD Blood Elf** 
 
 In-game HD comparison with male and female models in Silver Covenant and ranger armor. NPC model routing is a [separate optional extra](../high-elf-npc-idle/README.md).
 
+| Female comparison | Male comparison |
+|---|---|
+| ![Female HD elf stance comparison](docs/images/high-elf-hd-female-comparison.png) | ![Male HD elf stance comparison](docs/images/high-elf-hd-male-comparison.png) |
+
 The extra copies the installed HD models into independent High Elf paths, retargets all four same-gender HD Night Elf Stand variants, retains native Blood Elf face/jaw/ear motion, and reframes the type-0 unit-portrait camera for the new posture. The creation camera remains native. Meshes, proportions, skinning, equipment attachment bindings, and non-standing animations are preserved. Horde Blood Elves continue using their original files and display IDs.
 
 The HD profile calibrates collarbone, upper-arm, forearm and palm rest directions between the different meshes. The male neck gradually blends toward upright Blood Elf alignment (20% lower neck, 35% upper neck, 50% head) while preserving the neutral stance's joint translations. Hair-only bones are identified from all four LOD skins, excluding any bone used by other geosets. Native hairstyle bends and secondary movement are retained in the corrected head frame, including ponytail rest rotations; small tapered strand offsets provide clearance around the new body stance. Shared ear/face bones remain native. Bulky armor and individual hairstyles still require in-game review.
