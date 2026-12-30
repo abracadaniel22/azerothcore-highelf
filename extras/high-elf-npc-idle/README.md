@@ -6,6 +6,10 @@ The expanded [scope](scope.json) contains **50 creature templates, 81 display sl
 
 See [coverage and custom NPCs](COVERAGE.md) for the wider WotLK comparison, named omissions, and how to reuse the new display IDs for another NPC.
 
+![In-game HD comparison with male and female elves in Silver Covenant and ranger armor](../hd-neutral-standing-idle/docs/images/high-elf-hd-comparison.png)
+
+HD in-game comparison. This optional extra reuses the installed High Elf models while retaining each selected NPC's original appearance, outfit, voices, and behavior.
+
 ## Preserved behavior
 
 Copies original display records into new alias IDs, changing only their ID and model reference. NPC appearance/outfit records, sound/voice settings, scales, bounding radius, combat reach, gender links, and original display records are preserved. Existing High Elf model files supply the stance and portrait changes. No meshes, textures, model animations, equipment bindings, spawn positions, AI, factions, scripts, classes, quests, player appearance records, or character data are edited. No NPC player skins or transparent face-layer experiment is included.
