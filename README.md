@@ -25,6 +25,16 @@ Anything extra or too intrusive should be added as optional features in the "ext
 The "extras" directory contains optional features that can be installed on top of the base installation:
 - Compatibility patch to work with mod-individual-progression (thanks to Dasbadman)
 - Arcane Torrent spell for High Elf warriors (thanks to Dasbadman)
+- [Neutral standing idle](extras/neutral-standing-idle/README.md): optional male/female
+  standing-animation extra, preserving original Blood Elves and race gameplay
+  (SD models; source-only).
+- [HD standing idle and portraits](extras/hd-neutral-standing-idle/README.md): optional
+  HD-profile installer for both genders, with independent blue-eye/glow switches
+  (supported HD model pack; source-only).
+- [Optional High Elf NPC models](extras/high-elf-npc-idle/README.md): reviewed
+  compatible NPC display routing, preserving outfits, voices and behavior.
+- [Shared tooling](extras/shared-tools/README.md): required source helpers for these
+  extras; no SD/HD patch is installed by the shared package itself.
 
 ## Known limitations
 
