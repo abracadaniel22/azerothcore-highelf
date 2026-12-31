@@ -1,6 +1,6 @@
 # High Elf pale eyes (from NPCs) — SD
 
-Adds the softer blue/violet eyes used by High Elf NPCs to player face choices, with optional glow reduction. Use this when keeping the base animations. The [neutral idle pose package](../high-elf-neutral-idle-pose-sd/README.md) already includes these eyes and 40% glow.
+Adds the softer blue/violet eyes used by High Elf NPCs to player face choices, with optional glow reduction. Use this when keeping the base animations. The [neutral idle pose package](../high-elf-neutral-idle-pose-sd/README.md) already includes these eyes and reduced glow.
 
 ![SD High Elf faces](../docs/images/sd-player-faces.jpg)
 
