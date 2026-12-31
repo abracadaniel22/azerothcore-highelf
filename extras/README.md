@@ -1,13 +1,15 @@
 # High Elf visual extras
 
-Give High Elves a distinct silhouette with Night Elf standing animations, inspired by their Night Elf-based Vanilla models. The idle package includes pale NPC-style eyes and 40% blue glow. An eye-only package is available for users keeping the original idle.
+Changes the High Elf standing animation to the Night Elf's to separate them from the Blood Elves, inspired by their Vanilla Night Elf-based models. 
+Package adds optional set of skins for paler eyes and lower eye glow to resemble the high elf NPC skins (available as standalone as well)
 
-Install the [base High Elf race](../README.md#installation) first, then choose the extras matching your client's **SD or supported HD models**. These installers use your existing assets; they do not supply an HD model pack.
+Install the [base High Elf race](../README.md#installation) first, then choose the extras matching your client's **SD or supported HD models**. 
+These installers use your existing assets; they do not supply an HD model pack.
 
 | Extra | SD | HD |
 |---|---|---|
-| Neutral idle pose, both genders | [Install](high-elf-neutral-idle-pose-sd/README.md) | [Install](high-elf-neutral-idle-pose-hd/README.md) |
-| High Elf pale eyes from NPCs | [Install](high-elf-pale-eyes-sd/README.md) | [Install](high-elf-pale-eyes-hd/README.md) |
+| Neutral idle + eye update | [Install](high-elf-neutral-idle-pose-sd/README.md) | [Install](high-elf-neutral-idle-pose-hd/README.md) |
+| Eye-only update| [Install](high-elf-pale-eyes-sd/README.md) | [Install](high-elf-pale-eyes-hd/README.md) |
 
 | SD | HD |
 |---|---|
@@ -17,14 +19,12 @@ Install the [base High Elf race](../README.md#installation) first, then choose t
 
 ## Choose your setup
 
-- **Full idle package:** install the matching idle extra for the pose, both NPC eye sets and 40% blue glow.
-- **Players and NPCs:** the recommended idle commands include `--include-npcs` for the [149 reviewed NPC templates](shared-tools/npc-idle/README.md). Remove it for players only.
-- **Pale eyes only:** install the matching pale-eye extra; it keeps your current animations.
-- **Pose with original eyes:** add `--keep-base-appearance` to the idle check/build commands.
+- **Full idle package:** install the matching idle extra for the pose, both NPC eye sets, and reduced eye glow.
+- **Players and NPCs:** include `--include-npcs` to apply the idle pose change to applicable High Elf NPCs
+- **Pale eyes only:** install the matching pale-eye skin sets extra; no change to animations.
+- Choose SD or HD to match your client
 
-Choose SD or HD to match your client. The default idle package needs no separate eye installation.
-
-Keep [shared-tools/](shared-tools/README.md) beside your selected folders. Requirements are WoW 3.3.5a build 12340, Python 3.8+ and the supported model profiles. No classless module is required. Blood Elves and racial gameplay remain unchanged.
+Keep [shared-tools/](shared-tools/README.md) beside your selected folders. Requirements are WoW 3.3.5a build 12340, Python 3.8+ and the supported model profiles. Blood Elves and racial gameplay remain unchanged.
 
 ## Installation essentials
 
