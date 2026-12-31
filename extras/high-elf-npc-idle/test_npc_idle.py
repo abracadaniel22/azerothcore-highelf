@@ -36,12 +36,14 @@ class DisplayPreservation(unittest.TestCase):
 class ExpandedScope(unittest.TestCase):
     def test_initial_alias_ids_stay_stable(self):
         here=Path(__file__).resolve().parent
-        original=json.loads((here/'profiles/initial-scope.json').read_text(encoding='utf-8-sig'))
         expanded=json.loads((here/'scope.json').read_text(encoding='utf-8-sig'))
-        old=aliases_for_scope(original,60000)
         new=aliases_for_scope(expanded,60000)
-        self.assertEqual({k:new[k] for k in old},old)
-        self.assertTrue(set(old)<set(new))
+        for name in ('initial-scope.json','curated-50-scope.json'):
+            with self.subTest(previous_scope=name):
+                original=json.loads((here/'profiles'/name).read_text(encoding='utf-8-sig'))
+                old=aliases_for_scope(original,60000)
+                self.assertEqual({k:new[k] for k in old},old)
+                self.assertTrue(set(old)<set(new))
 
     def test_duplicate_or_missing_order_refused(self):
         for order in ([101,101],[],[102]):

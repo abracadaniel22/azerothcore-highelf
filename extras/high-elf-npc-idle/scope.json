@@ -1,5 +1,5 @@
 {
-  "description": "Curated WotLK High Elves using compatible modular Blood Elf models; legacy/unique source slots excluded",
+  "description": "Curated WotLK High Elves plus 99 identity-reviewed statically placed templates; only compatible High Elf slots, legacy/unique meshes and unplaced additions excluded",
   "display_order": [
     18435,
     18436,
@@ -68,7 +68,103 @@
     29477,
     29483,
     29893,
-    30260
+    30260,
+    17325,
+    17329,
+    17641,
+    18661,
+    18908,
+    19744,
+    19802,
+    19817,
+    19818,
+    19819,
+    19820,
+    19821,
+    19822,
+    19823,
+    19825,
+    19827,
+    19828,
+    19830,
+    19831,
+    19832,
+    19833,
+    19834,
+    19835,
+    19836,
+    19837,
+    20266,
+    20267,
+    21014,
+    21015,
+    21623,
+    22817,
+    24066,
+    24067,
+    24756,
+    25594,
+    25595,
+    25597,
+    25610,
+    25635,
+    25806,
+    25875,
+    25877,
+    25879,
+    25956,
+    25960,
+    26330,
+    26336,
+    26339,
+    26441,
+    26891,
+    26896,
+    26898,
+    26900,
+    26908,
+    27155,
+    27556,
+    27559,
+    27800,
+    27946,
+    27949,
+    27956,
+    28147,
+    28148,
+    28151,
+    28153,
+    28156,
+    28163,
+    28168,
+    28169,
+    28174,
+    28176,
+    28740,
+    28757,
+    28759,
+    28835,
+    28892,
+    28900,
+    28910,
+    28929,
+    28936,
+    28987,
+    28993,
+    29611,
+    29830,
+    29832,
+    29850,
+    29852,
+    29853,
+    29854,
+    29864,
+    29866,
+    29867,
+    29868,
+    29869,
+    29988,
+    30842
   ],
   "slots": [
     {
@@ -122,9 +218,34 @@
       "Idx": 1
     },
     {
+      "CreatureID": 2888,
+      "Idx": 0,
+      "CreatureDisplayID": 21015
+    },
+    {
       "CreatureDisplayID": 19801,
       "CreatureID": 3339,
       "Idx": 0
+    },
+    {
+      "CreatureID": 3727,
+      "Idx": 0,
+      "CreatureDisplayID": 21014
+    },
+    {
+      "CreatureID": 3728,
+      "Idx": 1,
+      "CreatureDisplayID": 19832
+    },
+    {
+      "CreatureID": 3730,
+      "Idx": 0,
+      "CreatureDisplayID": 19831
+    },
+    {
+      "CreatureID": 3730,
+      "Idx": 1,
+      "CreatureDisplayID": 19830
     },
     {
       "CreatureDisplayID": 19804,
@@ -132,14 +253,69 @@
       "Idx": 0
     },
     {
+      "CreatureID": 4834,
+      "Idx": 2,
+      "CreatureDisplayID": 19835
+    },
+    {
+      "CreatureID": 4834,
+      "Idx": 3,
+      "CreatureDisplayID": 19836
+    },
+    {
+      "CreatureID": 5184,
+      "Idx": 2,
+      "CreatureDisplayID": 19833
+    },
+    {
+      "CreatureID": 5184,
+      "Idx": 3,
+      "CreatureDisplayID": 19834
+    },
+    {
       "CreatureDisplayID": 19803,
       "CreatureID": 5498,
       "Idx": 0
     },
     {
+      "CreatureID": 7801,
+      "Idx": 0,
+      "CreatureDisplayID": 19837
+    },
+    {
       "CreatureDisplayID": 19816,
       "CreatureID": 8214,
       "Idx": 0
+    },
+    {
+      "CreatureID": 8563,
+      "Idx": 0,
+      "CreatureDisplayID": 19827
+    },
+    {
+      "CreatureID": 8563,
+      "Idx": 1,
+      "CreatureDisplayID": 19828
+    },
+    {
+      "CreatureID": 8564,
+      "Idx": 0,
+      "CreatureDisplayID": 19822
+    },
+    {
+      "CreatureID": 8564,
+      "Idx": 1,
+      "CreatureDisplayID": 19823
+    },
+    {
+      "CreatureID": 8565,
+      "Idx": 0,
+      "CreatureDisplayID": 19820
+    },
+    {
+      "CreatureID": 8565,
+      "Idx": 1,
+      "CreatureDisplayID": 19821
     },
     {
       "CreatureDisplayID": 18910,
@@ -152,6 +328,31 @@
       "Idx": 0
     },
     {
+      "CreatureID": 10976,
+      "Idx": 0,
+      "CreatureDisplayID": 19817
+    },
+    {
+      "CreatureID": 11704,
+      "Idx": 0,
+      "CreatureDisplayID": 19819
+    },
+    {
+      "CreatureID": 11705,
+      "Idx": 0,
+      "CreatureDisplayID": 19825
+    },
+    {
+      "CreatureID": 11706,
+      "Idx": 0,
+      "CreatureDisplayID": 18908
+    },
+    {
+      "CreatureID": 11707,
+      "Idx": 0,
+      "CreatureDisplayID": 19818
+    },
+    {
       "CreatureDisplayID": 21016,
       "CreatureID": 12322,
       "Idx": 0
@@ -160,6 +361,26 @@
       "CreatureDisplayID": 21017,
       "CreatureID": 12322,
       "Idx": 1
+    },
+    {
+      "CreatureID": 14348,
+      "Idx": 0,
+      "CreatureDisplayID": 19802
+    },
+    {
+      "CreatureID": 17922,
+      "Idx": 0,
+      "CreatureDisplayID": 17325
+    },
+    {
+      "CreatureID": 17928,
+      "Idx": 0,
+      "CreatureDisplayID": 17329
+    },
+    {
+      "CreatureID": 18253,
+      "Idx": 0,
+      "CreatureDisplayID": 17641
     },
     {
       "CreatureDisplayID": 18100,
@@ -212,14 +433,54 @@
       "Idx": 1
     },
     {
+      "CreatureID": 19217,
+      "Idx": 0,
+      "CreatureDisplayID": 18661
+    },
+    {
       "CreatureDisplayID": 18711,
       "CreatureID": 19296,
       "Idx": 0
     },
     {
+      "CreatureID": 20735,
+      "Idx": 0,
+      "CreatureDisplayID": 19744
+    },
+    {
+      "CreatureID": 21397,
+      "Idx": 0,
+      "CreatureDisplayID": 20266
+    },
+    {
+      "CreatureID": 21398,
+      "Idx": 0,
+      "CreatureDisplayID": 20267
+    },
+    {
+      "CreatureID": 23568,
+      "Idx": 0,
+      "CreatureDisplayID": 21623
+    },
+    {
       "CreatureDisplayID": 21741,
       "CreatureID": 23765,
       "Idx": 0
+    },
+    {
+      "CreatureID": 25011,
+      "Idx": 0,
+      "CreatureDisplayID": 22817
+    },
+    {
+      "CreatureID": 26731,
+      "Idx": 0,
+      "CreatureDisplayID": 24066
+    },
+    {
+      "CreatureID": 26832,
+      "Idx": 0,
+      "CreatureDisplayID": 24067
     },
     {
       "CreatureDisplayID": 24359,
@@ -252,6 +513,31 @@
       "Idx": 3
     },
     {
+      "CreatureID": 27695,
+      "Idx": 0,
+      "CreatureDisplayID": 24365
+    },
+    {
+      "CreatureID": 27695,
+      "Idx": 1,
+      "CreatureDisplayID": 24552
+    },
+    {
+      "CreatureID": 27695,
+      "Idx": 2,
+      "CreatureDisplayID": 24553
+    },
+    {
+      "CreatureID": 27695,
+      "Idx": 3,
+      "CreatureDisplayID": 24554
+    },
+    {
+      "CreatureID": 27703,
+      "Idx": 0,
+      "CreatureDisplayID": 24756
+    },
+    {
       "CreatureDisplayID": 24769,
       "CreatureID": 27747,
       "Idx": 0
@@ -260,6 +546,16 @@
       "CreatureDisplayID": 24778,
       "CreatureID": 27752,
       "Idx": 0
+    },
+    {
+      "CreatureID": 28674,
+      "Idx": 0,
+      "CreatureDisplayID": 25595
+    },
+    {
+      "CreatureID": 28676,
+      "Idx": 0,
+      "CreatureDisplayID": 25597
     },
     {
       "CreatureDisplayID": 25604,
@@ -272,14 +568,54 @@
       "Idx": 0
     },
     {
+      "CreatureID": 28693,
+      "Idx": 0,
+      "CreatureDisplayID": 25610
+    },
+    {
       "CreatureDisplayID": 25622,
       "CreatureID": 28706,
       "Idx": 0
     },
     {
+      "CreatureID": 28714,
+      "Idx": 0,
+      "CreatureDisplayID": 25635
+    },
+    {
+      "CreatureID": 28956,
+      "Idx": 0,
+      "CreatureDisplayID": 25806
+    },
+    {
+      "CreatureID": 28989,
+      "Idx": 0,
+      "CreatureDisplayID": 25875
+    },
+    {
+      "CreatureID": 28991,
+      "Idx": 0,
+      "CreatureDisplayID": 25877
+    },
+    {
+      "CreatureID": 28995,
+      "Idx": 0,
+      "CreatureDisplayID": 25594
+    },
+    {
       "CreatureDisplayID": 25882,
       "CreatureID": 29049,
       "Idx": 0
+    },
+    {
+      "CreatureID": 29158,
+      "Idx": 0,
+      "CreatureDisplayID": 25956
+    },
+    {
+      "CreatureID": 29161,
+      "Idx": 0,
+      "CreatureDisplayID": 25960
     },
     {
       "CreatureDisplayID": 26067,
@@ -300,6 +636,31 @@
       "CreatureDisplayID": 26070,
       "CreatureID": 29254,
       "Idx": 3
+    },
+    {
+      "CreatureID": 29491,
+      "Idx": 0,
+      "CreatureDisplayID": 25879
+    },
+    {
+      "CreatureID": 29505,
+      "Idx": 0,
+      "CreatureDisplayID": 26339
+    },
+    {
+      "CreatureID": 29508,
+      "Idx": 0,
+      "CreatureDisplayID": 26336
+    },
+    {
+      "CreatureID": 29548,
+      "Idx": 0,
+      "CreatureDisplayID": 26330
+    },
+    {
+      "CreatureID": 29715,
+      "Idx": 0,
+      "CreatureDisplayID": 26441
     },
     {
       "CreatureDisplayID": 28222,
@@ -325,6 +686,31 @@
       "CreatureDisplayID": 26888,
       "CreatureID": 30238,
       "Idx": 3
+    },
+    {
+      "CreatureID": 30241,
+      "Idx": 0,
+      "CreatureDisplayID": 26891
+    },
+    {
+      "CreatureID": 30244,
+      "Idx": 0,
+      "CreatureDisplayID": 26896
+    },
+    {
+      "CreatureID": 30255,
+      "Idx": 0,
+      "CreatureDisplayID": 26898
+    },
+    {
+      "CreatureID": 30257,
+      "Idx": 0,
+      "CreatureDisplayID": 26900
+    },
+    {
+      "CreatureID": 30261,
+      "Idx": 0,
+      "CreatureDisplayID": 26908
     },
     {
       "CreatureDisplayID": 26885,
@@ -357,9 +743,164 @@
       "Idx": 0
     },
     {
+      "CreatureID": 30566,
+      "Idx": 1,
+      "CreatureDisplayID": 27155
+    },
+    {
+      "CreatureID": 30867,
+      "Idx": 0,
+      "CreatureDisplayID": 24365
+    },
+    {
+      "CreatureID": 30867,
+      "Idx": 1,
+      "CreatureDisplayID": 24552
+    },
+    {
+      "CreatureID": 30867,
+      "Idx": 2,
+      "CreatureDisplayID": 24553
+    },
+    {
+      "CreatureID": 30867,
+      "Idx": 3,
+      "CreatureDisplayID": 24554
+    },
+    {
       "CreatureDisplayID": 27524,
       "CreatureID": 31238,
       "Idx": 0
+    },
+    {
+      "CreatureID": 31298,
+      "Idx": 0,
+      "CreatureDisplayID": 24365
+    },
+    {
+      "CreatureID": 31298,
+      "Idx": 1,
+      "CreatureDisplayID": 24552
+    },
+    {
+      "CreatureID": 31298,
+      "Idx": 2,
+      "CreatureDisplayID": 24553
+    },
+    {
+      "CreatureID": 31298,
+      "Idx": 3,
+      "CreatureDisplayID": 24554
+    },
+    {
+      "CreatureID": 31310,
+      "Idx": 0,
+      "CreatureDisplayID": 24365
+    },
+    {
+      "CreatureID": 31313,
+      "Idx": 0,
+      "CreatureDisplayID": 24554
+    },
+    {
+      "CreatureID": 31579,
+      "Idx": 0,
+      "CreatureDisplayID": 27559
+    },
+    {
+      "CreatureID": 31580,
+      "Idx": 0,
+      "CreatureDisplayID": 27556
+    },
+    {
+      "CreatureID": 32169,
+      "Idx": 0,
+      "CreatureDisplayID": 27800
+    },
+    {
+      "CreatureID": 32372,
+      "Idx": 0,
+      "CreatureDisplayID": 27946
+    },
+    {
+      "CreatureID": 32375,
+      "Idx": 0,
+      "CreatureDisplayID": 27949
+    },
+    {
+      "CreatureID": 32413,
+      "Idx": 0,
+      "CreatureDisplayID": 27956
+    },
+    {
+      "CreatureID": 32451,
+      "Idx": 0,
+      "CreatureDisplayID": 28151
+    },
+    {
+      "CreatureID": 32679,
+      "Idx": 0,
+      "CreatureDisplayID": 28147
+    },
+    {
+      "CreatureID": 32680,
+      "Idx": 0,
+      "CreatureDisplayID": 28148
+    },
+    {
+      "CreatureID": 32685,
+      "Idx": 0,
+      "CreatureDisplayID": 28153
+    },
+    {
+      "CreatureID": 32688,
+      "Idx": 0,
+      "CreatureDisplayID": 28156
+    },
+    {
+      "CreatureID": 32693,
+      "Idx": 0,
+      "CreatureDisplayID": 28163
+    },
+    {
+      "CreatureID": 32722,
+      "Idx": 0,
+      "CreatureDisplayID": 27949
+    },
+    {
+      "CreatureID": 32730,
+      "Idx": 0,
+      "CreatureDisplayID": 28168
+    },
+    {
+      "CreatureID": 32731,
+      "Idx": 0,
+      "CreatureDisplayID": 28169
+    },
+    {
+      "CreatureID": 32737,
+      "Idx": 0,
+      "CreatureDisplayID": 28174
+    },
+    {
+      "CreatureID": 32739,
+      "Idx": 0,
+      "CreatureDisplayID": 28176
+    },
+    {
+      "CreatureID": 33583,
+      "Idx": 0,
+      "CreatureDisplayID": 28900
+    },
+    {
+      "CreatureID": 33597,
+      "Idx": 0,
+      "CreatureDisplayID": 28910
+    },
+    {
+      "CreatureID": 33625,
+      "Idx": 0,
+      "CreatureDisplayID": 28757
     },
     {
       "CreatureDisplayID": 28756,
@@ -375,6 +916,51 @@
       "CreatureDisplayID": 28755,
       "CreatureID": 33643,
       "Idx": 2
+    },
+    {
+      "CreatureID": 33646,
+      "Idx": 0,
+      "CreatureDisplayID": 28740
+    },
+    {
+      "CreatureID": 33647,
+      "Idx": 0,
+      "CreatureDisplayID": 28759
+    },
+    {
+      "CreatureID": 33672,
+      "Idx": 3,
+      "CreatureDisplayID": 28936
+    },
+    {
+      "CreatureID": 33698,
+      "Idx": 2,
+      "CreatureDisplayID": 28929
+    },
+    {
+      "CreatureID": 33763,
+      "Idx": 0,
+      "CreatureDisplayID": 28835
+    },
+    {
+      "CreatureID": 33849,
+      "Idx": 0,
+      "CreatureDisplayID": 28892
+    },
+    {
+      "CreatureID": 33964,
+      "Idx": 0,
+      "CreatureDisplayID": 28987
+    },
+    {
+      "CreatureID": 33970,
+      "Idx": 0,
+      "CreatureDisplayID": 28993
+    },
+    {
+      "CreatureID": 34179,
+      "Idx": 2,
+      "CreatureDisplayID": 28929
     },
     {
       "CreatureDisplayID": 29475,
@@ -397,9 +983,79 @@
       "Idx": 0
     },
     {
+      "CreatureID": 35102,
+      "Idx": 0,
+      "CreatureDisplayID": 29611
+    },
+    {
+      "CreatureID": 35494,
+      "Idx": 0,
+      "CreatureDisplayID": 29832
+    },
+    {
+      "CreatureID": 35507,
+      "Idx": 0,
+      "CreatureDisplayID": 29830
+    },
+    {
+      "CreatureID": 35573,
+      "Idx": 0,
+      "CreatureDisplayID": 29850
+    },
+    {
+      "CreatureID": 35575,
+      "Idx": 0,
+      "CreatureDisplayID": 29853
+    },
+    {
+      "CreatureID": 35577,
+      "Idx": 0,
+      "CreatureDisplayID": 29854
+    },
+    {
+      "CreatureID": 35579,
+      "Idx": 0,
+      "CreatureDisplayID": 29852
+    },
+    {
+      "CreatureID": 35587,
+      "Idx": 2,
+      "CreatureDisplayID": 28929
+    },
+    {
+      "CreatureID": 35596,
+      "Idx": 0,
+      "CreatureDisplayID": 29864
+    },
+    {
+      "CreatureID": 35598,
+      "Idx": 0,
+      "CreatureDisplayID": 29866
+    },
+    {
+      "CreatureID": 35599,
+      "Idx": 0,
+      "CreatureDisplayID": 29867
+    },
+    {
+      "CreatureID": 35600,
+      "Idx": 0,
+      "CreatureDisplayID": 29868
+    },
+    {
+      "CreatureID": 35601,
+      "Idx": 0,
+      "CreatureDisplayID": 29869
+    },
+    {
       "CreatureDisplayID": 28754,
       "CreatureID": 35604,
       "Idx": 0
+    },
+    {
+      "CreatureID": 36101,
+      "Idx": 0,
+      "CreatureDisplayID": 29988
     },
     {
       "CreatureDisplayID": 30260,
@@ -422,6 +1078,11 @@
       "Idx": 2
     },
     {
+      "CreatureID": 36669,
+      "Idx": 0,
+      "CreatureDisplayID": 28755
+    },
+    {
       "CreatureDisplayID": 30310,
       "CreatureID": 36774,
       "Idx": 0
@@ -435,6 +1096,11 @@
       "CreatureDisplayID": 18146,
       "CreatureID": 37765,
       "Idx": 0
+    },
+    {
+      "CreatureID": 37942,
+      "Idx": 0,
+      "CreatureDisplayID": 30842
     },
     {
       "CreatureDisplayID": 30311,
@@ -509,9 +1175,29 @@
       "name": "Highvale Ranger"
     },
     {
+      "entry": 2888,
+      "name": "Garek",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Garek"
+    },
+    {
       "entry": 3339,
       "identity_source": "https://warcraft.wiki.gg/wiki/Thalo%27thas_Brightsun",
       "name": "Captain Thalo'thas Brightsun"
+    },
+    {
+      "entry": 3727,
+      "name": "Dark Strand Enforcer",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Dark_Strand_Enforcer"
+    },
+    {
+      "entry": 3728,
+      "name": "Dark Strand Adept",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Dark_Strand_Adept"
+    },
+    {
+      "entry": 3730,
+      "name": "Dark Strand Excavator",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Dark_Strand_Excavator"
     },
     {
       "entry": 4456,
@@ -519,14 +1205,44 @@
       "name": "Fiora Longears"
     },
     {
+      "entry": 4834,
+      "name": "Theramore Infiltrator",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Theramore_Infiltrator"
+    },
+    {
+      "entry": 5184,
+      "name": "Theramore Sentry",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Theramore_Sentry"
+    },
+    {
       "entry": 5498,
       "identity_source": "https://warcraft.wiki.gg/wiki/Elsharin",
       "name": "Elsharin"
     },
     {
+      "entry": 7801,
+      "name": "Gilveradin Sunchaser",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Gilveradin_Sunchaser"
+    },
+    {
       "entry": 8214,
       "identity_source": "https://warcraft.wiki.gg/wiki/Jalinde_Summerdrake",
       "name": "Jalinde Summerdrake"
+    },
+    {
+      "entry": 8563,
+      "name": "Woodsman",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Woodsman"
+    },
+    {
+      "entry": 8564,
+      "name": "Ranger",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Ranger_(NPC)"
+    },
+    {
+      "entry": 8565,
+      "name": "Pathstrider",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Pathstrider"
     },
     {
       "entry": 10304,
@@ -539,9 +1255,54 @@
       "name": "Ranger Lord Hawkspear"
     },
     {
+      "entry": 10976,
+      "name": "Jeziba",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Jeziba"
+    },
+    {
+      "entry": 11704,
+      "name": "Kriss Goldenlight",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Kriss_Goldenlight"
+    },
+    {
+      "entry": 11705,
+      "name": "Rayan Dawnrisen",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Rayan_Dawnrisen"
+    },
+    {
+      "entry": 11706,
+      "name": "Adon",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Adon"
+    },
+    {
+      "entry": 11707,
+      "name": "Joy Ar'nareth",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Joy_Ar'nareth"
+    },
+    {
       "entry": 12322,
       "identity_source": "https://warcraft.wiki.gg/wiki/Quel%27Lithien_Protector",
       "name": "Quel'Lithien Protector"
+    },
+    {
+      "entry": 14348,
+      "name": "Earthcaller Franzahl",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Earthcaller_Franzahl"
+    },
+    {
+      "entry": 17922,
+      "name": "Alliance Sorceress",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Alliance_Sorceress"
+    },
+    {
+      "entry": 17928,
+      "name": "Alliance Priest",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Alliance_Priest_(Hyjal_Summit)"
+    },
+    {
+      "entry": 18253,
+      "name": "Archmage Leryda",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Archmage_Leryda"
     },
     {
       "entry": 18390,
@@ -574,14 +1335,54 @@
       "name": "High Elf Refugee"
     },
     {
+      "entry": 19217,
+      "name": "Ravandwyr",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Ravandwyr"
+    },
+    {
       "entry": 19296,
       "identity_source": "https://warcraft.wiki.gg/wiki/Innkeeper_Biribi",
       "name": "Innkeeper Biribi"
     },
     {
+      "entry": 20735,
+      "name": "Archmage Lan'dalock",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Archmage_Lan'dalock"
+    },
+    {
+      "entry": 21397,
+      "name": "Aeman Brightsong",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Aeman_Brightsong"
+    },
+    {
+      "entry": 21398,
+      "name": "Theine Brightsong",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Theine_Brightsong"
+    },
+    {
+      "entry": 23568,
+      "name": "Captain Darill",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Captain_Darill"
+    },
+    {
       "entry": 23765,
       "identity_source": "https://warcraft.wiki.gg/wiki/Sylvanas_Windrunner_(High_Elf)",
       "name": "Sylvanas Windrunner (High Elf)"
+    },
+    {
+      "entry": 25011,
+      "name": "First Mate Wavesinger",
+      "identity_source": "https://warcraft.wiki.gg/wiki/First_Mate_Wavesinger"
+    },
+    {
+      "entry": 26731,
+      "name": "Grand Magus Telestra",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Grand_Magus_Telestra"
+    },
+    {
+      "entry": 26832,
+      "name": "Grand Magus Telestra",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Grand_Magus_Telestra"
     },
     {
       "entry": 27158,
@@ -594,6 +1395,16 @@
       "name": "7th Legion Battle Mage"
     },
     {
+      "entry": 27695,
+      "name": "Fordragon Battle Mage",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Fordragon_Battle_Mage"
+    },
+    {
+      "entry": 27703,
+      "name": "Ysuria",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Ysuria"
+    },
+    {
       "entry": 27747,
       "identity_source": "https://warcraft.wiki.gg/wiki/High_Elf_Mage-Priest",
       "name": "High Elf Mage-Priest"
@@ -602,6 +1413,16 @@
       "entry": 27752,
       "identity_source": "https://warcraft.wiki.gg/wiki/High_Elf_Sorceress",
       "name": "High Elf Sorceress"
+    },
+    {
+      "entry": 28674,
+      "name": "Aludane Whitecloud",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Aludane_Whitecloud"
+    },
+    {
+      "entry": 28676,
+      "name": "Teller Althiellis",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Teller_Althiellis"
     },
     {
       "entry": 28686,
@@ -614,9 +1435,39 @@
       "name": "Tassia Whisperglen"
     },
     {
+      "entry": 28693,
+      "name": "Enchanter Nalthanis",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Enchanter_Nalthanis"
+    },
+    {
       "entry": 28706,
       "identity_source": "https://warcraft.wiki.gg/wiki/Olisarra_the_Kind",
       "name": "Olisarra the Kind"
+    },
+    {
+      "entry": 28714,
+      "name": "Ildine Sorrowspear",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Ildine_Sorrowspear"
+    },
+    {
+      "entry": 28956,
+      "name": "Warcaster Fanoraithe",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Warcaster_Fanoraithe"
+    },
+    {
+      "entry": 28989,
+      "name": "Aemara",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Aemara"
+    },
+    {
+      "entry": 28991,
+      "name": "Valaden Silverblade",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Valaden_Silverblade"
+    },
+    {
+      "entry": 28995,
+      "name": "Paldesse",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Paldesse"
     },
     {
       "entry": 29049,
@@ -624,9 +1475,44 @@
       "name": "Arille Azuregaze"
     },
     {
+      "entry": 29158,
+      "name": "Magister Dath'omere",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Magister_Dath'omere"
+    },
+    {
+      "entry": 29161,
+      "name": "Magistrix Haelenai",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Magistrix_Haelenai"
+    },
+    {
       "entry": 29254,
       "identity_source": "https://warcraft.wiki.gg/wiki/Silver_Covenant_Guardian_Mage",
       "name": "Silver Covenant Guardian Mage"
+    },
+    {
+      "entry": 29491,
+      "name": "Karandonna",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Karandonna"
+    },
+    {
+      "entry": 29505,
+      "name": "Imindril Spearsong",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Imindril_Spearsong"
+    },
+    {
+      "entry": 29508,
+      "name": "Andellion",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Andellion"
+    },
+    {
+      "entry": 29548,
+      "name": "Aimee",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Aimee"
+    },
+    {
+      "entry": 29715,
+      "name": "Fialla Sweetberry",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Fialla_Sweetberry"
     },
     {
       "entry": 30115,
@@ -637,6 +1523,31 @@
       "entry": 30238,
       "identity_source": "https://warcraft.wiki.gg/wiki/Silver_Covenant_Scout",
       "name": "Silver Covenant Scout"
+    },
+    {
+      "entry": 30241,
+      "name": "Lanudal Silverhart",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Lanudal_Silverhart"
+    },
+    {
+      "entry": 30244,
+      "name": "Miura Brightweaver",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Miura_Brightweaver"
+    },
+    {
+      "entry": 30255,
+      "name": "Aniduria",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Aniduria"
+    },
+    {
+      "entry": 30257,
+      "name": "Scout Yribria",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Scout_Yribria"
+    },
+    {
+      "entry": 30261,
+      "name": "Scout Captain Daelin",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Scout_Captain_Daelin"
     },
     {
       "entry": 30263,
@@ -654,14 +1565,184 @@
       "name": "Galendror Whitewing"
     },
     {
+      "entry": 30566,
+      "name": "Strand of the Ancients Emissary",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Strand_of_the_Ancients_Emissary"
+    },
+    {
+      "entry": 30867,
+      "name": "Skybreaker Shield-Mage",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Skybreaker_Shield-Mage"
+    },
+    {
       "entry": 31238,
       "identity_source": "https://warcraft.wiki.gg/wiki/Hira_Snowdawn",
       "name": "Hira Snowdawn"
     },
     {
+      "entry": 31298,
+      "name": "(Wrathgate Alliance) Fordragon Battle-Mage",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Fordragon_Battle_Mage"
+    },
+    {
+      "entry": 31310,
+      "name": "Fleeing Alliance Soldier",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Fleeing_Alliance_Soldier"
+    },
+    {
+      "entry": 31313,
+      "name": "Fleeing Alliance Soldier",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Fleeing_Alliance_Soldier"
+    },
+    {
+      "entry": 31579,
+      "name": "Arcanist Adurin",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arcanist_Adurin"
+    },
+    {
+      "entry": 31580,
+      "name": "Arcanist Ivrenne",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arcanist_Ivrenne"
+    },
+    {
+      "entry": 32169,
+      "name": "Arcanist Braedin",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arcanist_Braedin"
+    },
+    {
+      "entry": 32372,
+      "name": "Warmage Ilsudria",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Warmage_Ilsudria"
+    },
+    {
+      "entry": 32375,
+      "name": "Warmage Yurias",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Warmage_Yurias"
+    },
+    {
+      "entry": 32413,
+      "name": "Isirami Fairwind",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Isirami_Fairwind"
+    },
+    {
+      "entry": 32451,
+      "name": "Dalaran Citizen",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Dalaran_Citizen"
+    },
+    {
+      "entry": 32679,
+      "name": "Darthalia Ebonscorch",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Darthalia_Ebonscorch"
+    },
+    {
+      "entry": 32680,
+      "name": "Fabioso the Fabulous",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Fabioso_the_Fabulous"
+    },
+    {
+      "entry": 32685,
+      "name": "Kitz Proudbreeze",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Kitz_Proudbreeze"
+    },
+    {
+      "entry": 32688,
+      "name": "Archmage Tenaj",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Archmage_Tenaj"
+    },
+    {
+      "entry": 32693,
+      "name": "Sabriana Sorrowgaze",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Sabriana_Sorrowgaze"
+    },
+    {
+      "entry": 32722,
+      "name": "Warmage Lukems",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Warmage_Lukems"
+    },
+    {
+      "entry": 32730,
+      "name": "Goldlilly Gleamingfell",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Goldlilly_Gleamingfell"
+    },
+    {
+      "entry": 32731,
+      "name": "Metopious Loreseeker",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Metopious_Loreseeker"
+    },
+    {
+      "entry": 32737,
+      "name": "Archmage John Nicholas",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Archmage_John_Nicholas"
+    },
+    {
+      "entry": 32739,
+      "name": "Baroness Zildjia",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Baroness_Zildjia"
+    },
+    {
+      "entry": 33583,
+      "name": "Fael Morningsong",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Fael_Morningsong"
+    },
+    {
+      "entry": 33597,
+      "name": "Liere Morningsong",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Liere_Morningsong"
+    },
+    {
+      "entry": 33625,
+      "name": "Arcanist Taelis",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arcanist_Taelis"
+    },
+    {
       "entry": 33643,
       "identity_source": "https://warcraft.wiki.gg/wiki/Silver_Covenant_Guardian",
       "name": "Silver Covenant Guardian"
+    },
+    {
+      "entry": 33646,
+      "name": "Avareth Swiftstrike",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Avareth_Swiftstrike"
+    },
+    {
+      "entry": 33647,
+      "name": "Scout Shalyndria",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Scout_Shalyndria"
+    },
+    {
+      "entry": 33672,
+      "name": "Kirin Tor Mage",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Kirin_Tor_Mage"
+    },
+    {
+      "entry": 33698,
+      "name": "Argent Peacekeeper",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Argent_Peacekeeper"
+    },
+    {
+      "entry": 33763,
+      "name": "Cellian Daybreak",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Cellian_Daybreak"
+    },
+    {
+      "entry": 33849,
+      "name": "Helidan Lightwing",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Helidan_Lightwing"
+    },
+    {
+      "entry": 33964,
+      "name": "Arcanist Firael",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arcanist_Firael"
+    },
+    {
+      "entry": 33970,
+      "name": "Caris Sunlance",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Caris_Sunlance"
+    },
+    {
+      "entry": 34179,
+      "name": "Argent Peacekeeper",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Argent_Peacekeeper"
     },
     {
       "entry": 34880,
@@ -684,9 +1765,79 @@
       "name": "Arelas Brightstar"
     },
     {
+      "entry": 35102,
+      "name": "Captain Elleane Wavecrest",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Captain_Elleane_Wavecrest"
+    },
+    {
+      "entry": 35494,
+      "name": "Arcanist Miluria",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arcanist_Miluria"
+    },
+    {
+      "entry": 35507,
+      "name": "Enchanter Isian",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Enchanter_Isian"
+    },
+    {
+      "entry": 35573,
+      "name": "Arcanist Asarina",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arcanist_Asarina"
+    },
+    {
+      "entry": 35575,
+      "name": "Champion Isimode",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Champion_Isimode"
+    },
+    {
+      "entry": 35577,
+      "name": "Valiant Laradia",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Valiant_Laradia"
+    },
+    {
+      "entry": 35579,
+      "name": "Aspirant Forudir",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Aspirant_Forudir"
+    },
+    {
+      "entry": 35587,
+      "name": "Argent Peacekeeper",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Argent_Peacekeeper"
+    },
+    {
+      "entry": 35596,
+      "name": "Arcanist Iramhir",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arcanist_Iramhir"
+    },
+    {
+      "entry": 35598,
+      "name": "Arcanist Paharin",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arcanist_Paharin"
+    },
+    {
+      "entry": 35599,
+      "name": "Arcanist Dulial",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arcanist_Dulial"
+    },
+    {
+      "entry": 35600,
+      "name": "Arcanist Laniria",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arcanist_Laniria"
+    },
+    {
+      "entry": 35601,
+      "name": "Arcanist Nazalia",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arcanist_Nazalia"
+    },
+    {
       "entry": 35604,
       "identity_source": "https://warcraft.wiki.gg/wiki/Arelas_Brightstar",
       "name": "Arelas Brightstar"
+    },
+    {
+      "entry": 36101,
+      "name": "Priestess Alorah",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Priestess_Alorah"
     },
     {
       "entry": 36624,
@@ -699,6 +1850,11 @@
       "name": "Silver Covenant Sentinel"
     },
     {
+      "entry": 36669,
+      "name": "Arcanist Tybalin",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arcanist_Tybalin"
+    },
+    {
       "entry": 36774,
       "identity_source": "https://warcraft.wiki.gg/wiki/Silver_Covenant_Agent",
       "name": "Silver Covenant Agent"
@@ -707,6 +1863,11 @@
       "entry": 37765,
       "identity_source": "https://warcraft.wiki.gg/wiki/Captain_Auric_Sunchaser",
       "name": "Captain Auric Sunchaser"
+    },
+    {
+      "entry": 37942,
+      "name": "Arcanist Uovril",
+      "identity_source": "https://warcraft.wiki.gg/wiki/Arcanist_Uovril"
     },
     {
       "entry": 38013,
@@ -729,5 +1890,5 @@
       "name": "Silver Covenant Agent"
     }
   ],
-  "version": 2
+  "version": 3
 }

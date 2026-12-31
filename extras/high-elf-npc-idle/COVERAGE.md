@@ -1,6 +1,6 @@
 # Coverage and creating custom High Elf NPCs
 
-The expanded scope covers 50 creature templates, 81 model slots, and 68 display aliases. It adds 34 confirmed compatible templates to the initial 16-template selection. It is not a conversion of every lore High Elf in WotLK. See the [roster with identity references](ROSTER.md) and [scope.json](scope.json) for exact entries. The original scope is retained in `profiles/initial-scope.json` for comparison.
+The scope covers **149 creature templates, 195 model slots, and 164 display aliases**. It retains the previous 50 templates and adds 99 confirmed compatible candidates with static placements in the local WotLK database. The 14 recommended candidates with no static placements remain outside this version. See the [roster with identity references](ROSTER.md) and [scope.json](scope.json). Prior scopes remain in `profiles/initial-scope.json` and `profiles/curated-50-scope.json`. This is not a conversion of every lore High Elf in WotLK.
 
 A read-only audit of the author's 3.3.5 world/client found 268 templates using modern reserved High Elf NPC palettes (including the selected 16), 18 using legacy fixed High Elf meshes, and two additional Silver Covenant name matches using other models (hippogryphs). The resulting 288 appearance/name candidates are not 288 confirmed High Elves: the same looks are used by dragons in humanoid form, undead, half-elves, test creatures, and others. Database creature templates have no definitive biological-race flag. A complete lore census requires individual review.
 

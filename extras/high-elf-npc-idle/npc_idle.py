@@ -9,6 +9,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent/'shared-tools'))
 from neutral_lib import native as bundle_tools
+from neutral_lib.appearance_bundle import add_sd_locale_mirror
 from neutral_lib.dbc import Dbc
 from neutral_lib.mpq import MPQArchive, write_archive
 
@@ -128,6 +129,7 @@ def build(args):
                     native_payloads={n:bundle_tools.digest(v) for n,v in payloads.items()},preserved_client_tables={},
                     client_inputs={},client_payloads={},manual_sql={n:bundle_tools.digest((args.output/n).read_bytes()) for n in ('install.sql','rollback.sql')},
                     npc_aliases=aliases,player_customization_changes=False)
+    add_sd_locale_mirror(args.output,manifest,args.client_data)
     bundle_tools.write_json(args.output/'manifest.json',manifest)
     print('Built NPC-only bundle: %d slots, %d aliases; no player customization changes.' % (len(scope['slots']),len(aliases)))
 
