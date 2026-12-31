@@ -1,6 +1,6 @@
 # Optional HD High Elf standing idle and portrait extra
 
-**Choose this for the supported HD model pack.** Includes both genders and portrait framing. For new installs, use default idle here and the [standalone HD appearance extra](../hd-appearance/README.md) only if eyes/glow changes are wanted. See the [selection and installation guide](../README.md).
+**Choose this for the supported HD model pack.** Includes both genders and portrait framing. For new installs, use default idle here and the [HD High Elf pale eyes extra](../hd-high-elf-pale-eyes/README.md) only if eyes/glow changes are wanted. See the [selection and installation guide](../README.md).
 
 Source release candidate for the **upstream High Elf + converted HD Blood Elf** baseline. Both genders are included. The accepted female right-arm refinement is included. See [release notes](RELEASE-NOTES.md) for scope, validation and known issues.
 
@@ -80,7 +80,7 @@ To opt into appearance changes, add either or both switches to check/build:
 
 ### Optional NPC eye choices (HD only)
 
-For appearance choices independent of animations, use the [standalone HD appearance extra](../hd-appearance/README.md). It works with the base animations or on top of default HD idle. The integrated flags below remain available; use one installation route, not both.
+For appearance choices independent of animations, use the [HD High Elf pale eyes extra](../hd-high-elf-pale-eyes/README.md). It works with the base animations or on top of default HD idle. The integrated flags below remain available; use one installation route, not both.
 
 Use `--npc-eye-sets` to give each gender twenty faces on each of the ten natural skin tones: the same ten facial features with two eye choices. The UI order is:
 
@@ -158,4 +158,4 @@ Before release, test both genders in-game: all standing variants and loop transi
 
 Source-only GPL-2.0-only, using the shared helper library and its [third-party notices](../shared-tools/THIRD_PARTY_NOTICES.md). The distribution contains code, fingerprints and documentation. Generated MPQs, M2/SKIN/ANIM files and DBCs contain game assets and are local build artifacts; do not put them into a source contribution or push them. No asset downloads, provider substitutions, executable edits, or source pushes are performed.
 
-Run source checks with `python -B -m unittest test_hd_idle -v`. Local integration checks additionally use `HIGH_ELF_HD_CLIENT_DATA`, `HIGH_ELF_HD_SERVER_DBC`, and `HIGH_ELF_HD_BUNDLES` (a JSON array of built bundle paths). Only a compact dependency fixture is created; no full client copy is needed. The [standalone appearance suite](../hd-appearance/README.md) owns the shared eye tests. Its opt-in accepted-eye regression uses `HIGH_ELF_HD_EYE_BUNDLE` and `HIGH_ELF_HD_ACCEPTED_EYES` to compare all 600 generated textures with a locally retained, accepted prototype archive; these reference assets are not distributed.
+Run source checks with `python -B -m unittest test_hd_idle -v`. Local integration checks additionally use `HIGH_ELF_HD_CLIENT_DATA`, `HIGH_ELF_HD_SERVER_DBC`, and `HIGH_ELF_HD_BUNDLES` (a JSON array of built bundle paths). Only a compact dependency fixture is created; no full client copy is needed. The [standalone appearance suite](../hd-high-elf-pale-eyes/README.md) owns the shared eye tests. Its opt-in accepted-eye regression uses `HIGH_ELF_HD_EYE_BUNDLE` and `HIGH_ELF_HD_ACCEPTED_EYES` to compare all 600 generated textures with a locally retained, accepted prototype archive; these reference assets are not distributed.

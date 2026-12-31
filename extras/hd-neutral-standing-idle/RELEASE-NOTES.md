@@ -15,7 +15,7 @@ Optional standing animations for male and female High Elves, installed after the
 
 Horde Blood Elf models remain unchanged. High Elf anatomy, attachment bindings, non-standing animation sequences, classes, starting zones, racials, and gameplay are preserved. The installer preserves the existing skin palette; the author's separate ten-skin configuration is not imposed on other installations.
 
-The eye/face options are also available as a [standalone HD appearance extra](../hd-appearance/README.md), independent of idle animations. Both entrypoints use the same shared appearance generator.
+The eye/face options are also available as a [HD High Elf pale eyes extra](../hd-high-elf-pale-eyes/README.md), independent of idle animations. Both entrypoints use the same shared appearance generator.
 
 ## Compatibility and installation
 

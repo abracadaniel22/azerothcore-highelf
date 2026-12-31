@@ -1,6 +1,6 @@
 # Neutral standing idle for High Elves (optional extra)
 
-**Choose this for original SD models.** Includes both genders and portrait framing; eye/glow changes are a [separate optional SD appearance extra](../sd-appearance/README.md). See the [selection and installation guide](../README.md) before combining modules.
+**Choose this for original SD models.** Includes both genders and portrait framing; eye/glow changes are a [SD High Elf pale eyes extra](../sd-high-elf-pale-eyes/README.md). See the [selection and installation guide](../README.md) before combining modules.
 
 Retargets the same-gender Night Elf **neutral Stand** motion onto independent
 male and female High Elf models. The original Blood Elf mesh, proportions,

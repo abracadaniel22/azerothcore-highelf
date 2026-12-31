@@ -34,8 +34,8 @@ The "extras" directory contains optional features that can be installed on top o
 - [HD standing idle and portraits](extras/hd-neutral-standing-idle/README.md): optional
   HD-profile installer for both genders; eye/glow changes are off by default
   (supported HD model pack; source-only).
-- [SD player appearance](extras/sd-appearance/README.md) and
-  [HD player appearance](extras/hd-appearance/README.md): separate optional
+- [SD High Elf pale eyes (from NPCs)](extras/sd-high-elf-pale-eyes/README.md) and
+  [HD High Elf pale eyes (from NPCs)](extras/hd-high-elf-pale-eyes/README.md): separate optional
   blue-eye filtering, two NPC-inspired eye sets and reduced glow. Idle is not required.
 - [Optional High Elf NPC models](extras/high-elf-npc-idle/README.md): reviewed
   compatible NPC display routing, preserving outfits, voices and behavior.

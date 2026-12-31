@@ -9,8 +9,8 @@ extras/
   shared-tools/
   neutral-standing-idle/       # choose SD
   hd-neutral-standing-idle/    # or choose HD
-  hd-appearance/              # optional HD eyes; works without idle
-  sd-appearance/              # optional SD eyes; choose the matching profile
+  hd-high-elf-pale-eyes/              # optional HD eyes; works without idle
+  sd-high-elf-pale-eyes/              # optional SD eyes; choose the matching profile
   high-elf-npc-idle/           # optional; SD/HD archive requirements apply
 ```
 

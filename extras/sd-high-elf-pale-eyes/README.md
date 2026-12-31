@@ -1,6 +1,6 @@
-# Optional SD High Elf appearance extra
+# High Elf pale eyes (from NPCs) — SD
 
-**SD eyes/glow only; idle is optional.** For supported HD assets, choose [HD appearance](../hd-appearance/README.md). See the [selection and installation guide](../README.md) for combinations and SQL requirements.
+**SD eyes/glow only; idle is optional.** For supported HD assets, choose [HD pale eyes](../hd-high-elf-pale-eyes/README.md). See the [selection and installation guide](../README.md) for combinations and SQL requirements.
 
 Adds NPC-style blue/violet eyes to the original SD High Elf player faces. This is independent of the [SD neutral idle](../neutral-standing-idle/README.md): original Blood Elf animations or an existing High Elf idle/portrait correction are preserved. No HD assets or classless gameplay module is required.
 
@@ -54,7 +54,7 @@ Default locale is enUS; use `--locale` / `--base-patch` for another supported la
 
 The eye-set build creates 800 isolated High Elf BLP files (upper/lower layers for both genders and banks) and adds 200 face records to both client and server appearance tables. Many upper layers remain exact copies because the painted eye lies in the lower face. Original palettized BLP2 headers, dimensions, mip layout and unedited colors remain intact.
 
-Eye choices alone require no SQL or new model routing. Optional glow reduction on the upstream shared-model baseline needs model isolation and generated display-metadata SQL, with installed bone animations/portrait records preserved; follow the shared [HD appearance installation explanation](../hd-appearance/README.md#requirements-and-model-isolation). Fresh-baseline SD glow isolation has not received in-game acceptance during this eye-texture pass. Prefer retaining the installed glow for the first test.
+Eye choices alone require no SQL or new model routing. Optional glow reduction on the upstream shared-model baseline needs model isolation and generated display-metadata SQL, with installed bone animations/portrait records preserved; follow the shared [HD appearance installation explanation](../hd-high-elf-pale-eyes/README.md#requirements-and-model-isolation). Fresh-baseline SD glow isolation has not received in-game acceptance during this eye-texture pass. Prefer retaining the installed glow for the first test.
 
 ## Install, verify and rollback
 

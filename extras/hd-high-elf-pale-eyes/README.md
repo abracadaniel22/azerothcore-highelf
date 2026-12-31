@@ -1,6 +1,6 @@
-# Optional HD High Elf appearance extra
+# High Elf pale eyes (from NPCs) — HD
 
-**HD eyes/glow only; idle is optional.** Use this with the supported HD assets. For SD, choose [SD appearance](../sd-appearance/README.md). See the [selection and installation guide](../README.md) for combinations and SQL requirements.
+**HD eyes/glow only; idle is optional.** Use this with the supported HD assets. For SD, choose [SD pale eyes](../sd-high-elf-pale-eyes/README.md). See the [selection and installation guide](../README.md) for combinations and SQL requirements.
 
 Custom player eye/face choices **without changing standing animations**. Works with the upstream High Elf + supported HD Blood Elf baseline, or on top of the default [HD neutral idle extra](../hd-neutral-standing-idle/README.md). The idle installer and Night Elf animation assets are not dependencies.
 
@@ -38,7 +38,7 @@ Whole-NPC fixed-face presets and the failed transparent face-layer experiment ar
 - WoW 3.3.5a build 12340 with upstream Alliance High Elves (race 12) already installed.
 - Supported converted HD Blood Elf models, pinned in the shared [HD model profile](../shared-tools/neutral_lib/hd_appearance/model-profile.json). Other HD revisions and SD models are unsupported. No executable changes are made.
 - NPC eye sets require the 302 original HD donor/face textures pinned in the shared [eye profile](../shared-tools/neutral_lib/hd_appearance/npc-eye-profile.json). These are read locally, not downloaded or included with the source.
-- Python 3.8+, standard library only. Keep `hd-appearance/` beside `shared-tools/` from the same source release. Neither idle installer's source is required.
+- Python 3.8+, standard library only. Keep `hd-high-elf-pale-eyes/` beside `shared-tools/` from the same source release. Neither idle installer's source is required.
 - Actual client `Data` and server `dbc` directories. Face options require matching client/server `CharSections.dbc` before building.
 - A global archive, normally `patch-z.mpq`, controlling High Elf routing. Its contents are merged, preserving unrelated files. Use `--locale` / `--base-patch` for another supported layout.
 
@@ -54,7 +54,7 @@ Run from this directory, replacing the example paths. For both eye sets and redu
 
 ```text
 python -B hd_appearance.py check --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --npc-eye-sets --eye-glow-factor 0.4
-python -B hd_appearance.py build --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --npc-eye-sets --eye-glow-factor 0.4 --output "D:/Work/high-elf-hd-appearance"
+python -B hd_appearance.py build --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --npc-eye-sets --eye-glow-factor 0.4 --output "D:/Work/high-elf-hd-pale-eyes"
 ```
 
 Omit `--eye-glow-factor` for unchanged glow. Use `--blue-eyes` instead of `--npc-eye-sets` for only the original blue-eyed faces.
@@ -67,14 +67,14 @@ Check/build leave installed files and databases untouched. Build into a new dire
 2. Install with a new receipt outside the bundle and installation directories:
 
 ```text
-python -B hd_appearance.py install --bundle "D:/Work/high-elf-hd-appearance" --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --receipt "D:/Backups/high-elf-hd-appearance" --confirm-stopped
+python -B hd_appearance.py install --bundle "D:/Work/high-elf-hd-pale-eyes" --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --receipt "D:/Backups/high-elf-hd-pale-eyes" --confirm-stopped
 ```
 
 3. **Only if the bundle contains `install.sql`:** keep the realm stopped and apply it to the correct world database. This is needed for reduced glow on the original shared-model baseline. See the shared [SQL instructions](../shared-tools/docs/SERVER-SQL.md).
 4. Verify files, then restart the realm and client:
 
 ```text
-python -B hd_appearance.py verify --bundle "D:/Work/high-elf-hd-appearance" --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc"
+python -B hd_appearance.py verify --bundle "D:/Work/high-elf-hd-pale-eyes" --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc"
 ```
 
 Every connecting client needs matching appearance data. Build separately against differently modified archives instead of overwriting unrelated files. Check both genders, all face banks, creation/barber selection, and Horde Blood Elves in game. File verification does not prove SQL completion or visual acceptance. Saved character appearances are not migrated.
@@ -92,7 +92,7 @@ An appearance-only glow installation isolates models and must be rolled back bef
 First return characters using faces 11–20 (stored indices 20–29) to faces 1–10 while the extra is installed. Otherwise the saved face refers to a removed record. Close clients and stop worldserver:
 
 ```text
-python -B hd_appearance.py rollback --receipt "D:/Backups/high-elf-hd-appearance" --confirm-stopped
+python -B hd_appearance.py rollback --receipt "D:/Backups/high-elf-hd-pale-eyes" --confirm-stopped
 ```
 
 If installation SQL was applied, apply that receipt's `rollback.sql` before restarting. No SQL step is needed when the bundle had none. Restore matching archives on all clients. Hash-guarded rollback restores preceding appearance/animations exactly and refuses later edits; undo later extras first. Keep receipts for interrupted-install recovery. See [recovery notes](../shared-tools/docs/ROLLBACK.md).

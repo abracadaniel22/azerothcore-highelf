@@ -9,7 +9,7 @@ Install and test the [base High Elf race](../README.md#installation) first: char
 | I want… | SD client | Supported HD client | Dependency |
 |---|---|---|---|
 | Neutral standing motion for both genders and unit-frame portrait framing | [SD idle](neutral-standing-idle/README.md) | [HD idle](hd-neutral-standing-idle/README.md) | Working base race and matching models |
-| Blue-eye filtering, two NPC-inspired eye sets and/or reduced glow, keeping my current animations | [SD appearance](sd-appearance/README.md) | [HD appearance](hd-appearance/README.md) | Idle is not required |
+| Blue-eye filtering, two NPC-inspired eye sets and/or reduced glow, keeping my current animations | [SD pale eyes](sd-high-elf-pale-eyes/README.md) | [HD pale eyes](hd-high-elf-pale-eyes/README.md) | Idle is not required |
 | Selected High Elf NPCs to use my installed High Elf stance, retaining outfits, voices and behavior | [NPC routing](high-elf-npc-idle/README.md) | [NPC routing](high-elf-npc-idle/README.md) | Compatible independent idle models already installed |
 | No visual changes | Keep the base mod | Keep the base mod | No extras |
 
