@@ -7,10 +7,10 @@ import sys
 
 HERE=Path(__file__).resolve().parent
 CASES=(('shared-tools',['discover','-s','tests','-v']),
-       ('sd-high-elf-neutral-idle-pose',['discover','-s','tests','-v']),
-       ('hd-high-elf-neutral-idle-pose',['test_hd_idle','-v']),
-       ('hd-high-elf-pale-eyes',['test_appearance','test_npc_eyes','-v']),
-       ('sd-high-elf-pale-eyes',['test_sd_appearance','-v']),
+       ('high-elf-neutral-idle-pose-sd',['discover','-s','tests','-v']),
+       ('high-elf-neutral-idle-pose-hd',['test_hd_idle','-v']),
+       ('high-elf-pale-eyes-hd',['test_appearance','test_npc_eyes','-v']),
+       ('high-elf-pale-eyes-sd',['test_sd_appearance','-v']),
        ('.',['discover','-s','tests','-v']))
 
 

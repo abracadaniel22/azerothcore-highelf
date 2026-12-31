@@ -1,8 +1,8 @@
 # High Elf pale eyes (from NPCs) — HD
 
-**HD eyes/glow only; idle is optional.** Use this with the supported HD assets. For SD, choose [SD pale eyes](../sd-high-elf-pale-eyes/README.md). See the [selection and installation guide](../README.md) for combinations and SQL requirements.
+**HD eyes/glow only; idle is optional.** Use this with the supported HD assets. For SD, choose [SD pale eyes](../high-elf-pale-eyes-sd/README.md). See the [selection and installation guide](../README.md) for combinations and SQL requirements.
 
-Custom player eye/face choices **without changing standing animations**. Works with the upstream High Elf + supported HD Blood Elf baseline, or on top of the default [HD neutral idle extra](../hd-high-elf-neutral-idle-pose/README.md). The idle installer and Night Elf animation assets are not dependencies.
+Custom player eye/face choices **without changing standing animations**. Works with the upstream High Elf + supported HD Blood Elf baseline, or on top of the default [HD neutral idle extra](../high-elf-neutral-idle-pose-hd/README.md). The idle installer and Night Elf animation assets are not dependencies.
 
 The unmodified baseline keeps its existing Blood Elf-derived skins and faces. This extra does not add whole NPC skins or force a ten-skin body palette. It changes only High Elf face selection, optional eye artwork, and optional blue glow. Horde Blood Elves, anatomy, hair, outfits, portraits, classes, starting zones, racials, languages and gameplay remain unchanged.
 
@@ -31,14 +31,14 @@ With NPC eye sets:
 
 Facial features repeat between banks; only the eyes differ. Male eye surrounds receive the accepted matching correction. Female native eyelids and surrounding face artwork are retained. Hue/sclera affects perceived brightness; glow opacity is one shared setting, not a separate per-face control. Pale/DK skin indices outside the ten natural tones are not converted. Existing body palette records are preserved.
 
-Whole-NPC fixed-face presets and the failed transparent face-layer experiment are excluded. NPC posing is selected through `--include-npcs` in the [idle installer](../hd-high-elf-neutral-idle-pose/README.md).
+Whole-NPC fixed-face presets and the failed transparent face-layer experiment are excluded. NPC posing is selected through `--include-npcs` in the [idle installer](../high-elf-neutral-idle-pose-hd/README.md).
 
 ## Requirements and model isolation
 
 - WoW 3.3.5a build 12340 with upstream Alliance High Elves (race 12) already installed.
 - Supported converted HD Blood Elf models, pinned in the shared [HD model profile](../shared-tools/neutral_lib/hd_appearance/model-profile.json). Other HD revisions and SD models are unsupported. No executable changes are made.
 - NPC eye sets require the 302 original HD donor/face textures pinned in the shared [eye profile](../shared-tools/neutral_lib/hd_appearance/npc-eye-profile.json). These are read locally, not downloaded or included with the source.
-- Python 3.8+, standard library only. Keep `hd-high-elf-pale-eyes/` beside `shared-tools/` from the same source release. Neither idle installer's source is required.
+- Python 3.8+, standard library only. Keep `high-elf-pale-eyes-hd/` beside `shared-tools/` from the same source release. Neither idle installer's source is required.
 - Actual client `Data` and server `dbc` directories. Face options require matching client/server `CharSections.dbc` before building.
 - A global archive, normally `patch-z.mpq`, controlling High Elf routing. Its contents are merged, preserving unrelated files. Use `--locale` / `--base-patch` for another supported layout.
 

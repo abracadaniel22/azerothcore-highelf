@@ -7,10 +7,10 @@ Keep this directory beside the selected extra:
 ```text
 extras/
   shared-tools/
-  sd-high-elf-neutral-idle-pose/  # choose SD
-  hd-high-elf-neutral-idle-pose/  # or choose HD
-  hd-high-elf-pale-eyes/          # optional HD eyes; works without idle
-  sd-high-elf-pale-eyes/          # optional SD eyes; choose the matching profile
+  high-elf-neutral-idle-pose-sd/  # choose SD
+  high-elf-neutral-idle-pose-hd/  # or choose HD
+  high-elf-pale-eyes-hd/          # optional HD eyes; works without idle
+  high-elf-pale-eyes-sd/          # optional SD eyes; choose the matching profile
 ```
 
 SD uses its own `sd_lib` transformations and profile. HD uses its own transformations and profile. Optional NPC routing lives in `neutral_lib/npc_idle.py` with the reviewed scope in `npc-idle/`. Both idle installers include it through `--include-npcs`; it is not a separate game patch or entrypoint.

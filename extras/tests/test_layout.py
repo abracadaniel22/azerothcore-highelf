@@ -12,10 +12,10 @@ EXTRAS=Path(__file__).resolve().parents[1]
 
 class ModuleLayoutTests(unittest.TestCase):
     def test_entrypoints_do_not_require_another_player_installer(self):
-        for module,entry in (('sd-high-elf-neutral-idle-pose','neutral_idle.py'),
-                             ('hd-high-elf-neutral-idle-pose','hd_idle.py'),
-                             ('hd-high-elf-pale-eyes','hd_appearance.py'),
-                             ('sd-high-elf-pale-eyes','sd_appearance.py')):
+        for module,entry in (('high-elf-neutral-idle-pose-sd','neutral_idle.py'),
+                             ('high-elf-neutral-idle-pose-hd','hd_idle.py'),
+                             ('high-elf-pale-eyes-hd','hd_appearance.py'),
+                             ('high-elf-pale-eyes-sd','sd_appearance.py')):
             with self.subTest(module=module), tempfile.TemporaryDirectory() as directory:
                 root=Path(directory)
                 for name in ('shared-tools',module):

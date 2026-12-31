@@ -15,13 +15,13 @@ Optional standing animations for male and female High Elves, installed after the
 
 Horde Blood Elf models remain unchanged. High Elf anatomy, attachment bindings, non-standing animation sequences, classes, starting zones, racials, and gameplay are preserved. The installer preserves the existing skin palette; the author's separate ten-skin configuration is not imposed on other installations.
 
-The eye/face options are also available as a [HD High Elf pale eyes extra](../hd-high-elf-pale-eyes/README.md), independent of idle animations. Both entrypoints use the same shared appearance generator.
+The eye/face options are also available as a [HD High Elf pale eyes extra](../high-elf-pale-eyes-hd/README.md), independent of idle animations. Both entrypoints use the same shared appearance generator.
 
 ## Compatibility and installation
 
 WoW 3.3.5a build 12340 only. HD model fingerprints must match `profile.json`; other HD packs and game versions are unsupported. The SD profile has its own independent fingerprints. Install the base race first. Choose exactly one idle profile for a particular client. Each module requires the sibling `shared-tools` directory. HD does not require the SD source or patch; the NPC installer also uses shared tools directly.
 
-Follow the [HD installation and rollback instructions](README.md) or the [SD instructions](../sd-high-elf-neutral-idle-pose/README.md). Build locally with Python 3.8+ and the standard library, close clients and stop the realm for installation, apply the generated world SQL, and retain the installation receipt and SQL rollback. No core rebuild or executable changes are performed. All connecting clients need matching appearance data.
+Follow the [HD installation and rollback instructions](README.md) or the [SD instructions](../high-elf-neutral-idle-pose-sd/README.md). Build locally with Python 3.8+ and the standard library, close clients and stop the realm for installation, apply the generated world SQL, and retain the installation receipt and SQL rollback. No core rebuild or executable changes are performed. All connecting clients need matching appearance data.
 
 ## Validation and limits
 

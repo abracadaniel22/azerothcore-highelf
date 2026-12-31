@@ -1,6 +1,6 @@
 # Optional NPC neutral idle
 
-NPC support is included in both [SD neutral idle](../../sd-high-elf-neutral-idle-pose/README.md) and [HD neutral idle](../../hd-high-elf-neutral-idle-pose/README.md). Add `--include-npcs` to check/build. Omit it for players only. There is no standalone NPC installer.
+NPC support is included in both [SD neutral idle](../../high-elf-neutral-idle-pose-sd/README.md) and [HD neutral idle](../../high-elf-neutral-idle-pose-hd/README.md). Add `--include-npcs` to check/build. Omit it for players only. There is no standalone NPC installer.
 
 | | |
 |---|---|
