@@ -2,7 +2,7 @@
 
 Adapts Night Elf standing animations to the High Elf race, giving both genders a distinct silhouette from Blood Elves. Inspired by Vanilla High Elves, which used modified Night Elf models and animations.
 
-Includes both blue/violet NPC iris sets on green-base face artwork, with the ordinary Blood Elf eye glow by default. High Elf anatomy, other animations and gameplay stay intact; Horde Blood Elves are unaffected.
+Includes both blue/violet NPC iris sets on green-base face artwork. High Elf anatomy, other animations and gameplay stay intact; Horde Blood Elves are unaffected.
 
 ![SD High Elves and Blood Elves](../docs/images/sd-blood-elf-comparison.jpg)
 
