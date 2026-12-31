@@ -17,10 +17,132 @@ from neutral_lib.m2 import Model
 from neutral_lib.preservation import verify_preservation
 from neutral_lib.mpq import MPQArchive, write_archive
 from neutral_lib import install as file_install
-from appearance import blue_faces
+from neutral_lib.hd_appearance.appearance import blue_faces
 from hd_models import globals_for
 from neutral_lib.portrait import rotate
-from rig_space import unit, sub, dot
+from rig_space import unit, sub, dot, descendant, arm_chain
+
+
+@unittest.skipUnless(os.environ.get('HIGH_ELF_HD_FEMALE_ARM_MODEL') and os.environ.get('HIGH_ELF_HD_FEMALE_ARM_BASELINE'),
+                     'Requires authorized relaxed-arm and accepted shoulder models')
+class LocalFemaleArmChecks(unittest.TestCase):
+    def test_arm_hang_preserves_shoulders_lengths_bend_and_all_other_model_bytes(self):
+        from hd_models import pose_frames,frame_point
+        from neutral_lib.m2 import inverse
+        before=Model(Path(os.environ['HIGH_ELF_HD_FEMALE_ARM_BASELINE']).read_bytes())
+        after=Model(Path(os.environ['HIGH_ELF_HD_FEMALE_ARM_MODEL']).read_bytes())
+        verify_preservation(before.data,after.data)
+        roots=[before.keys.index(k) for k in (0,1)]
+        allowed={i for bone in roots for i in range(before.bones+bone*88+48,before.bones+bone*88+56)}
+        self.assertEqual([i for i,(a,b) in enumerate(zip(before.data,after.data)) if a!=b and i not in allowed],[])
+        self.assertGreater(len(after.data),len(before.data))
+        chest=before.parents[before.keys.index(2)]
+        chains=[arm_chain(before,k,i) for k,i in ((0,13),(1,8))]
+        needed={chest}|{b for chain in chains for b in chain}
+        def length(v):return math.sqrt(dot(v,v))
+        def bend(a,b):return math.degrees(math.acos(max(-1.,min(1.,dot(unit(a),unit(b))))))
+        for variant,seq in after.standing.items():
+            for time in list(range(0,after.duration(seq),16))+[after.duration(seq)]:
+                old=pose_frames(before,seq,time,needed);new=pose_frames(after,seq,time,needed)
+                for side,(a,e,w) in enumerate(chains):
+                    op={b:frame_point(old[b],before.pivots[b]) for b in (a,e,w)}
+                    np={b:frame_point(new[b],after.pivots[b]) for b in (a,e,w)}
+                    self.assertLess(length(sub(op[a],np[a])),.00001)
+                    ou,ol=sub(op[e],op[a]),sub(op[w],op[e])
+                    nu,nl=sub(np[e],np[a]),sub(np[w],np[e])
+                    self.assertLess(abs(length(ou)-length(nu)),.00001)
+                    self.assertLess(abs(length(ol)-length(nl)),.00001)
+                    self.assertLess(abs(bend(ou,ol)-bend(nu,nl)),.01)
+                    for first,second in ((ou,nu),(ol,nl)):
+                        v=rotate(inverse(old[chest][0]),first);r=rotate(inverse(new[chest][0]),second)
+                        sign=1 if side==0 else -1
+                        old_angle=math.degrees(math.atan2(sign*v[1],-v[2]));new_angle=math.degrees(math.atan2(sign*r[1],-r[2]))
+                        reduction=(old_angle-new_angle+180)%360-180
+                        self.assertAlmostEqual(reduction,6.,delta=.05)
+
+
+@unittest.skipUnless(all(os.environ.get('HIGH_ELF_HD_FEMALE_SHOULDER_'+key)
+                        for key in ('MODEL','BASELINE','NATIVE','DONOR')),
+                     'Requires authorized female shoulder model, baseline and original HD pair')
+class LocalFemaleShoulderChecks(unittest.TestCase):
+    def test_forward_shoulders_preserve_lengths_other_bones_portraits_and_glow(self):
+        from hd_models import pose_frames,frame_point,globals_for
+        from neutral_lib.m2 import multiply,inverse
+        models={key:Model(Path(os.environ['HIGH_ELF_HD_FEMALE_SHOULDER_'+key]).read_bytes())
+                for key in ('MODEL','BASELINE','NATIVE','DONOR')}
+        after,before,native,donor=(models[k] for k in ('MODEL','BASELINE','NATIVE','DONOR'))
+        verify_preservation(before.data,after.data)
+        self.assertEqual(len(before.data),len(after.data))
+        roots={native.keys.index(k) for k in (2,3)}
+        arms={b for b in range(native.bone_count) if any(descendant(native,b,r) for r in roots)}
+        def payload(model,header,block,seq,size):
+            n,at=struct.unpack_from('<II',model.data,header+block)
+            if seq>=n:return (0,b'')
+            count,offset=struct.unpack_from('<II',model.data,at+seq*8)
+            return count,model.data[offset:offset+count*size]
+        for bone in range(native.bone_count):
+            if bone in arms:continue
+            for field,size in ((16,12),(36,8),(56,12)):
+                h=before.bones+bone*88+field
+                for seq in before.standing.values():
+                    for block,stride in ((4,4),(12,size)):
+                        self.assertEqual(payload(before,h,block,seq,stride),payload(after,h,block,seq,stride))
+        # The complete camera records, glow records and their standing samples stay exact.
+        n,camera=struct.unpack_from('<II',before.data,272)
+        self.assertEqual(before.data[camera:camera+n*100],after.data[camera:camera+n*100])
+        n,weights=struct.unpack_from('<II',before.data,88)
+        self.assertEqual(before.data[weights:weights+n*20],after.data[weights:weights+n*20])
+        for i in range(n):
+            for seq in before.standing.values():
+                for block,size in ((4,4),(12,2)):
+                    self.assertEqual(payload(before,weights+i*20,block,seq,size),payload(after,weights+i*20,block,seq,size))
+        chains=[]
+        for arm,shoulder,finger,pinky in ((0,2,13,15),(1,3,8,10)):
+            a,e,w=arm_chain(native,arm,finger);da,de,dw=arm_chain(donor,arm,finger)
+            chains.append((native.keys.index(shoulder),a,e,w,donor.keys.index(shoulder),da,de,dw,finger,pinky))
+        head=native.keys.index(6)
+        needed={head,native.parents[head],6,8,19,20}
+        needed.update(b for chain in chains for b in chain[:4])
+        needed.update(after.parents[c[0]] for c in chains)
+        donor_bones={b for c in chains for b in c[4:8]}
+        def distance(a,b):return math.sqrt(sum((x-y)**2 for x,y in zip(a,b)))
+        def angle(a,b):return math.degrees(math.acos(max(-1.,min(1.,dot(unit(a),unit(b))))))
+        for variant,seq in after.standing.items():
+            for time in list(range(0,after.duration(seq),33))+[after.duration(seq)]:
+                old_frames=pose_frames(before,seq,time,needed)
+                frames=pose_frames(after,seq,time,needed)
+                source=globals_for(donor,donor.standing[variant],time,donor_bones)
+                for key in (head,native.parents[head],6,8,19,20):
+                    self.assertLess(distance(frame_point(old_frames[key],before.pivots[key]),frame_point(frames[key],after.pivots[key])),.0001)
+                for side,(s,a,e,w,ds,da,de,dw,finger,pinky) in enumerate(chains):
+                    old={b:frame_point(old_frames[b],before.pivots[b]) for b in (s,a,e,w)}
+                    new={b:frame_point(frames[b],after.pivots[b]) for b in (s,a,e,w)}
+                    for first,last in ((s,a),(a,e),(e,w)):
+                        self.assertLess(abs(distance(old[first],old[last])-distance(new[first],new[last])),.0001)
+                    self.assertGreater(new[a][0]-old[a][0],.01)
+                    self.assertLess(new[a][0]-old[a][0],.06)
+                    self.assertGreater(abs(sum(x*y for x,y in zip(old_frames[w][0],frames[w][0]))),.99999)
+                    # Remove the intentional chest-relative shoulder sweep before
+                    # comparing the two calibrated anatomical planes.
+                    parent=after.parents[s];axis=rotate(frames[parent][0],(0.,0.,1.))
+                    theta=math.radians(18)*(-1 if side==0 else 1)
+                    swing=tuple(x*math.sin(theta/2) for x in axis)+(math.cos(theta/2),)
+                    shoulder=multiply(inverse(swing),frames[s][0])
+                    for q,dq,p,r,sp,sr in ((shoulder,source[ds],s,a,ds,da),
+                                             (frames[a][0],source[da],a,e,da,de),
+                                             (frames[e][0],source[de],e,w,de,dw)):
+                        self.assertLess(angle(rotate(q,sub(native.pivots[r],native.pivots[p])),
+                                              rotate(dq,sub(donor.pivots[sr],donor.pivots[sp]))),.05)
+                    palm=sub(native.pivots[native.keys.index(finger)],native.pivots[native.keys.index(pinky)])
+                    source_palm=sub(donor.pivots[donor.keys.index(finger)],donor.pivots[donor.keys.index(pinky)])
+                    for q,dq,primary,secondary,reference in (
+                            (shoulder,source[ds],sub(donor.pivots[da],donor.pivots[ds]),sub(native.pivots[e],native.pivots[a]),sub(donor.pivots[de],donor.pivots[da])),
+                            (frames[a][0],source[da],sub(donor.pivots[de],donor.pivots[da]),sub(native.pivots[w],native.pivots[e]),sub(donor.pivots[dw],donor.pivots[de])),
+                            (frames[e][0],source[de],sub(donor.pivots[dw],donor.pivots[de]),palm,source_palm)):
+                        axis=unit(rotate(dq,primary));actual=rotate(q,secondary);wanted=rotate(dq,reference)
+                        actual=sub(actual,tuple(dot(actual,axis)*v for v in axis))
+                        wanted=sub(wanted,tuple(dot(wanted,axis)*v for v in axis))
+                        self.assertLess(angle(actual,wanted),.05)
 
 
 @unittest.skipUnless(os.environ.get('HIGH_ELF_HD_FEMALE_MODEL') and os.environ.get('HIGH_ELF_HD_FEMALE_BASELINE'),
@@ -106,10 +228,21 @@ class LocalHairMotionChecks(unittest.TestCase):
 
 
 class SourceChecks(unittest.TestCase):
+    def test_arm_relaxation_noop_and_invalid_angle(self):
+        from female_arms import settle_female_arms
+        self.assertEqual(settle_female_arms(b'unchanged',0)[0],b'unchanged')
+        for angle in (-1,13):
+            with self.assertRaises(ValueError):settle_female_arms(b'unsupported',angle)
+
     def test_unknown_rig_rejected_before_parsing(self):
         from hd_models import transform
         with self.assertRaisesRegex(ValueError, 'fingerprints'):
             transform(b'unsupported model', b'unsupported donor', 'Male')
+
+    def test_right_arm_reference_rejects_unsupported_assets(self):
+        from female_arms import correct_female_right_arm
+        with self.assertRaisesRegex(ValueError,'fingerprints'):
+            correct_female_right_arm(b'current',b'unsupported',b'unsupported',{})
 
     def test_blue_faces_preserve_other_races_and_existing_rows(self):
         rows = [struct.pack('<10I', i + 1, race, sex, 1, 0, 0, 0, flags, 0, 0)
@@ -159,10 +292,22 @@ class LocalBundleChecks(unittest.TestCase):
                                 desired = globals_for(donor, plan['donor_sequence'], time,
                                     [a[k] for a in report['arm_rest_calibration'] for k in ('donor_upper','donor_elbow')])
                                 for arm in report['arm_rest_calibration']:
+                                    # The approved right-arm pose intentionally differs
+                                    # from the Night Elf donor; the accepted-model
+                                    # regression below verifies that side independently.
+                                    if arm['arm_key']==1 and report.get('female_right_arm'):
+                                        continue
                                     for a,b,sa,sb in [(arm['upper'],arm['elbow'],arm['donor_upper'],arm['donor_elbow']),
                                                       (arm['elbow'],arm['wrist'],arm['donor_elbow'],arm['donor_wrist'])]:
                                         first=unit(rotate(actual[a],sub(model.pivots[b],model.pivots[a])))
                                         second=unit(rotate(desired[sa],sub(donor.pivots[sb],donor.pivots[sa])))
+                                        relaxation=report.get('female_arm_settling',{}).get('degrees',0)
+                                        if relaxation:
+                                            chest=model.parents[model.keys.index(2)]
+                                            axis=rotate(actual[chest],(1.,0.,0.))
+                                            angle=math.radians(relaxation)*(-1 if arm['arm_key']==0 else 1)
+                                            delta=tuple(v*math.sin(angle/2) for v in axis)+(math.cos(angle/2),)
+                                            second=rotate(delta,second)
                                         self.assertLess(math.degrees(math.acos(max(-1,min(1,dot(first,second))))),0.05)
                         for bone in report['dedicated_hair_bones']:
                             drape = report.get('long_hair_drape')
@@ -229,6 +374,27 @@ class LocalBundleChecks(unittest.TestCase):
                     for row in manifest['files']:
                         if row['area'] == 'server':
                             self.assertEqual(digest((server / row['target']).read_bytes()), row['before'])
+
+
+@unittest.skipUnless(os.environ.get('HIGH_ELF_HD_RIGHT_ARM_CASE'),
+                     'Requires local accepted right-arm fixture paths')
+class AcceptedRightArmChecks(unittest.TestCase):
+    def test_reproduces_accepted_model_and_preserves_opposite_arm(self):
+        from female_arms import correct_female_right_arm
+        case=json.loads(Path(os.environ['HIGH_ELF_HD_RIGHT_ARM_CASE']).read_text(encoding='utf8'))
+        native=Path(case['native']).read_bytes()
+        skins={str(i):Path(path).read_bytes() for i,path in enumerate(case['skins'])}
+        baseline=Path(case['baseline']).read_bytes()
+        actual,report=correct_female_right_arm(baseline,native,Path(case['donor']).read_bytes(),skins)
+        self.assertEqual(actual,Path(case['accepted']).read_bytes())
+        self.assertEqual(digest(actual),'07c526ca65d1308421ff7c4ab87ecff678a849c5412e5dcae8d41885bc91019e')
+        before=Model(baseline)
+        allowed={i for bone in arm_chain(before,1,8)[:2]
+                 for i in range(before.bones+bone*88+48,before.bones+bone*88+56)}
+        self.assertFalse(any(a!=b and i not in allowed for i,(a,b) in enumerate(zip(baseline,actual))))
+        self.assertTrue(report['current_shoulders_and_left_arm_preserved'])
+        self.assertLess(report['maximum_limb_length_change'],.0001)
+        self.assertEqual(report['standing_variants_checked'],4)
 
 
 if __name__ == '__main__':

@@ -85,8 +85,8 @@ def frame_point(frame, point):
     return tuple(a+b for a,b in zip(rotate(q, point), t))
 
 
-def transform(native, donor_data, gender, skins=None):
-    profile = json.loads(PROFILE.read_text())['models'][gender]
+def transform(native, donor_data, gender, skins=None, profile=None):
+    profile = json.loads(PROFILE.read_text())['models'][gender] if profile is None else profile
     if digest(native) != profile['target_sha256'] or digest(donor_data) != profile['donor_sha256']:
         raise ValueError('Unsupported HD ' + gender + ' model pair; profile fingerprints differ')
     old, source = Model(native), Model(donor_data)
@@ -98,7 +98,18 @@ def transform(native, donor_data, gender, skins=None):
             if struct.unpack_from('<H', native, at + 62)[0] in old.standing.values():
                 raise ValueError('Non-standing alias depends on a replaced Stand clip')
     body, ratio = mapping(old, source, profile)
-    calibrations, arm_report = calibrate_arms(old, source, body)
+    calibrations, arm_report = calibrate_arms(old, source, body,anatomical_planes=gender=='Female')
+    baseline_arm_calibrations=calibrate_arms(old,source,body)[0] if gender=='Female' else calibrations
+    shoulder_fraction=profile.get('shoulder_plane_fraction',1.)
+    if not 0<=shoulder_fraction<=1:
+        raise ValueError('Shoulder plane fraction must be between zero and one')
+    if gender=='Female' and shoulder_fraction!=1:
+        for key in (2,3):
+            bone=old.keys.index(key)
+            calibrations[bone]=interpolate(baseline_arm_calibrations[bone],calibrations[bone],shoulder_fraction)
+    shoulder_sweep=profile.get('shoulder_protraction_degrees',0.) if gender=='Female' else 0.
+    if not 0<=shoulder_sweep<=30:
+        raise ValueError('Female shoulder protraction must be between zero and thirty degrees')
     hair = dedicated_hair_bones(native, skins, old)
     # The male's three neck/head joints sit above the shoulder-bearing chest.
     # Gradually blend the donor neck toward native alignment. Do not force
@@ -171,12 +182,27 @@ def transform(native, donor_data, gender, skins=None):
                     rotation = desired[body[bone]]
                     if bone in calibrations:
                         rotation = multiply(rotation, calibrations[bone])
+                    if shoulder_sweep and old.keys[bone] in (2,3):
+                        # Swing the collarbone forward in the chest frame. The
+                        # arm's absolute directions remain calibrated below,
+                        # so lengths and elbow bends are not stretched.
+                        angle=math.radians(shoulder_sweep)*(-1 if old.keys[bone]==2 else 1)
+                        axis=rotate(parent_rotation,(0.,0.,1.))
+                        swing=tuple(x*math.sin(angle/2) for x in axis)+(math.cos(angle/2),)
+                        rotation=multiply(swing,rotation)
                     actual[bone] = rotation
                     local = multiply(inverse(parent_rotation), rotation)
                     translation = tuple(v * ratio for v in source.sample(body[bone], 16, donor_seq, time))
                     if bone in calibrations:
                         source_parent = source.parents[body[bone]]
                         world_translation = rotate(desired.get(source_parent, IDENTITY), translation)
+                        if gender=='Female' and parent in body and old.keys[parent] in (2,3):
+                            # Carry the upper-arm's animated shoulder offset
+                            # with the changed collarbone frame as one vector;
+                            # otherwise protraction changes clavicle reach.
+                            original_parent=multiply(desired[body[parent]],baseline_arm_calibrations[parent])
+                            delta=multiply(parent_rotation,inverse(original_parent))
+                            world_translation=rotate(delta,world_translation)
                         translation = rotate(inverse(parent_rotation), world_translation)
                     sampled[bone][16].append(struct.pack('<3f', *translation))
                     sampled[bone][36].append(pack_quaternion(local))
@@ -293,6 +319,7 @@ def transform(native, donor_data, gender, skins=None):
     preservation = verify_preservation(native, changed)
     return changed, dict(gender=gender, body_map=body, standing=plans,
                          arm_rest_calibration=arm_report, dedicated_hair_bones=sorted(hair),
+                         female_shoulder_protraction_degrees=shoulder_sweep,
                          hair_motion='complete native hairstyle rest rotations and secondary motion',
                          native_male_neck_bones=sorted(neck),
                          male_neck_native_blend=neck_blend,

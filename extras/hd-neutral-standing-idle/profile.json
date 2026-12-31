@@ -78,6 +78,13 @@
         "42": 42,
         "44": 48,
         "49": 47
+      },
+      "shoulder_protraction_degrees": 18.0,
+      "arm_adduction_degrees": 6.0,
+      "right_arm_reference": {
+        "shoulder_protraction_degrees": 14.0,
+        "shoulder_plane_fraction": 0.25,
+        "arm_slant_degrees": 6.0
       }
     }
   }

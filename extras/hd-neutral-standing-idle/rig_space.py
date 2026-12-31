@@ -33,6 +33,18 @@ def align(a, b):
     return normalized((*cross(a, b), 1 + value))
 
 
+def align_plane(primary, secondary, source_primary, source_secondary):
+    """Align both the bone direction and its anatomical plane about that axis."""
+    rotation=align(primary,source_primary)
+    axis=unit(source_primary)
+    side=rotate(rotation,secondary)
+    side=unit(sub(side,tuple(dot(side,axis)*x for x in axis)))
+    desired=unit(sub(source_secondary,tuple(dot(source_secondary,axis)*x for x in axis)))
+    roll=math.atan2(dot(axis,cross(side,desired)),dot(side,desired))
+    twist=tuple(x*math.sin(roll/2) for x in axis)+(math.cos(roll/2),)
+    return multiply(twist,rotation),math.degrees(roll)
+
+
 def descendant(model, bone, ancestor):
     while bone >= 0:
         if bone == ancestor:
@@ -50,7 +62,7 @@ def arm_chain(model, arm_key, finger_key):
     return arm, elbow, wrist
 
 
-def calibrate_arms(target, donor, body):
+def calibrate_arms(target, donor, body, anatomical_planes=False):
     calibrations, report = {}, []
     for arm_key, shoulder_key, index_key, middle_key, pinky_key in (
             (0, 2, 13, 14, 15), (1, 3, 8, 9, 10)):
@@ -72,6 +84,25 @@ def calibrate_arms(target, donor, body):
         hand = multiply(tuple(x*math.sin(roll/2) for x in source_forward)+(math.cos(roll/2),), hand)
         calibrations[shoulder] = align(sub(target.pivots[arm], target.pivots[shoulder]),
             sub(donor.pivots[source_arm], donor.pivots[source_shoulder]))
+        shoulder_roll=upper_roll=forearm_roll=0.
+        if anatomical_planes:
+            # Match the collarbone's down-arm plane as well as its direction.
+            # A direction-only shortest arc leaves female shoulders rolled back.
+            calibrations[shoulder],shoulder_roll=align_plane(
+                sub(target.pivots[arm],target.pivots[shoulder]),
+                sub(target.pivots[elbow],target.pivots[arm]),
+                sub(donor.pivots[source_arm],donor.pivots[source_shoulder]),
+                sub(donor.pivots[source_elbow],donor.pivots[source_arm]))
+            upper,upper_roll=align_plane(
+                sub(target.pivots[elbow],target.pivots[arm]),
+                sub(target.pivots[wrist],target.pivots[elbow]),
+                sub(donor.pivots[source_elbow],donor.pivots[source_arm]),
+                sub(donor.pivots[source_wrist],donor.pivots[source_elbow]))
+            lower,forearm_roll=align_plane(
+                sub(target.pivots[wrist],target.pivots[elbow]),
+                sub(target.pivots[target.keys.index(index_key)],target.pivots[target.keys.index(pinky_key)]),
+                sub(donor.pivots[source_wrist],donor.pivots[source_elbow]),
+                sub(donor.pivots[donor.keys.index(index_key)],donor.pivots[donor.keys.index(pinky_key)]))
         for bone in body:
             if not descendant(target, bone, arm):
                 continue
@@ -83,6 +114,8 @@ def calibrate_arms(target, donor, body):
                 calibrations[bone] = upper
         report.append(dict(arm_key=arm_key, upper=arm, elbow=elbow, wrist=wrist,
                            donor_upper=source_arm, donor_elbow=source_elbow, donor_wrist=source_wrist,
+                           anatomical_planes=anatomical_planes,shoulder_roll_correction_degrees=shoulder_roll,
+                           upper_roll_correction_degrees=upper_roll,forearm_roll_correction_degrees=forearm_roll,
                            upper_correction_degrees=math.degrees(2*math.acos(min(1, abs(upper[3])))),
                            forearm_correction_degrees=math.degrees(2*math.acos(min(1, abs(lower[3]))))))
     return calibrations, report

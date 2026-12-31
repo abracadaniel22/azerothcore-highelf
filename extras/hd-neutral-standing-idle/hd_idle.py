@@ -22,7 +22,9 @@ from neutral_lib.routing import TABLES, isolate_models
 from neutral_lib.sql import migration_sql
 from neutral_lib import install as file_install
 from hd_models import transform, PROFILE
-from appearance import blue_faces, glow
+from female_arms import settle_female_arms, correct_female_right_arm
+from neutral_lib.hd_appearance.appearance import blue_faces, glow
+from neutral_lib.hd_appearance import npc_eyes
 
 
 def load(args):
@@ -97,11 +99,16 @@ def load(args):
                      'CharHairTextures', 'CharacterFacialHairStyles', 'BarberShopStyle'):
             key = 'DBFilesClient/' + name + '.dbc'
             preserved[key] = digest(read(key))
-        if args.blue_eyes:
+        eye_sets = getattr(args, 'npc_eye_sets', False)
+        eye_assets = None
+        if args.blue_eyes or eye_sets:
             server_originals['CharSections'] = (server / 'CharSections.dbc').read_bytes()
             if digest(server_originals['CharSections']) != preserved['DBFilesClient/CharSections.dbc']:
                 raise ValueError('Appearance option requires matching client/server CharSections')
             blue_faces(server_originals['CharSections'])
+            if eye_sets:
+                npc_eyes.check_tables(read('DBFilesClient/CharSections.dbc'), server_originals['CharSections'])
+                eye_assets = npc_eyes.load_assets(read)
         for key, value in inputs.items():
             # Dependency fingerprints are resolved through the actual global-first view.
             if digest(client.find(key)[0]) != value:
@@ -109,7 +116,8 @@ def load(args):
     client_tables, server_tables, routing = isolate_models(originals, server_originals, args.male_id, args.female_id)
     return dict(root=root, server=server, archive=path, inputs=inputs, assets=assets,
                 client_tables=client_tables, server_tables=server_tables,
-                server_originals=server_originals, routing=routing, preserved=preserved)
+                server_originals=server_originals, routing=routing, preserved=preserved,
+                npc_eye_assets=eye_assets)
 
 
 def build(args):
@@ -133,6 +141,10 @@ def build(args):
         report['idle_output_sha256'] = digest(changed)
         external = dict(external)
         changed, glow_report = glow(changed, skins, args.eye_glow_factor, external)
+        if gender=='Female':
+            angle=json.loads(PROFILE.read_text())['models']['Female'].get('arm_adduction_degrees',0.)
+            changed,report['female_arm_settling']=settle_female_arms(changed,angle)
+            changed,report['female_right_arm']=correct_female_right_arm(changed,native,donor,skins)
         report['output_sha256'] = digest(changed)
         base = 'Character/HighElf/' + gender + '/HighElf' + gender
         payloads[base + '.m2'] = changed
@@ -146,7 +158,19 @@ def build(args):
         models[gender] = report
     for name, data in state['client_tables'].items():
         payloads['DBFilesClient/' + name + '.dbc'] = data
-    if args.blue_eyes:
+    eye_sets = getattr(args, 'npc_eye_sets', False)
+    eye_report = None
+    if eye_sets:
+        sections = state['server_originals']['CharSections']
+        client_sections, server_sections, textures, eye_report = npc_eyes.build(
+            sections, sections, state['npc_eye_assets'],
+            progress=lambda gender, face: print('Building NPC eyes: %s face %d/10' % (gender, face), file=sys.stderr, flush=True))
+        payloads.update(textures)
+        payloads['DBFilesClient/CharSections.dbc'] = client_sections
+        state['server_tables']['CharSections'] = server_sections
+        state['preserved'].pop('DBFilesClient/CharSections.dbc')
+        counts = eye_report['blue_face_counts']
+    elif args.blue_eyes:
         sections = state['server_originals']['CharSections']
         changed, counts = blue_faces(sections)
         payloads['DBFilesClient/CharSections.dbc'] = changed
@@ -155,7 +179,7 @@ def build(args):
     else:
         counts = None
     allowed = {'DBFilesClient/' + n + '.dbc' for n in state['client_tables']}
-    if args.blue_eyes:
+    if args.blue_eyes or eye_sets:
         allowed.add('DBFilesClient/CharSections.dbc')
     for name, data in original_payloads.items():
         if name not in allowed and payloads[name] != data:
@@ -167,7 +191,8 @@ def build(args):
         # The shared file journal handles integrity/recovery; HD verification resolves native priority below.
         client_inputs={}, client_payloads={}, dependencies=state['inputs'],
         native_payloads={n: digest(v) for n, v in payloads.items()}, preserved_client_tables=state['preserved'],
-        options=dict(blue_eyes=args.blue_eyes, eye_glow_factor=args.eye_glow_factor), blue_face_counts=counts)
+        options=dict(blue_eyes=bool(args.blue_eyes or eye_sets), eye_glow_factor=args.eye_glow_factor,
+                     npc_eye_sets=eye_sets), blue_face_counts=counts, npc_eyes=eye_report)
     path = staging / 'client' / state['archive'].name
     path.parent.mkdir()
     write_archive(str(path), payloads)
@@ -205,6 +230,8 @@ def main(argv=None):
             command.add_argument('--male-id', type=int, default=40076)
             command.add_argument('--female-id', type=int, default=40075)
             command.add_argument('--blue-eyes', action='store_true')
+            command.add_argument('--npc-eye-sets', action='store_true',
+                                 help='Add twenty NPC-style male/female faces on the ten natural skins; includes blue-eye filtering')
             command.add_argument('--eye-glow-factor', type=float, default=1.)
             if name == 'build':
                 command.add_argument('--output', type=Path, required=True)
@@ -221,7 +248,8 @@ def main(argv=None):
         if args.action == 'check':
             result = load(args)
             result = dict(compatible=True, profile='HD', routing=result['routing'],
-                          options=dict(blue_eyes=args.blue_eyes, eye_glow_factor=args.eye_glow_factor))
+                          options=dict(blue_eyes=bool(args.blue_eyes or args.npc_eye_sets),
+                                       eye_glow_factor=args.eye_glow_factor, npc_eye_sets=args.npc_eye_sets))
         elif args.action == 'build':
             result = build(args)
             result = dict(built=str(args.output), genders=list(result['models']), options=result['options'])
