@@ -1,6 +1,6 @@
 # High Elf pale eyes (from NPCs) — SD
 
-Adds NPC blue/violet iris details to the original green-eye face shading, with a subtle hue shift and the ordinary Blood Elf eye glow for both genders. Use this when keeping the base animations. The [neutral idle pose package](../high-elf-neutral-idle-pose-sd/README.md) already includes these eyes and glow.
+Adds NPC blue/violet iris details to the original green-eye face shading for both genders. Use this when keeping the base animations. The [neutral idle pose package](../high-elf-neutral-idle-pose-sd/README.md) already includes these eyes and glow.
 
 ![SD High Elf faces](../docs/images/sd-player-faces.jpg)
 
