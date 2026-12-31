@@ -89,7 +89,7 @@ class LocalBundleChecks(unittest.TestCase):
                     write_archive(data/'patch-A.MPQ',originals)
                     archive=manifest['files'][0]['target']
                     for row in manifest['files']:
-                        if row['area']=='client':
+                        if row['area']=='client' and row['before'] is not None:
                             (data/row['target']).parent.mkdir(parents=True,exist_ok=True)
                             shutil.copy2(client/row['target'],data/row['target'])
                     for row in manifest['files']:
@@ -119,9 +119,11 @@ class LocalBundleChecks(unittest.TestCase):
                     with self.assertRaises(ValueError):files.rollback(args.receipt)
                     destination.write_bytes(installed_bytes)
                     files.rollback(args.receipt)
-                    self.assertEqual(digest(destination.read_bytes()),first['before'])
+                    if first['before'] is None:self.assertFalse(destination.exists())
+                    else:self.assertEqual(digest(destination.read_bytes()),first['before'])
                     for row in manifest['files']:
                         if row['area']=='server':self.assertEqual(digest((dbc/row['target']).read_bytes()),row['before'])
+                        elif row['before'] is None:self.assertFalse((data/row['target']).exists())
                         else:self.assertEqual(digest((data/row['target']).read_bytes()),row['before'])
 
 

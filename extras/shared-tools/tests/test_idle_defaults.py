@@ -56,7 +56,17 @@ class FullIdleChecks(unittest.TestCase):
                     self.assertEqual(len(face_names),800 if case['profile']=='SD' else 600)
                     for name in face_names:self.assertEqual(actual.read_file(name),eyes.read_file(name),name)
                     sections=Dbc(actual.read_file('DBFilesClient/CharSections.dbc'))
-                    self.assertEqual(sections.dump(),(bundle/'server/CharSections.dbc').read_bytes())
+                    server_sections=Dbc((bundle/'server/CharSections.dbc').read_bytes())
+                    def selected(table):
+                        return {tuple(table.u(r,f) for f in (0,1,2,3,7,8,9)) for r in table.rows
+                                if table.u(r,1)==12 and table.u(r,3)==1 and table.u(r,9)<10 and table.u(r,7)&1}
+                    self.assertEqual(selected(sections),selected(server_sections))
+                    original_server=Dbc((server/'CharSections.dbc').read_bytes())
+                    after=server_sections.keyed()
+                    self.assertTrue(server_sections.strings.startswith(original_server.strings))
+                    for row in original_server.rows:
+                        if original_server.u(row,1)!=12:
+                            self.assertEqual(row,after[original_server.u(row,0)])
                     for sex in (0,1):
                         for skin in range(10):
                             faces={sections.u(r,8) for r in sections.rows if sections.u(r,1)==12 and sections.u(r,2)==sex and sections.u(r,3)==1 and sections.u(r,9)==skin and sections.u(r,7)&1}

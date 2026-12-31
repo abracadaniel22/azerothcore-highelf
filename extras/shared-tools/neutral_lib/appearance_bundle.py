@@ -21,6 +21,7 @@ from neutral_lib.mpq import MPQArchive, write_archive
 from neutral_lib.routing import TABLES, isolate_models
 from neutral_lib.sql import migration_sql
 from neutral_lib.util import digest, write_json
+from neutral_lib.baseline import check_output_archive,archive_payloads,align_face_ids
 
 
 def routing_mode(client_tables, server_tables, male_id, female_id):
@@ -82,8 +83,6 @@ def load(args):
     if not re.fullmatch(r'patch-[2-9A-Z]\.mpq',args.base_patch,re.I):
         raise ValueError('Select a global patch archive basename')
     archive = root/args.base_patch
-    if not archive.is_file():
-        raise ValueError('Baseline global patch is missing')
     inputs,assets,preserved = {},{},{}
     variant = getattr(args,'appearance_profile','HD')
     eye_engine = npc_eyes
@@ -91,28 +90,27 @@ def load(args):
         from neutral_lib.sd_appearance import npc_eyes as eye_engine
     profile = json.loads((HERE/(variant.lower()+'_appearance')/'model-profile.json').read_text())
     with native.client_view(root,args.locale) as client:
+        check_output_archive(archive,client)
         def read(name):
             data,_ = client.find(name)
             inputs[name] = digest(data)
             return data
         originals = {n:read('DBFilesClient/'+n+'.dbc') for n in TABLES}
         server_originals = {n:(server/(n+'.dbc')).read_bytes() for n in TABLES}
-        if Path(client.find('DBFilesClient/ChrRaces.dbc')[1]) != archive:
-            raise ValueError('Selected archive does not control High Elf race routing')
         mode = routing_mode(originals,server_originals,args.male_id,args.female_id)
         for name in ('CharSections','CharBaseInfo','CharStartOutfit','CharHairGeosets',
                      'CharHairTextures','CharacterFacialHairStyles','BarberShopStyle'):
             key = 'DBFilesClient/'+name+'.dbc'
             preserved[key] = digest(read(key))
         sections = read('DBFilesClient/CharSections.dbc')
+        server_sections=None
         if args.blue_eyes or args.npc_eye_sets:
             server_originals['CharSections'] = (server/'CharSections.dbc').read_bytes()
-            if digest(server_originals['CharSections']) != digest(sections):
-                raise ValueError('Appearance options require matching client/server CharSections')
+            server_sections=align_face_ids(sections,server_originals['CharSections']) if args.npc_eye_sets else server_originals['CharSections']
             blue_faces(sections)
         eyes = None
         if args.npc_eye_sets:
-            eye_engine.check_tables(sections,server_originals['CharSections'])
+            eye_engine.check_tables(sections,server_sections)
             eyes = eye_engine.load_assets(read)
         for gender in ('Male','Female'):
             base = 'Character/BloodElf/'+gender+'/BloodElf'+gender
@@ -146,10 +144,10 @@ def load(args):
             external = {}
             for i in range(model.count):
                 at = model.animations+i*64
-                animation,variant = struct.unpack_from('<HH',data,at)
+                animation,subvariation = struct.unpack_from('<HH',data,at)
                 flags = struct.unpack_from('<I',data,at+12)[0]
                 if not flags&0x20 and not flags&0x40:
-                    suffix = '%04d-%02d.anim'%(animation,variant)
+                    suffix = '%04d-%02d.anim'%(animation,subvariation)
                     external[suffix] = read(source+suffix)
             glow(data,skins,args.eye_glow_factor,dict(external))
             assets[gender] = (source,data,skins,external)
@@ -162,7 +160,7 @@ def load(args):
         client_changes,server_changes,routing = isolate_models(originals,server_originals,args.male_id,args.female_id)
         sql = migration_sql(args.male_id,args.female_id)
     return dict(archive=archive,inputs=inputs,assets=assets,preserved=preserved,
-                sections=sections,eyes=eyes,eye_engine=eye_engine,variant=variant,mode=mode,sql=sql,routing=routing,
+                sections=sections,server_sections=server_sections,eyes=eyes,eye_engine=eye_engine,variant=variant,mode=mode,sql=sql,routing=routing,
                 client_changes=client_changes,server_changes=server_changes,server_originals=server_originals)
 
 
@@ -174,10 +172,7 @@ def build(args):
         if source == output or source in output.parents or output in source.parents:
             raise ValueError('Build outside client/server directories')
     state = load(args)
-    original_archive = state['archive'].read_bytes()
-    with MPQArchive(str(state['archive'])) as archive:
-        original = {n.replace('\\','/'):archive.read_file(n) for n in archive.read_file('(listfile)').decode('utf8').splitlines()
-                    if n and n.lower() != '(listfile)'}
+    original_archive,original=archive_payloads(state['archive'])
     payloads = dict(original)
     changes,server_changes = state['client_changes'],state['server_changes']
     reports = {}
@@ -198,7 +193,7 @@ def build(args):
                                portrait_unchanged=True,attachments_unchanged=True)
     eye_report = None
     if args.npc_eye_sets:
-        sections,server_sections,textures,eye_report = state['eye_engine'].build(state['sections'],state['sections'],state['eyes'],
+        sections,server_sections,textures,eye_report = state['eye_engine'].build(state['sections'],state['server_sections'],state['eyes'],
             progress=lambda g,f:print('Building NPC eyes: %s face %d'%(g,f),file=sys.stderr,flush=True))
         payloads.update(textures)
         allowed.update(textures)
@@ -207,7 +202,7 @@ def build(args):
     elif args.blue_eyes:
         sections,_ = blue_faces(state['sections'])
         changes['CharSections'] = sections
-        server_changes['CharSections'] = sections
+        server_changes['CharSections'] = blue_faces(state['server_originals']['CharSections'])[0]
     for name,data in changes.items():
         key = 'DBFilesClient/'+name+'.dbc'
         payloads[key] = data
@@ -230,7 +225,7 @@ def build(args):
     path = staging/'client'/state['archive'].name
     write_archive(str(path),payloads)
     manifest['files'].append(dict(area='client',target=path.name,candidate='client/'+path.name,
-        before=digest(original_archive),after=digest(path.read_bytes())))
+        before=digest(original_archive) if original_archive is not None else None,after=digest(path.read_bytes())))
     (staging/'server').mkdir()
     for name,data in server_changes.items():
         path = staging/'server'/(name+'.dbc')
@@ -262,8 +257,8 @@ def add_sd_locale_mirror(bundle,manifest,client_data):
     if not path.is_file():return
     if any(r['target'].lower()==target.lower() for r in manifest['files']):
         raise ValueError('Locale mirror already added')
-    with MPQArchive(str(Path(client_data)/relative)) as old, MPQArchive(str(Path(bundle)/manifest['files'][0]['candidate'])) as new:
-        previous={n.replace('\\','/'):old.read_file(n) for n in old.read_file('(listfile)').decode('utf8').splitlines() if n and n.lower()!='(listfile)'}
+    _,previous=archive_payloads(Path(client_data)/relative)
+    with MPQArchive(str(Path(bundle)/manifest['files'][0]['candidate'])) as new:
         updates={n:new.read_file(n) for n in manifest['native_payloads']
                  if n not in previous or digest(previous[n])!=manifest['native_payloads'][n]}
     with MPQArchive(str(path)) as mirror:
@@ -271,6 +266,8 @@ def add_sd_locale_mirror(bundle,manifest,client_data):
     for name in updates:
         if name in contents and name in previous and contents[name]!=previous[name]:
             raise ValueError('SD locale mirror has different appearance/model data: '+name)
+        if name in contents and name not in previous and name in manifest['dependencies'] and digest(contents[name])!=manifest['dependencies'][name]:
+            raise ValueError('SD locale mirror conflicts with source data: '+name)
     contents.update(updates)
     candidate='client/'+target
     output=Path(bundle)/candidate

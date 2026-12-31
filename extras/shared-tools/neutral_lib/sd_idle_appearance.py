@@ -11,6 +11,7 @@ from .util import digest
 from .hd_appearance.appearance import blue_faces,glow
 from .appearance_bundle import unchanged_animation_records
 from .sd_appearance import npc_eyes
+from .baseline import align_face_ids
 
 
 def check(client_data,server_dbc,locale,blue_eyes,npc_eye_sets,factor):
@@ -23,10 +24,9 @@ def check(client_data,server_dbc,locale,blue_eyes,npc_eye_sets,factor):
         if blue_eyes or npc_eye_sets:
             sections=read('DBFilesClient/CharSections.dbc')
             server_sections=(Path(server_dbc)/'CharSections.dbc').read_bytes()
-            if sections!=server_sections:raise ValueError('Appearance options require matching client/server CharSections')
             blue_faces(sections)
             if npc_eye_sets:
-                npc_eyes.check_tables(sections,server_sections)
+                npc_eyes.check_tables(sections,align_face_ids(sections,server_sections))
                 assets=npc_eyes.load_assets(read)
         if factor<1:
             for gender in ('Male','Female'):
@@ -66,11 +66,11 @@ def include_in_bundle(bundle,manifest,client_data,server_dbc,blue_eyes,npc_eye_s
             manifest['models'][gender]['output_sha256']=digest(changed)
     sections=None
     if npc_eye_sets:
-        sections,server_sections,textures,report=npc_eyes.build(state['sections'],state['server_sections'],state['assets'],
+        sections,server_sections,textures,report=npc_eyes.build(state['sections'],align_face_ids(state['sections'],state['server_sections']),state['assets'],
             progress=lambda gender,face:print('Building NPC eyes: %s face %d/10'%(gender,face),file=sys.stderr,flush=True))
         payloads.update(textures);manifest['npc_eyes']=report
     elif blue_eyes:
-        sections,_=blue_faces(state['sections']);server_sections=sections
+        sections,_=blue_faces(state['sections']);server_sections=blue_faces(state['server_sections'])[0]
     if sections is not None:
         key='DBFilesClient/CharSections.dbc';payloads[key]=sections
         manifest['preserved_client_tables'].pop(key,None)

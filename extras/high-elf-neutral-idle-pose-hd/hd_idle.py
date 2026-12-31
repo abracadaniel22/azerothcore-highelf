@@ -27,6 +27,7 @@ from neutral_lib.hd_appearance.appearance import blue_faces, glow
 from neutral_lib.hd_appearance import npc_eyes
 from neutral_lib.npc_idle import validate_tables, include_in_bundle
 from neutral_lib.idle_appearance import add_options,resolve
+from neutral_lib.baseline import check_output_archive,archive_payloads,align_face_ids
 
 
 def load(args):
@@ -37,11 +38,10 @@ def load(args):
     if not re.fullmatch(r'patch-[2-9A-Z]\.mpq', archive, re.I):
         raise ValueError('Select a global patch archive basename')
     path = root / archive
-    if not path.is_file():
-        raise ValueError('Baseline global patch is missing')
     profile = json.loads(PROFILE.read_text())
     inputs = {}
     with client_view(root, args.locale) as client:
+        check_output_archive(path,client)
         def read(name):
             data, source = client.find(name)
             inputs[name] = digest(data)
@@ -57,8 +57,6 @@ def load(args):
         maximum = re.search(rb'MAX_RACES\s*=\s*(\d+)', create)
         if not maximum or int(maximum.group(1)) != len(playable):
             raise ValueError('Playable race count differs from the creation UI')
-        if Path(client.find('DBFilesClient/ChrRaces.dbc')[1]) != path:
-            raise ValueError('Selected global archive does not control High Elf race routing')
         pairs = read('DBFilesClient/CharBaseInfo.dbc')
         # Packed two-byte records; this extra never changes these bytes.
         magic, count, fields, size, strings = struct.unpack_from('<4sIIII', pairs)
@@ -103,13 +101,14 @@ def load(args):
             preserved[key] = digest(read(key))
         eye_sets = getattr(args, 'npc_eye_sets', False)
         eye_assets = None
+        appearance_client=appearance_server=None
         if args.blue_eyes or eye_sets:
             server_originals['CharSections'] = (server / 'CharSections.dbc').read_bytes()
-            if digest(server_originals['CharSections']) != preserved['DBFilesClient/CharSections.dbc']:
-                raise ValueError('Appearance option requires matching client/server CharSections')
+            appearance_client=read('DBFilesClient/CharSections.dbc')
+            appearance_server=align_face_ids(appearance_client,server_originals['CharSections']) if eye_sets else server_originals['CharSections']
             blue_faces(server_originals['CharSections'])
             if eye_sets:
-                npc_eyes.check_tables(read('DBFilesClient/CharSections.dbc'), server_originals['CharSections'])
+                npc_eyes.check_tables(appearance_client,appearance_server)
                 eye_assets = npc_eyes.load_assets(read)
         for key, value in inputs.items():
             # Dependency fingerprints are resolved through the actual global-first view.
@@ -122,7 +121,7 @@ def load(args):
     return dict(root=root, server=server, archive=path, inputs=inputs, assets=assets,
                 client_tables=client_tables, server_tables=server_tables,
                 server_originals=server_originals, routing=routing, preserved=preserved,
-                npc_eye_assets=eye_assets)
+                npc_eye_assets=eye_assets,appearance_client=appearance_client,appearance_server=appearance_server)
 
 
 def build(args):
@@ -133,12 +132,7 @@ def build(args):
         if source == output or source in output.parents or output in source.parents:
             raise ValueError('Build outside client/server directories')
     state = load(args)
-    original_archive = state['archive'].read_bytes()
-    original_payloads = {}
-    with MPQArchive(str(state['archive'])) as archive:
-        for name in archive.read_file('(listfile)').decode('utf8').splitlines():
-            if name and name.lower() != '(listfile)':
-                original_payloads[name.replace('\\', '/')] = archive.read_file(name)
+    original_archive,original_payloads=archive_payloads(state['archive'])
     payloads = dict(original_payloads)
     models = {}
     for gender, (native, donor, skins, external) in state['assets'].items():
@@ -166,9 +160,9 @@ def build(args):
     eye_sets = getattr(args, 'npc_eye_sets', False)
     eye_report = None
     if eye_sets:
-        sections = state['server_originals']['CharSections']
+        sections = state['appearance_client']
         client_sections, server_sections, textures, eye_report = npc_eyes.build(
-            sections, sections, state['npc_eye_assets'],
+            sections, state['appearance_server'], state['npc_eye_assets'],
             progress=lambda gender, face: print('Building NPC eyes: %s face %d/10' % (gender, face), file=sys.stderr, flush=True))
         payloads.update(textures)
         payloads['DBFilesClient/CharSections.dbc'] = client_sections
@@ -176,10 +170,10 @@ def build(args):
         state['preserved'].pop('DBFilesClient/CharSections.dbc')
         counts = eye_report['blue_face_counts']
     elif args.blue_eyes:
-        sections = state['server_originals']['CharSections']
+        sections = state['appearance_client']
         changed, counts = blue_faces(sections)
         payloads['DBFilesClient/CharSections.dbc'] = changed
-        state['server_tables']['CharSections'] = changed
+        state['server_tables']['CharSections'] = blue_faces(state['server_originals']['CharSections'])[0]
         state['preserved'].pop('DBFilesClient/CharSections.dbc')
     else:
         counts = None
@@ -202,7 +196,7 @@ def build(args):
     path.parent.mkdir()
     write_archive(str(path), payloads)
     manifest['files'].append(dict(area='client', target=state['archive'].name,
-        candidate='client/' + state['archive'].name, before=digest(original_archive), after=digest(path.read_bytes())))
+        candidate='client/' + state['archive'].name, before=digest(original_archive) if original_archive is not None else None, after=digest(path.read_bytes())))
     (staging / 'server').mkdir()
     for name, data in state['server_tables'].items():
         path = staging / 'server' / (name + '.dbc')
