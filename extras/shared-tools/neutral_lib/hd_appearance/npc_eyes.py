@@ -134,7 +134,7 @@ def check_tables(client_bytes,server_bytes):
     return dict(faces_per_natural_skin=20,natural_skin_tones=10,genders=2)
 
 
-def build(client_bytes,server_bytes,assets,progress=None,renderer=None,profile_path=None):
+def build(client_bytes,server_bytes,assets,progress=None,renderer=None,profile_path=None,texture_encoder=None):
     """Add twenty calibrated face choices per gender; leave body palettes alone."""
     profile=json.loads((profile_path or PROFILE).read_text(encoding='utf8'))
     faces=profile.get('source_face_indices',list(range(10,20)))
@@ -202,7 +202,7 @@ def build(client_bytes,server_bytes,assets,progress=None,renderer=None,profile_p
                     for field,pixels in images.items():
                         circle=(31.5,27.5,25.) if (renderer is None and sex==1 and bank=='FemaleNPC'
                             and face in profile['female_native_circle_palette_faces']) else None
-                        data,_=encode(assets[originals[field]],pixels,circle=circle)
+                        data,_=(texture_encoder or encode)(assets[originals[field]],pixels,circle=circle)
                         target='Character/HighElf/'+gender+'/EyeSets/'+bank+'/'+Path(originals[field]).name
                         if target in payloads:
                             raise ValueError('Duplicate NPC-eye output texture')

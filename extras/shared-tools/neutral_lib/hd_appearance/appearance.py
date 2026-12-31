@@ -19,7 +19,7 @@ def blue_faces(data):
     return table.dump(), counts
 
 
-def glow(data, skins, factor, external=None):
+def glow(data, skins, factor, external=None, texture_suffix='DEATHKNIGHTEYEGLOW.BLP'):
     if factor == 1:
         return data, dict(factor=1, changed=False)
     if not 0 < factor < 1:
@@ -33,10 +33,10 @@ def glow(data, skins, factor, external=None):
     blue = set()
     for i in range(count):
         kind, flags, length, at = struct.unpack_from('<IIII', data, start + i * 16)
-        if kind == 0 and length and data[at:at + length].rstrip(b'\0').upper().endswith(b'DEATHKNIGHTEYEGLOW.BLP'):
+        if kind == 0 and length and data[at:at + length].rstrip(b'\0').upper().endswith(texture_suffix.upper().encode('ascii')):
             blue.add(i)
     if not blue:
-        raise ValueError('Dedicated blue eye texture missing')
+        raise ValueError('Selected eye glow texture missing')
     textures, weights = array(128), array(144)
     _, materials = struct.unpack_from('<II', data, 112)
     selected, references = set(), []
@@ -52,13 +52,13 @@ def glow(data, skins, factor, external=None):
             references.append((used, weight))
             if used & blue:
                 if not used <= blue or struct.unpack_from('<HH', data, materials + batch[6] * 4)[1] not in (2, 4):
-                    raise ValueError('Blue glow material is not independently alpha-scaled')
+                    raise ValueError('Eye glow material is not independently alpha-scaled')
                 selected.add(weight)
                 found = True
         if not found:
-            raise ValueError('Blue glow batch missing in ' + name)
+            raise ValueError('Eye glow batch missing in ' + name)
     if any(weight in selected and (not used or not used <= blue) for used, weight in references):
-        raise ValueError('Blue glow opacity is shared with other materials')
+        raise ValueError('Eye glow opacity is shared with other materials')
     out = bytearray(data)
 
     def append(payload):
@@ -94,10 +94,10 @@ def glow(data, skins, factor, external=None):
                         animation, variant = struct.unpack_from('<HH', data, sequence)
                         suffix = '%04d-%02d.anim' % (animation, variant)
                         if external is None or suffix not in external:
-                            raise ValueError('Blue glow requires external animation: ' + suffix)
+                            raise ValueError('Eye glow requires external animation: ' + suffix)
                         source = external[suffix]
                 if values_at + count * 2 > len(source):
-                    raise ValueError('Blue glow values exceed their animation file')
+                    raise ValueError('Eye glow values exceed their animation file')
                 values = struct.unpack_from('<%dh' % count, source, values_at)
                 payload = struct.pack('<%dh' % count, *(round(v * factor) for v in values))
                 if suffix is None:
@@ -108,7 +108,7 @@ def glow(data, skins, factor, external=None):
                 changed += count
         struct.pack_into('<II', out, header + 12, n, append(entries))
     if not changed:
-        raise ValueError('No blue eye opacity values found')
+        raise ValueError('No selected eye opacity values found')
     if external is not None:
         external.update({name: bytes(payload) for name, payload in external_changes.items()})
     return bytes(out), dict(factor=factor, changed=True, weights=sorted(selected), scaled_values=changed,

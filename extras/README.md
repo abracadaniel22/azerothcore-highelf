@@ -1,7 +1,7 @@
 # High Elf visual extras
 
-Changes the High Elf standing animation to the Night Elf's to separate them from the Blood Elves, inspired by their Vanilla Night Elf-based models. 
-Package adds optional set of skins for paler eyes and lower eye glow to resemble the high elf NPC skins (available as standalone as well)
+Changes the High Elf standing animation to the Night Elf's to separate them from the Blood Elves, inspired by their Vanilla Night Elf-based models.
+Package adds optional NPC-style eyes (available as a standalone extra as well). SD uses green-base face shading and ordinary Blood Elf glow; HD retains reduced blue glow.
 
 Install the [base High Elf race](../README.md#installation) first, then choose the extras matching your client's **SD or supported HD models**. 
 These installers use your existing assets; they do not supply an HD model pack.
@@ -19,10 +19,10 @@ These installers use your existing assets; they do not supply an HD model pack.
 
 ## Choose your setup
 
-- **Full idle package:** install the matching idle extra for the pose, both NPC eye sets, and reduced eye glow.
-- **Players and NPCs:** include `--include-npcs` to apply the idle pose change to applicable High Elf NPCs
+- **Full idle package:** install the matching idle extra for the pose, both NPC eye sets, and the matching SD or HD glow.
+- **Players and NPCs:** include `--include-npcs` to apply the idle pose change to applicable High Elf NPCs.
 - **Pale eyes only:** install the matching pale-eye skin sets extra; no change to animations.
-- Choose SD or HD to match your client
+- Choose SD or HD to match your client.
 
 Keep [shared-tools/](shared-tools/README.md) beside your selected folders. Requirements are WoW 3.3.5a build 12340, Python 3.8+ and the supported model profiles. Blood Elves and racial gameplay remain unchanged.
 

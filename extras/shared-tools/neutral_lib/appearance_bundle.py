@@ -88,6 +88,9 @@ def load(args):
     eye_engine = npc_eyes
     if variant == 'SD':
         from neutral_lib.sd_appearance import npc_eyes as eye_engine
+    ordinary=variant=='SD'
+    model_changes=ordinary or args.eye_glow_factor<1
+    archive_inputs=[]
     profile = json.loads((HERE/(variant.lower()+'_appearance')/'model-profile.json').read_text())
     with native.client_view(root,args.locale) as client:
         check_output_archive(archive,client)
@@ -111,13 +114,16 @@ def load(args):
         eyes = None
         if args.npc_eye_sets:
             eye_engine.check_tables(sections,server_sections)
-            eyes = eye_engine.load_assets(read)
+            if ordinary:eyes,archive_inputs=eye_engine.load_from_client(client)
+            else:eyes=eye_engine.load_assets(read)
+        if ordinary:
+            from neutral_lib.sd_appearance.ordinary_glow import compatible_skin,validate_texture
         for gender in ('Male','Female'):
             base = 'Character/BloodElf/'+gender+'/BloodElf'+gender
             native_model = read(base+'.m2')
             if digest(native_model) != profile['models'][gender]:
                 raise ValueError('Unsupported Blood Elf model fingerprint: '+gender)
-            if args.eye_glow_factor == 1:
+            if not model_changes:
                 continue
             source = base if mode == 'base' else 'Character/HighElf/'+gender+'/HighElf'+gender
             if mode == 'base':
@@ -139,7 +145,8 @@ def load(args):
             skins = {source+'%02d.skin'%i:read(source+'%02d.skin'%i)
                      for i in range(struct.unpack_from('<I',data,68)[0])}
             for i,skin in enumerate(skins.values()):
-                if skin != read(base+'%02d.skin'%i):
+                expected=read(base+'%02d.skin'%i)
+                if not (compatible_skin(skin,expected) if ordinary else skin==expected):
                     raise ValueError('Isolated High Elf equipment/skinning differs')
             external = {}
             for i in range(model.count):
@@ -149,18 +156,22 @@ def load(args):
                 if not flags&0x20 and not flags&0x40:
                     suffix = '%04d-%02d.anim'%(animation,subvariation)
                     external[suffix] = read(source+suffix)
-            glow(data,skins,args.eye_glow_factor,dict(external))
+            if ordinary:
+                from neutral_lib.sd_appearance.ordinary_glow import apply
+                validate_texture(data,native_model,read)
+                apply(data,skins,args.eye_glow_factor,dict(external))
+            else:glow(data,skins,args.eye_glow_factor,dict(external))
             assets[gender] = (source,data,skins,external)
         for name,expected in inputs.items():
             if digest(client.find(name)[0]) != expected:
                 raise ValueError('Input changed during check: '+name)
     client_changes,server_changes,routing = {},{},{}
     sql = None
-    if args.eye_glow_factor < 1 and mode == 'base':
+    if model_changes and mode == 'base':
         client_changes,server_changes,routing = isolate_models(originals,server_originals,args.male_id,args.female_id)
         sql = migration_sql(args.male_id,args.female_id)
     return dict(archive=archive,inputs=inputs,assets=assets,preserved=preserved,
-                sections=sections,server_sections=server_sections,eyes=eyes,eye_engine=eye_engine,variant=variant,mode=mode,sql=sql,routing=routing,
+                sections=sections,server_sections=server_sections,eyes=eyes,eye_engine=eye_engine,variant=variant,ordinary_glow=ordinary,archive_source_inputs=archive_inputs,mode=mode,sql=sql,routing=routing,
                 client_changes=client_changes,server_changes=server_changes,server_originals=server_originals)
 
 
@@ -179,7 +190,10 @@ def build(args):
     allowed = {'DBFilesClient/'+n+'.dbc' for n in changes}
     for gender,(source,data,skins,external) in state['assets'].items():
         external = dict(external)
-        changed,report = glow(data,skins,args.eye_glow_factor,external)
+        if state['ordinary_glow']:
+            from neutral_lib.sd_appearance.ordinary_glow import apply
+            changed,skins,report=apply(data,skins,args.eye_glow_factor,external)
+        else:changed,report=glow(data,skins,args.eye_glow_factor,external)
         unchanged_animation_records(data,changed)
         target = 'Character/HighElf/'+gender+'/HighElf'+gender
         copied = {target+'.m2':changed}
@@ -215,12 +229,12 @@ def build(args):
     staging = Path(tempfile.mkdtemp(prefix=output.name+'.staging-',dir=str(output.parent)))
     manifest = dict(format=1,native_format=1,profile=state['variant'].lower()+'-appearance',locale=args.locale,
         archive_priority='global-first',client_inputs={},client_payloads={},files=[],manual_sql={},
-        dependencies=state['inputs'],preserved_client_tables=state['preserved'],
+        dependencies=state['inputs'],archive_source_inputs=state['archive_source_inputs'],preserved_client_tables=state['preserved'],
         native_payloads={n:digest(v) for n,v in payloads.items()},baseline_mode=state['mode'],
         routing=state['routing'],models=reports,npc_eyes=eye_report,
         server_dependencies={n+'.dbc':digest(v) for n,v in state['server_originals'].items()},
         options=dict(blue_eyes=bool(args.blue_eyes or args.npc_eye_sets),npc_eye_sets=args.npc_eye_sets,
-                     eye_glow_factor=args.eye_glow_factor),idle_animations_modified=False)
+                     eye_glow_factor=args.eye_glow_factor,glow_effect='ordinary-blood-elf' if state['ordinary_glow'] else 'blue'),idle_animations_modified=False)
     (staging/'client').mkdir()
     path = staging/'client'/state['archive'].name
     write_archive(str(path),payloads)

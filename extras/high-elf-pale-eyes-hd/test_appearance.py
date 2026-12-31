@@ -69,24 +69,37 @@ class LocalBundleChecks(unittest.TestCase):
                 manifest=files.load_manifest(bundle)
                 self.assertFalse(manifest['idle_animations_modified'])
                 self.assertFalse(any(n.startswith('Character/NightElf/') for n in manifest['dependencies']))
-                expected_sql=manifest['baseline_mode']=='base' and manifest['options']['eye_glow_factor']<1
+                ordinary=manifest['options'].get('glow_effect')=='ordinary-blood-elf'
+                expected_sql=manifest['baseline_mode']=='base' and (manifest['options']['eye_glow_factor']<1 or ordinary)
                 self.assertEqual(bool(manifest['manual_sql']),expected_sql)
                 with tool.native.client_view(client,manifest['locale']) as view:
                     originals={n:view.find(n)[0] for n in manifest['dependencies']}
                 with MPQArchive(str(bundle/manifest['files'][0]['candidate'])) as candidate:
                     for gender in ('Male','Female'):
-                        if manifest['options']['eye_glow_factor']<1:
+                        if manifest['options']['eye_glow_factor']<1 or ordinary:
                             source=('Character/BloodElf/' if manifest['baseline_mode']=='base' else 'Character/HighElf/')
                             source+=gender+'/'+('BloodElf' if manifest['baseline_mode']=='base' else 'HighElf')+gender+'.m2'
                             target='Character/HighElf/'+gender+'/HighElf'+gender+'.m2'
                             tool.unchanged_animation_records(originals[source],candidate.read_file(target))
-                    if manifest['options']['eye_glow_factor']==1:
+                            if ordinary and manifest['options']['eye_glow_factor']==1:
+                                self.assertEqual(originals[source],candidate.read_file(target))
+                    if manifest['options']['eye_glow_factor']==1 and not ordinary:
                         self.assertEqual([r['target'] for r in manifest['files'] if r['area']=='server'],['CharSections.dbc'])
                         self.assertFalse(manifest['routing'])
                 with tempfile.TemporaryDirectory(prefix='hd-appearance-') as directory:
                     root=Path(directory);data=root/'client/Data';dbc=root/'server/dbc'
                     (data/manifest['locale']).mkdir(parents=True);dbc.mkdir(parents=True)
                     write_archive(data/'patch-A.MPQ',originals)
+                    from neutral_lib.baseline import archive_payloads
+                    grouped={}
+                    for source in manifest.get('archive_source_inputs',[]):
+                        grouped.setdefault(source['archive'],[]).append(source)
+                    for relative,sources in grouped.items():
+                        _,contents=archive_payloads(data/relative)
+                        with MPQArchive(str(client/relative)) as archive:
+                            contents.update({r['name']:archive.read_file(r['name']) for r in sources})
+                        (data/relative).parent.mkdir(parents=True,exist_ok=True)
+                        write_archive(data/relative,contents)
                     archive=manifest['files'][0]['target']
                     for row in manifest['files']:
                         if row['area']=='client' and row['before'] is not None:

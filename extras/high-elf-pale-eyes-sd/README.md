@@ -1,6 +1,6 @@
 # High Elf pale eyes (from NPCs) — SD
 
-Adds the softer blue/violet eyes used by High Elf NPCs to player face choices, with optional glow reduction. Use this when keeping the base animations. The [neutral idle pose package](../high-elf-neutral-idle-pose-sd/README.md) already includes these eyes and reduced glow.
+Adds NPC blue/violet iris details to the original green-eye face shading, with a subtle hue shift and the ordinary Blood Elf eye glow for both genders. Use this when keeping the base animations. The [neutral idle pose package](../high-elf-neutral-idle-pose-sd/README.md) already includes these eyes and glow.
 
 ![SD High Elf faces](../docs/images/sd-player-faces.jpg)
 
@@ -10,24 +10,24 @@ Adds the softer blue/violet eyes used by High Elf NPCs to player face choices, w
 
 | Build option | Result |
 |---|---|
-| `--npc-eye-sets` | Two NPC eye sets across the ten existing facial features: 20 faces per gender, on each of the ten natural skin tones. Includes blue-eye filtering. |
-| `--blue-eyes` | Existing blue-eyed faces only, without the new NPC eye artwork. |
-| `--eye-glow-factor 0.4` | Reduces the currently installed blue glow to 40%. Omit to keep its current strength. |
+| `--npc-eye-sets` | Two NPC eye sets across the ten existing facial features: 20 faces per gender, on each of the ten natural skin tones. Includes the ordinary Blood Elf glow and matching face selection filtering. |
+| `--eye-glow-factor 0.5` | Optional: dims the ordinary glow to half its input strength. Omit for the accepted native strength (`1`). |
 
 | Gender | Faces 1–10 | Faces 11–20 |
 |---|---|---|
 | Male | Male NPC blue eyes | Female NPC violet eyes |
 | Female | Female NPC violet eyes | Male NPC blue eyes |
 
-The two sets repeat the same facial features; only the eyes differ. Existing body skins stay available. Pale/DK tones outside the ten natural skin tones are not converted. Glow strength is shared across faces, and repeated reductions multiply.
+The two sets repeat the same facial features; only the eyes differ. The artwork covers the ten natural skin tones; other body palette entries retain their artwork. Glow strength is shared across the High Elf model family. Horde Blood Elf artwork, models and glow stay unchanged.
 
 ## Requirements
 
 - Working base High Elf race on WoW 3.3.5a build 12340, with matching SD assets. Unsupported inputs are rejected against the [model](../shared-tools/neutral_lib/sd_appearance/model-profile.json) and [eye](../shared-tools/neutral_lib/sd_appearance/npc-eye-profile.json) profiles.
+- Original SD green-eye face textures in your client archives; fingerprint-matched originals are used even if later patches contain larger copies.
 - Python 3.8+ and the sibling `shared-tools/` folder.
 - Access to the actual client `Data` and server `dbc` folders. Client/server High Elf face definitions must be compatible; differing source record IDs are aligned automatically.
 
-Do not stack this over the default idle package: the eye changes are already included. To switch from eyes-only to the full idle package, roll back this extra first.
+Roll back an older eye package with its receipt before rebuilding. Do not stack this over the default idle package: the eye changes are already included. To switch from eyes-only to the full idle package, roll back this extra first.
 
 ## Installation
 
@@ -46,14 +46,14 @@ Use the actual client **Data** and server **dbc** folders. Bundle and receipt di
 
 ### 2. Check and build
 
-Run the check first and resolve any reported problem before building. These commands add both eye sets and 40% glow:
+Run the check first and resolve any reported problem before building. These commands add both eye sets and the ordinary Blood Elf glow at native strength:
 
 ```powershell
-python -B sd_appearance.py check --client-data "$clientData" --server-dbc "$serverDbc" --npc-eye-sets --eye-glow-factor 0.4
-python -B sd_appearance.py build --client-data "$clientData" --server-dbc "$serverDbc" --npc-eye-sets --output "$bundle" --eye-glow-factor 0.4
+python -B sd_appearance.py check --client-data "$clientData" --server-dbc "$serverDbc" --npc-eye-sets
+python -B sd_appearance.py build --client-data "$clientData" --server-dbc "$serverDbc" --npc-eye-sets --output "$bundle"
 ```
 
-Omit `--eye-glow-factor` to keep the current glow. Check/build do not change installed files; use a new output directory.
+The default glow multiplier is `1`; use a lower `--eye-glow-factor` only if you want a dimmer ordinary glow. Check/build do not change installed files; use a new output directory.
 
 Default locale is enUS. The installer reads the existing archives and creates `patch-z.mpq`, or merges it if present. Use `--locale` for another language or `--base-patch` for another highest-priority global archive.
 
@@ -67,7 +67,7 @@ python -B sd_appearance.py install --bundle "$bundle" --client-data "$clientData
 
 ### 4. Apply SQL if generated
 
-**Apply the entire `install.sql` file to the world database only if the bundle contains it.** Use script mode in a database client that supports `DELIMITER` and stored procedures. Keep worldserver stopped until verification is complete. Eye choices alone require no SQL. Glow reduction on a baseline that still shares Blood Elf models creates independent High Elf models and includes the required SQL; installed animations are preserved.
+**Apply the entire `install.sql` file to the world database only if the bundle contains it.** Use script mode in a database client that supports `DELIMITER` and stored procedures. Keep worldserver stopped until verification is complete. On a fresh base race, this package creates independent High Elf models and includes the required world SQL. On a compatible installation that already has independent High Elf models, no new model-routing SQL is generated. Existing animations and portraits are preserved.
 
 ### 5. Verify and restart
 

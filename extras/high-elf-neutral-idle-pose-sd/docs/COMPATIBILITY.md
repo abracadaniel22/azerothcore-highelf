@@ -16,14 +16,14 @@ The base mod routes race 12 through Blood Elf displays 15476/15475 and models
 male/female display references of race 12, and uses `Character/HighElf/...` paths.
 Race 10 and its model/animation files are never overridden.
 
-Original Blood Elf assets remain at their native paths. Independent High Elf files carry the retargeted pose and default eye changes. Companion skinning files stay unchanged; glow adjustments affect only the High Elf eye-opacity channels, including their owned external animations.
+Original Blood Elf assets remain at their native paths. Independent High Elf files carry the retargeted pose and default eye changes. Only the alternate eye section and its draw batch change in each High Elf skinning file, reusing the ordinary Blood Elf eye geometry/materials. Body and equipment sections remain unchanged. The native glow opacity is preserved by default; optional dimming affects only its dedicated opacity channel.
 
 ## Scope
 
 Pose routing changes ChrRaces, CreatureDisplayInfo and CreatureModelData. The default eye package also updates CharSections and adds isolated face textures; `--keep-base-appearance` omits those appearance changes. Within those routing tables, only new display/model records and the two race-12 display fields change. Other routing rows remain byte-identical; existing strings/offsets remain
 stable. The SQL clones original model reach/radius/gender metadata for new displays.
 
-Hair/facial-hair/barber data, class access, start positions, starting outfits, skills, racial spells, languages and character databases are unchanged. The default eye package provides both NPC eye sets and 40% blue glow. It changes no gameplay rules.
+Hair/facial-hair/barber data, class access, start positions, starting outfits, skills, racial spells, languages and character databases are unchanged. The default eye package provides both green-base NPC eye sets and the ordinary Blood Elf glow at native strength. It changes no gameplay rules.
 
 ## Other modifications
 

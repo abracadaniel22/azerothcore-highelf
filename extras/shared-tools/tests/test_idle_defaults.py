@@ -17,14 +17,19 @@ from neutral_lib.util import digest
 
 
 class IdleDefaultOptions(unittest.TestCase):
-    def options(self,*args):
-        parser=argparse.ArgumentParser();add_options(parser)
+    def options(self,*args,profile='HD'):
+        parser=argparse.ArgumentParser();add_options(parser,profile=profile)
         return resolve(parser.parse_args(args))
 
     def test_full_eye_package_is_default(self):
         options=self.options()
         self.assertTrue(options.npc_eye_sets)
         self.assertEqual(options.eye_glow_factor,.4)
+
+    def test_sd_uses_native_ordinary_glow_by_default(self):
+        options=self.options(profile='SD')
+        self.assertTrue(options.npc_eye_sets)
+        self.assertEqual(options.eye_glow_factor,1.)
 
     def test_keep_base_appearance_restores_all_original_choices(self):
         options=self.options('--keep-base-appearance','--blue-eyes')
@@ -49,7 +54,8 @@ class FullIdleChecks(unittest.TestCase):
                 client,server=Path(case['client_data']),Path(case['server_dbc'])
                 self.assertTrue(manifest['options']['npc_eye_sets'])
                 self.assertTrue(manifest['options']['blue_eyes'])
-                self.assertEqual(manifest['options']['eye_glow_factor'],.4)
+                self.assertEqual(manifest['options']['eye_glow_factor'],1. if case['profile']=='SD' else .4)
+                if case['profile']=='SD':self.assertEqual(manifest['options']['glow_effect'],'ordinary-blood-elf')
                 self.assertEqual(manifest['npc_scope']['templates'],149)
                 with MPQArchive(str(bundle/manifest['files'][0]['candidate'])) as actual,MPQArchive(case['accepted_eyes']) as eyes,MPQArchive(case['pose_reference']) as pose:
                     face_names=[n for n in manifest.get('native_payloads',manifest['client_payloads']) if '/EyeSets/' in n]
@@ -87,6 +93,16 @@ class FullIdleChecks(unittest.TestCase):
                     with view:
                         dependencies=manifest.get('dependencies',manifest['client_inputs'])
                         write_archive(data/'common.MPQ',{name:view.find(name)[0] for name in dependencies})
+                    from neutral_lib.baseline import archive_payloads
+                    grouped={}
+                    for source in manifest.get('archive_source_inputs',[]):
+                        grouped.setdefault(source['archive'],[]).append(source)
+                    for relative,sources in grouped.items():
+                        _,contents=archive_payloads(data/relative)
+                        with MPQArchive(str(client/relative)) as archive:
+                            contents.update({r['name']:archive.read_file(r['name']) for r in sources})
+                        (data/relative).parent.mkdir(parents=True,exist_ok=True)
+                        write_archive(data/relative,contents)
                     for row in manifest['files']:
                         if row['area']=='server':shutil.copy2(server/row['target'],dbc/row['target'])
                         elif row['before'] is not None:

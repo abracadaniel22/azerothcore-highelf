@@ -28,7 +28,7 @@ def main(argv=None):
             command.add_argument('--female-id', type=int, default=40075)
             command.add_argument('--include-npcs',action='store_true',help='Also route the 149 reviewed NPC templates to the neutral idle models')
             command.add_argument('--npc-alias-start',type=int,default=60000)
-            add_options(command)
+            add_options(command,profile='SD')
             if action == 'build':
                 command.add_argument('--output', required=True, type=Path)
         else:
@@ -46,7 +46,7 @@ def main(argv=None):
         if args.action == 'check':
             result,payloads,tables,_ = prepare(args.client_data, args.server_dbc, args.locale, args.male_id, args.female_id)
             check_appearance(args.client_data,args.server_dbc,args.locale,args.blue_eyes,args.npc_eye_sets,args.eye_glow_factor)
-            result['options']=dict(blue_eyes=bool(args.blue_eyes or args.npc_eye_sets),npc_eye_sets=args.npc_eye_sets,eye_glow_factor=args.eye_glow_factor)
+            result['options']=dict(blue_eyes=bool(args.blue_eyes or args.npc_eye_sets),npc_eye_sets=args.npc_eye_sets,eye_glow_factor=args.eye_glow_factor,glow_effect='ordinary-blood-elf' if (args.blue_eyes or args.npc_eye_sets or args.eye_glow_factor<1) else 'unchanged')
             if args.include_npcs:
                 scope,aliases=validate_tables(payloads['DBFilesClient/CreatureDisplayInfo.dbc'],tables['CreatureDisplayInfo'],
                                              args.male_id,args.female_id,args.npc_alias_start)

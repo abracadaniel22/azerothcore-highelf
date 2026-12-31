@@ -2,7 +2,7 @@
 
 Adapts Night Elf standing animations to the High Elf race, giving both genders a distinct silhouette from Blood Elves. Inspired by Vanilla High Elves, which used modified Night Elf models and animations.
 
-Includes both NPC-derived eye sets and 40% blue glow by default. High Elf anatomy, other animations and gameplay stay intact; Horde Blood Elves are unaffected.
+Includes both blue/violet NPC iris sets on green-base face artwork, with the ordinary Blood Elf eye glow by default. High Elf anatomy, other animations and gameplay stay intact; Horde Blood Elves are unaffected.
 
 ![SD High Elves and Blood Elves](../docs/images/sd-blood-elf-comparison.jpg)
 
@@ -15,10 +15,11 @@ Includes both NPC-derived eye sets and 40% blue glow by default. High Elf anatom
 ## Requirements
 
 - Working [base High Elf race](../../README.md), WoW 3.3.5a build 12340 and original SD models matching the [profile](profiles/wotlk-12340-sd.json).
+- Original SD green-eye face textures in your client archives; the checker locates fingerprint-matched originals even when later patches override them.
 - Python 3.8+ and the sibling `shared-tools/` folder.
 - Access to the client `Data` folder, server `dbc` folder and world database. No core rebuild is needed after the base race is installed.
 
-Start from the base High Elf installation. Roll back an existing idle/model-isolation installation before rebuilding. The separate [pale-eye extra](../high-elf-pale-eyes-sd/README.md) is for users who want eyes without the idle.
+Start from the base High Elf installation. When upgrading, roll back existing eye/idle layers with their receipts before rebuilding. The separate [pale-eye extra](../high-elf-pale-eyes-sd/README.md) is for users who want eyes without the idle.
 
 ## Installation
 
@@ -53,9 +54,9 @@ If the check fails, resolve the reported problem before continuing.
 python -B neutral_idle.py build --client-data "$clientData" --server-dbc "$serverDbc" --locale enUS --output "$bundle" --include-npcs
 ```
 
-Check/build leave the installation unchanged. The package includes both genders' neutral idle, both NPC eye sets, 40% glow and the [149 reviewed NPC templates](../shared-tools/npc-idle/README.md).
+Check/build leave the installation unchanged. The package includes both genders' neutral idle, both NPC eye sets, ordinary Blood Elf glow and the [149 reviewed NPC templates](../shared-tools/npc-idle/README.md).
 
-Remove `--include-npcs` from both commands for players only. Add `--keep-base-appearance` to both for original eyes and glow. Use `--eye-glow-factor` to choose another glow strength.
+Remove `--include-npcs` from both commands for players only. Add `--keep-base-appearance` to both for original eyes and glow. The ordinary glow uses its native strength (`--eye-glow-factor 1`); a lower value dims that effect.
 
 ### 5. Back up and stop the game
 

@@ -24,7 +24,7 @@ Anything extra or too intrusive should be added as optional features in the "ext
 
 See the [extras guide](extras/README.md) to choose SD or HD:
 
-- **Neutral idle pose:** [SD](extras/high-elf-neutral-idle-pose-sd/README.md) / [HD](extras/high-elf-neutral-idle-pose-hd/README.md). Night Elf standing animations give High Elves a distinct silhouette, inspired by their Vanilla appearance. Includes pale NPC eyes and 40% glow by default, with optional NPC posing through `--include-npcs`.
+- **Neutral idle pose:** [SD](extras/high-elf-neutral-idle-pose-sd/README.md) / [HD](extras/high-elf-neutral-idle-pose-hd/README.md). Night Elf standing animations give High Elves a distinct silhouette, inspired by their Vanilla appearance. Includes both NPC eye sets by default: SD uses green-base artwork and ordinary Blood Elf glow; HD retains 40% blue glow. Optional NPC posing is available through `--include-npcs`.
 - **High Elf pale eyes from NPCs:** [SD](extras/high-elf-pale-eyes-sd/README.md) / [HD](extras/high-elf-pale-eyes-hd/README.md). The same eye choices and glow options for users who do not want the idle pose.
 - Compatibility with mod-individual-progression and Arcane Torrent for warriors (thanks to Dasbadman).
 

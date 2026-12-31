@@ -1,5 +1,19 @@
 # Validation of the optional extras
 
+Current SD appearance uses original green-eye face shading with NPC blue/violet iris details and the ordinary Blood Elf glow at native strength. Earlier SD reduced-blue-glow results below describe superseded builds. HD appearance remains unchanged.
+
+## SD green-base eyes and ordinary glow
+
+Both SD installers now generate the accepted green-base blue/violet eye artwork for both genders. Their 800 textures and eight eye-glow skin files match the accepted classless client byte-for-byte. The ordinary Blood Elf eye geometry, texture and native opacity replace the alternate glow binding on isolated High Elf models; body/equipment sections and original Blood Elf assets are preserved. HD behavior is unchanged.
+
+Original 128-pixel artwork is selected by fingerprint across local archives, including when later patches shadow it with larger textures. These source records are rechecked before file installation. No game artwork is included in the source release.
+
+Fresh full-idle/NPC and pale-eye packages passed command-line file installation, generated SQL installation in disposable databases, verification and exact file/database rollback. An older eye package is refused until rollback; rollback followed by replacement installation passed. Layering the pale-eye package over pose-only isolated models generated no new model-routing SQL, preserved both model files and cameras exactly, and rolled back both layers exactly. Optional dimming scales only the ordinary opacity channel. HD retained-bundle artwork/model and install/rollback regression checks also passed.
+
+The accepted live client was read only during these release checks; no live installation or realm changed and nothing was pushed. Earlier SD reduced-blue-glow sections below are historical.
+
+## Historical validation
+
 The cleanup was checked against compact local asset fixtures and isolated test databases. No live realm, client installation, account permissions, character data, or classless gameplay files were modified by these checks.
 
 - Shared tools: 22 tests, including transactional SQL guards and interrupted-file recovery.

@@ -61,6 +61,9 @@ def records(bundle, client_data, server_dbc, manifest):
 
 
 def verify_inputs(manifest, client_data):
+    if manifest.get('archive_source_inputs'):
+        from .sd_appearance.source_assets import verify
+        verify(manifest['archive_source_inputs'],client_data)
     if not manifest['client_inputs']:
         return
     with ClientFiles(str(client_data), manifest['locale']) as client:
