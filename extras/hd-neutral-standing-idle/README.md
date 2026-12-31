@@ -1,20 +1,31 @@
 # Optional HD High Elf standing idle and portrait extra
 
-Source release candidate for the **upstream High Elf + converted HD Blood Elf** baseline. Both genders are included. The current HD appearance has been accepted by the author in game; see [release notes](RELEASE-NOTES.md) for scope, validation limits, and known issues.
+**Choose this for the supported HD model pack.** Includes both genders and portrait framing. For new installs, use default idle here and the [standalone HD appearance extra](../hd-appearance/README.md) only if eyes/glow changes are wanted. See the [selection and installation guide](../README.md).
 
-![In-game HD comparison showing male and female elf models in Silver Covenant and ranger armor](docs/images/high-elf-hd-comparison.png)
+Source release candidate for the **upstream High Elf + converted HD Blood Elf** baseline. Both genders are included. The accepted female right-arm refinement is included. See [release notes](RELEASE-NOTES.md) for scope, validation and known issues.
 
-In-game HD comparison with male and female models in Silver Covenant and ranger armor. NPC model routing is a [separate optional extra](../high-elf-npc-idle/README.md).
+![HD Blood Elves left and neutral-standing High Elves right](../docs/images/hd-blood-elf-comparison.jpg)
 
-| Female comparison | Male comparison |
+| | |
 |---|---|
-| ![Female HD elf stance comparison](docs/images/high-elf-hd-female-comparison.png) | ![Male HD elf stance comparison](docs/images/high-elf-hd-male-comparison.png) |
+| ![HD male character creation](../docs/images/hd-character-male.png) | ![HD female character creation](../docs/images/hd-character-female.png) |
+
+[More screenshots](../docs/SCREENSHOTS.md#hd)
 
 The extra copies the installed HD models into independent High Elf paths, retargets all four same-gender HD Night Elf Stand variants, retains native Blood Elf face/jaw/ear motion, and reframes the type-0 unit-portrait camera for the new posture. The creation camera remains native. Meshes, proportions, skinning, equipment attachment bindings, and non-standing animations are preserved. Horde Blood Elves continue using their original files and display IDs.
 
+<details>
+<summary>Animation details and legacy integrated appearance switches</summary>
+
 The HD profile calibrates collarbone, upper-arm, forearm and palm rest directions between the different meshes. The male neck gradually blends toward upright Blood Elf alignment (20% lower neck, 35% upper neck, 50% head) while preserving the neutral stance's joint translations. Hair-only bones are identified from all four LOD skins, excluding any bone used by other geosets. Native hairstyle bends and secondary movement are retained in the corrected head frame, including ponytail rest rotations; small tapered strand offsets provide clearance around the new body stance. Shared ear/face bones remain native. Bulky armor and individual hairstyles still require in-game review.
 
-The defaults preserve all baseline appearance choices and glow. Optional switches are independent:
+The defaults preserve all baseline appearance choices and glow. Appearance switches are described below.
+
+The female shoulder refinement aligns the collarbone, upper-arm and forearm anatomical planes between the HD rigs, then rotates the collarbones forward by 18 degrees in the chest frame. Animated shoulder offsets follow that rotation, preserving clavicle and arm lengths across all four standing variants. This corrects the rearward shoulder cap while preserving head, hair, portrait, grounded feet, materials and non-standing animations. Male posing is unchanged. The local regression uses `HIGH_ELF_HD_FEMALE_SHOULDER_MODEL`, `HIGH_ELF_HD_FEMALE_SHOULDER_BASELINE`, `HIGH_ELF_HD_FEMALE_SHOULDER_NATIVE` and `HIGH_ELF_HD_FEMALE_SHOULDER_DONOR`.
+
+The baseline female arm pass rotates each whole arm inward by six degrees in the chest frame, after glow processing. Only the two upper-arm standing rotation tracks are replaced; shoulder locations, limb lengths, elbow bend, finger pose, and all other existing model bytes are preserved. This brings the arms closer to the Blood Elf torso while retaining the donor's motion. Local final-arm regression uses `HIGH_ELF_HD_FEMALE_ARM_MODEL` and `HIGH_ELF_HD_FEMALE_ARM_BASELINE`; the shoulder regression above compares the preceding shoulder-stage models.
+
+The final pass then replaces only the anatomical right upper-arm and forearm standing rotations using the accepted B reference. That reference is generated locally with a 14-degree shoulder sweep, 25% shoulder-plane correction and six-degree projected arm slant, then transferred onto the existing shoulders. The left arm, all shoulder positions and other visuals remain unchanged. All four standing variants are checked for segment-length preservation and reference alignment. The optional `HIGH_ELF_HD_RIGHT_ARM_CASE` regression verifies byte-for-byte equality with the locally retained accepted model.
 
 Male front/back hair uses the original target Blood Elf's neutral **Stop** pose (animation ID 3), smoothly carried between the current head and chest frames. Only subdued head-relative native secondary deltas are added, fading to zero at the loop endpoints. Ponytail groups retain their existing accepted animation. The optional local motion regression accepts a generated male M2 through `HIGH_ELF_HD_MALE_MODEL` and checks every sampled key and loop endpoint across all four variants. Some body/armor contact remains; visual matching of individual hairstyles is required.
 
@@ -31,9 +42,14 @@ The female idle legs use a reach-limited wider stance guided by the size-adjuste
 The stance permits a small bounded fore/aft ankle adjustment to achieve a width closer to the Night Elf reference while maintaining leg reach and grounded soles. The current pinned profile reaches about 93% of the size-adjusted donor width; fore/aft adjustment is capped at 0.030 model units.
 
 - `--blue-eyes`: limits selectable High Elf face records to existing blue-eye entries. Skin choices and stored character appearances are not rewritten. Existing characters can retain their previous face until customized normally.
+- `--npc-eye-sets`: adds both accepted NPC iris/sclera choices to both genders, as described below. This includes `--blue-eyes` filtering.
 - `--eye-glow-factor 0.4`: scales only dedicated blue-eye opacity values to 40%, in the isolated High Elf models. Original bitmaps and green-eye materials remain unchanged. Omit it for native glow.
 
 Classes, starting zones, racial spells, languages, stats, and gameplay settings are unchanged.
+
+</details>
+
+The final female correction reproduces the accepted right-arm-only pose while retaining the existing shoulders and left arm. It is generated from the original local models; no prepared model file is required.
 
 ## Requirements and dependencies
 
@@ -62,9 +78,33 @@ To opt into appearance changes, add either or both switches to check/build:
 --blue-eyes --eye-glow-factor 0.4
 ```
 
+### Optional NPC eye choices (HD only)
+
+For appearance choices independent of animations, use the [standalone HD appearance extra](../hd-appearance/README.md). It works with the base animations or on top of default HD idle. The integrated flags below remain available; use one installation route, not both.
+
+Use `--npc-eye-sets` to give each gender twenty faces on each of the ten natural skin tones: the same ten facial features with two eye choices. The UI order is:
+
+| Gender | Faces 1–10 | Faces 11–20 |
+|---|---|---|
+| Male | Male NPC teal eyes | Female NPC violet eyes, adapted to the male face |
+| Female | Female NPC violet eyes | Male NPC teal eyes, adapted to the female face |
+
+The accepted iris/sclera artwork is applied to the player face layers; whole NPC faces are not pasted onto player skins. Existing body palettes remain available. Pale/DK skin indices outside the ten natural tones are not converted. Original Horde Blood Elf textures, including their DK appearances, remain unchanged.
+
+The eye textures affect the perceived hue, sclera and softness. The separate glow overlay still uses one opacity setting for all faces; the twenty choices do not have independently adjustable glow intensity. `--npc-eye-sets` implies blue-eye face filtering but leaves glow at its native value unless `--eye-glow-factor` is also supplied. For both eye sets with the accepted reduced glow:
+
+```text
+python -B hd_idle.py check --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --npc-eye-sets --eye-glow-factor 0.4
+python -B hd_idle.py build --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --npc-eye-sets --eye-glow-factor 0.4 --output "D:/Work/hd-high-elf-idle-eyes"
+```
+
+These commands build the full HD idle extra. To change its integrated appearance settings, roll back the preceding bundle and SQL before rebuilding from the restored baseline. Alternatively, leave its appearance settings at defaults and install the standalone appearance extra afterward. Matching client and server `CharSections.dbc` files are required, and every connecting client needs the generated archive. No additional SQL is introduced by the eye option itself. The separate NPC model-routing extra is not required.
+
+Generation reads 302 fingerprinted textures from the supported, locally installed HD pack ([shared eye profile](../shared-tools/neutral_lib/hd_appearance/npc-eye-profile.json)). It produces 600 isolated High Elf face textures and adds 200 face records across the two genders to both client and server tables. The encoder preserves the original opaque palettized BLP2 format, dimensions, mip layout and non-eye colors; unsupported or modified inputs are rejected. No NPC or player game textures are bundled with the source.
+
 The default display/model IDs are male 40076 and female 40075. Both client and server tables must have these IDs free. Use `--male-id` / `--female-id` to choose verified unused IDs if needed. SQL checks database collisions separately when applied.
 
-Build output must be a new directory separate from input installations. Check/build do not write to the client, server, or databases. Output contains a merged global archive, three server DBCs (four with blue-eye filtering), a hash manifest with model-preservation reports, and install/rollback SQL.
+Build output must be a new directory separate from input installations. Check/build do not write to the client, server, or databases. Output contains a merged global archive, three server DBCs (four with blue-eye filtering or NPC eye sets), a hash manifest with model-preservation reports, and install/rollback SQL.
 
 ## Install
 
@@ -88,6 +128,8 @@ Existing High Elf characters obtain the new display routing from the race data o
 ## Rollback and recovery
 
 Stop worldserver and close affected clients. Keep the receipt: it includes exact file backups, hashes, a journal and SQL copies.
+
+If characters use the added eye-set faces 11–20 (stored face indices 20–29), first return them to faces 1–10 while the extra is still installed. Rollback does not migrate saved character appearances; removing those added records otherwise leaves an unsupported face selection.
 
 ```text
 python -B hd_idle.py rollback --receipt "D:/Backups/hd-high-elf-idle" --confirm-stopped
@@ -116,4 +158,4 @@ Before release, test both genders in-game: all standing variants and loop transi
 
 Source-only GPL-2.0-only, using the shared helper library and its [third-party notices](../shared-tools/THIRD_PARTY_NOTICES.md). The distribution contains code, fingerprints and documentation. Generated MPQs, M2/SKIN/ANIM files and DBCs contain game assets and are local build artifacts; do not put them into a source contribution or push them. No asset downloads, provider substitutions, executable edits, or source pushes are performed.
 
-Run source checks with `python -B -m unittest test_hd_idle -v`. Local integration checks additionally use `HIGH_ELF_HD_CLIENT_DATA`, `HIGH_ELF_HD_SERVER_DBC`, and `HIGH_ELF_HD_BUNDLES` (a JSON array of built bundle paths). Only a compact dependency fixture is created; no full client copy is needed.
+Run source checks with `python -B -m unittest test_hd_idle -v`. Local integration checks additionally use `HIGH_ELF_HD_CLIENT_DATA`, `HIGH_ELF_HD_SERVER_DBC`, and `HIGH_ELF_HD_BUNDLES` (a JSON array of built bundle paths). Only a compact dependency fixture is created; no full client copy is needed. The [standalone appearance suite](../hd-appearance/README.md) owns the shared eye tests. Its opt-in accepted-eye regression uses `HIGH_ELF_HD_EYE_BUNDLE` and `HIGH_ELF_HD_ACCEPTED_EYES` to compare all 600 generated textures with a locally retained, accepted prototype archive; these reference assets are not distributed.

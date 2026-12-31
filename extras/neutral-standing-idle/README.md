@@ -1,5 +1,7 @@
 # Neutral standing idle for High Elves (optional extra)
 
+**Choose this for original SD models.** Includes both genders and portrait framing; eye/glow changes are a [separate optional SD appearance extra](../sd-appearance/README.md). See the [selection and installation guide](../README.md) before combining modules.
+
 Retargets the same-gender Night Elf **neutral Stand** motion onto independent
 male and female High Elf models. The original Blood Elf mesh, proportions,
 skeleton, skinning and attachment bindings are retained. Horde Blood Elf models
@@ -12,6 +14,16 @@ combat, casting, mounted and emote animations remain original.
 **This extra preserves the base mod's classes, starting zone, racial abilities,
 languages, skills and customization options.** It requires no classless module.
 It does not impose particular skins, face options or eye-glow intensity.
+
+## SD preview
+
+![Original SD Blood Elves left and neutral-standing High Elves right](../docs/images/sd-blood-elf-comparison.jpg)
+
+| | |
+|---|---|
+| ![SD male character creation](../docs/images/sd-character-male.png) | ![SD female character creation](../docs/images/sd-character-female.png) |
+
+[More screenshots](../docs/SCREENSHOTS.md#sd)
 
 ## Status and requirements
 

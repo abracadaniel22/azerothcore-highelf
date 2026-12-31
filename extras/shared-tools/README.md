@@ -1,6 +1,6 @@
 # Shared tooling for the optional High Elf extras
 
-This source-only library provides WotLK MPQ/DBC/model readers, animation preservation checks, model-routing helpers, world SQL generation, and guarded file installation/rollback. It has no dependency on the SD, HD, or NPC modules and does not apply a game patch by itself.
+This source-only library provides WotLK MPQ/DBC/model readers, animation preservation checks, model-routing helpers, world SQL generation, and guarded file installation/rollback. It also owns the shared SD/HD appearance installation, eye generation and opacity controls. It has no dependency on the SD, HD idle, HD appearance, or NPC modules and does not apply a game patch by itself.
 
 Keep this directory beside the selected extra:
 
@@ -9,7 +9,9 @@ extras/
   shared-tools/
   neutral-standing-idle/       # choose SD
   hd-neutral-standing-idle/    # or choose HD
-  high-elf-npc-idle/           # optional; currently validated with HD
+  hd-appearance/              # optional HD eyes; works without idle
+  sd-appearance/              # optional SD eyes; choose the matching profile
+  high-elf-npc-idle/           # optional; SD/HD archive requirements apply
 ```
 
 SD uses its own `sd_lib` transformations and profile. HD uses its own transformations and profile. The NPC extra uses shared bundle helpers directly; neither the SD nor HD installer source is required for running the NPC tool. Its generated NPC patch still depends on the independent High Elf models already being installed in game.
@@ -24,7 +26,7 @@ From the repository root:
 python -B extras/run_checks.py
 ```
 
-This runs the shared, SD, HD, and NPC test suites in separate processes. Local asset/database checks are opt-in through the documented environment variables; skips are reported rather than counted as runtime validation. No live realm settings are changed by the default source checks.
+This runs the shared, SD idle/appearance, HD idle/appearance, and NPC test suites in separate processes. Local asset/database checks are opt-in through the documented environment variables; skips are reported rather than counted as runtime validation. No live realm settings are changed by the default source checks.
 
 ## Shared file operations
 

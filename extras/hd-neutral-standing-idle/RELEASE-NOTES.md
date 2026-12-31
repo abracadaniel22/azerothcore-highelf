@@ -8,9 +8,14 @@ Optional standing animations for male and female High Elves, installed after the
 - Calibrated arms, native ear and facial motion, and a blended upright male neck.
 - Same-model Blood Elf Stop-based front/back hair posing, subdued loop motion, and hairstyle clearance corrections. Accepted ponytail/pigtail motion is retained.
 - Wider, grounded female stance and adjusted unit-frame portrait framing.
+- Female shoulder/arm anatomical-plane calibration and chest-relative forward collarbone rotation, with animated reach preserved. Four-variant structural, hair, stance and portrait checks passed; the installed refinement awaits the author's in-game visual review.
+- Final female anatomical-right-arm correction from the accepted B pose, retaining the existing shoulders and opposite arm. The preceding six-degree whole-arm relaxation remains the baseline for the left arm.
 - Optional blue-eye face filtering and optional blue glow opacity adjustment; both are disabled by default.
+- Optional `--npc-eye-sets`: twenty faces per gender on the ten natural skin tones, with both male NPC teal and female NPC violet iris/sclera choices. This includes blue-eye filtering; glow opacity remains a separate option. Textures are generated locally from fingerprinted HD inputs.
 
 Horde Blood Elf models remain unchanged. High Elf anatomy, attachment bindings, non-standing animation sequences, classes, starting zones, racials, and gameplay are preserved. The installer preserves the existing skin palette; the author's separate ten-skin configuration is not imposed on other installations.
+
+The eye/face options are also available as a [standalone HD appearance extra](../hd-appearance/README.md), independent of idle animations. Both entrypoints use the same shared appearance generator.
 
 ## Compatibility and installation
 
@@ -24,12 +29,16 @@ The author has tested and accepted the final HD appearance in game on the local 
 
 Individual hair/armor combinations may still clip; this is a calibrated retarget, not cloth simulation. Other HD revisions are not supported by inference. A recent client crash report showed a failed 4 MB texture allocation in `blp.cpp`; its cause and relationship to this extra are unconfirmed. No stability fix is claimed.
 
-The Common-language compatibility correction, NPC model substitutions, NPC player skin experiments, account permissions, and classless gameplay changes are outside the player idle installer. The failed NPC player presets and transparent face-layer experiment are excluded.
+The Common-language compatibility correction, NPC model substitutions, whole-NPC player skin experiments, account permissions, and classless gameplay changes are outside the player idle installer. The accepted eye-only conversions are optional; the failed whole-face presets and transparent face-layer experiment are excluded.
 
-The package additionally includes the separately installed [optional NPC model extra](../high-elf-npc-idle/README.md). It routes only selected Silver Covenant and explicitly named High Elf NPCs to the installed High Elf models. It does not add player skin presets. Its initial validated profile targets the HD global patch-z layout; SD NPC integration is not yet validated. See its own installation, SQL, and rollback instructions.
+The [optional NPC routing extra](../high-elf-npc-idle/README.md) is separate. Its current source scope contains 149 templates / 195 model slots / 164 aliases: the previous 50 plus 99 identity-reviewed templates with local static placements. All previous 68 alias assignments remain stable. Fourteen recommended candidates without static placements remain excluded. Mixed-race templates change only eligible High Elf slots; legacy/unique meshes and excluded identities remain unchanged.
 
-The expanded NPC scope now covers 50 confirmed compatible creature templates (81 display slots, 68 aliases), including named Dalaran, Allerian, Highvale and Quel'Lithien High Elves. The original 27 alias assignments remain stable. Legacy/unique models and unconfirmed identities remain unchanged. Expanded-scope file and disposable-database checks passed; newly added NPCs have not yet received in-game visual acceptance. Existing 16-template installations must be rolled back before installing this replacement scope.
+The latest scope passed source, disposable-database, archive preservation and live installation checks on the classless SD realm. It has not been installed on the HD realm; that realm retains the earlier NPC installation. Expanded-roster in-game visual/encounter acceptance remains pending. Previous NPC installations must be rolled back before installing this replacement scope. See the [selection guide](../README.md) for archive-layout limitations and layering order.
+
+### Final female right arm
+
+The installer now generates the accepted B arm reference from the original local HD models and transfers only its anatomical right upper-arm/forearm standing rotations onto the current pose. Existing shoulders, left arm, hair, portraits, glow and non-standing animations are preserved. Both the correction alone and a fresh full eye/glow build reproduce the accepted local female model byte-for-byte. No prepared game model is included in the source.
 
 ## Distribution
 
-GPL-2.0-only source and documentation, with the existing shared-library notices. Preserve the shared-tools directory with the selected extra directories in source packages. Generated MPQs, DBCs, M2/SKIN/ANIM/BLP assets, local credentials, installation receipts, and local database contents must remain outside the release archive. This candidate has not been published or pushed.
+GPL-2.0-only source and documentation, with the existing shared-library notices. Preserve the shared-tools directory with the selected extra directories in source packages. Generated MPQs, DBCs, M2/SKIN/ANIM/BLP assets, local credentials, installation receipts, and local database contents must remain outside the release archive. Earlier source revisions have been pushed; the current local changes are not yet pushed. The new screenshots and final right-arm correction are prepared locally; nothing has been pushed for this update.
