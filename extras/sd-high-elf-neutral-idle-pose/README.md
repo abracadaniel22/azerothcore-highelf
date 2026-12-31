@@ -1,4 +1,4 @@
-# Neutral standing idle for High Elves (optional extra)
+# High Elf neutral idle pose — SD
 
 **Choose this for original SD models.** Includes both genders and portrait framing; eye/glow changes are a [SD High Elf pale eyes extra](../sd-high-elf-pale-eyes/README.md). See the [selection and installation guide](../README.md) before combining modules.
 
@@ -70,6 +70,14 @@ with explicitly chosen `--male-id` and `--female-id`. The generated SQL separate
 checks database collisions when the operator applies it.
 
 Do not distribute generated files: the contribution consists of source and docs.
+
+## Optional NPCs
+
+Add `--include-npcs` to both check and build to give the same neutral pose to the **149 reviewed NPC templates** as well as players. Leave it out for players only. The 195 selected NPC slots retain their original appearance, outfits, voices and behavior; mixed-race templates keep their other model slots.
+
+NPC records are merged into this idle bundle's client archives and server display table. The generated SQL installs and rolls back player and NPC metadata together in one transaction. Use the normal install/verify/rollback commands below; no separate NPC installer is needed. Default NPC aliases are 60000–60163; `--npc-alias-start` selects another free range if required. Both DBC and world-SQL collision checks still apply.
+
+[Scope, NPC screenshots, upgrades and custom NPCs](../shared-tools/npc-idle/README.md).
 
 ## Install
 

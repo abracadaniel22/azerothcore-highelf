@@ -28,17 +28,17 @@ The "extras" directory contains optional features that can be installed on top o
 
 - Compatibility patch to work with mod-individual-progression (thanks to Dasbadman)
 - Arcane Torrent spell for High Elf warriors (thanks to Dasbadman)
-- [Neutral standing idle](extras/neutral-standing-idle/README.md): optional male/female
+- [High Elf neutral idle pose (SD)](extras/sd-high-elf-neutral-idle-pose/README.md): optional male/female
   standing-animation extra, preserving original Blood Elves and race gameplay
   (SD models; source-only).
-- [HD standing idle and portraits](extras/hd-neutral-standing-idle/README.md): optional
+- [High Elf neutral idle pose (HD)](extras/hd-high-elf-neutral-idle-pose/README.md): optional
   HD-profile installer for both genders; eye/glow changes are off by default
   (supported HD model pack; source-only).
 - [SD High Elf pale eyes (from NPCs)](extras/sd-high-elf-pale-eyes/README.md) and
   [HD High Elf pale eyes (from NPCs)](extras/hd-high-elf-pale-eyes/README.md): separate optional
   blue-eye filtering, two NPC-inspired eye sets and reduced glow. Idle is not required.
-- [Optional High Elf NPC models](extras/high-elf-npc-idle/README.md): reviewed
-  compatible NPC display routing, preserving outfits, voices and behavior.
+- [Optional NPC neutral idle](extras/shared-tools/npc-idle/README.md): reviewed
+  NPC routing included with either idle installer through `--include-npcs`, preserving outfits, voices and behavior.
 - [Shared tooling](extras/shared-tools/README.md): required source helpers for these
   extras; no SD/HD patch is installed by the shared package itself.
 

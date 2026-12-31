@@ -25,6 +25,7 @@ from hd_models import transform, PROFILE
 from female_arms import settle_female_arms, correct_female_right_arm
 from neutral_lib.hd_appearance.appearance import blue_faces, glow
 from neutral_lib.hd_appearance import npc_eyes
+from neutral_lib.npc_idle import validate_tables, include_in_bundle
 
 
 def load(args):
@@ -114,6 +115,9 @@ def load(args):
             if digest(client.find(key)[0]) != value:
                 raise ValueError('Input changed during check')
     client_tables, server_tables, routing = isolate_models(originals, server_originals, args.male_id, args.female_id)
+    if getattr(args,'include_npcs',False):
+        validate_tables(client_tables['CreatureDisplayInfo'],server_tables['CreatureDisplayInfo'],
+                        args.male_id,args.female_id,args.npc_alias_start)
     return dict(root=root, server=server, archive=path, inputs=inputs, assets=assets,
                 client_tables=client_tables, server_tables=server_tables,
                 server_originals=server_originals, routing=routing, preserved=preserved,
@@ -212,6 +216,8 @@ def build(args):
         for name, expected in manifest['native_payloads'].items():
             if digest(archive.read_file(name)) != expected:
                 raise ValueError('Archive readback mismatch')
+    if getattr(args,'include_npcs',False):
+        include_in_bundle(staging,manifest,args.male_id,args.female_id,args.npc_alias_start)
     write_json(staging / 'manifest.json', manifest)
     os.replace(str(staging), str(output))
     return manifest
@@ -229,6 +235,8 @@ def main(argv=None):
             command.add_argument('--base-patch', default='patch-z.mpq')
             command.add_argument('--male-id', type=int, default=40076)
             command.add_argument('--female-id', type=int, default=40075)
+            command.add_argument('--include-npcs',action='store_true',help='Also route the 149 reviewed NPC templates to the neutral idle models')
+            command.add_argument('--npc-alias-start',type=int,default=60000)
             command.add_argument('--blue-eyes', action='store_true')
             command.add_argument('--npc-eye-sets', action='store_true',
                                  help='Add twenty NPC-style male/female faces on the ten natural skins; includes blue-eye filtering')
@@ -249,7 +257,8 @@ def main(argv=None):
             result = load(args)
             result = dict(compatible=True, profile='HD', routing=result['routing'],
                           options=dict(blue_eyes=bool(args.blue_eyes or args.npc_eye_sets),
-                                       eye_glow_factor=args.eye_glow_factor, npc_eye_sets=args.npc_eye_sets))
+                                       eye_glow_factor=args.eye_glow_factor, npc_eye_sets=args.npc_eye_sets,
+                                       include_npcs=args.include_npcs))
         elif args.action == 'build':
             result = build(args)
             result = dict(built=str(args.output), genders=list(result['models']), options=result['options'])

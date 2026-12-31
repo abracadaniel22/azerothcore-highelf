@@ -2,7 +2,7 @@
 
 **HD eyes/glow only; idle is optional.** Use this with the supported HD assets. For SD, choose [SD pale eyes](../sd-high-elf-pale-eyes/README.md). See the [selection and installation guide](../README.md) for combinations and SQL requirements.
 
-Custom player eye/face choices **without changing standing animations**. Works with the upstream High Elf + supported HD Blood Elf baseline, or on top of the default [HD neutral idle extra](../hd-neutral-standing-idle/README.md). The idle installer and Night Elf animation assets are not dependencies.
+Custom player eye/face choices **without changing standing animations**. Works with the upstream High Elf + supported HD Blood Elf baseline, or on top of the default [HD neutral idle extra](../hd-high-elf-neutral-idle-pose/README.md). The idle installer and Night Elf animation assets are not dependencies.
 
 The unmodified baseline keeps its existing Blood Elf-derived skins and faces. This extra does not add whole NPC skins or force a ten-skin body palette. It changes only High Elf face selection, optional eye artwork, and optional blue glow. Horde Blood Elves, anatomy, hair, outfits, portraits, classes, starting zones, racials, languages and gameplay remain unchanged.
 
@@ -31,7 +31,7 @@ With NPC eye sets:
 
 Facial features repeat between banks; only the eyes differ. Male eye surrounds receive the accepted matching correction. Female native eyelids and surrounding face artwork are retained. Hue/sclera affects perceived brightness; glow opacity is one shared setting, not a separate per-face control. Pale/DK skin indices outside the ten natural tones are not converted. Existing body palette records are preserved.
 
-Whole-NPC fixed-face presets and the failed transparent face-layer experiment are excluded. The [NPC model extra](../high-elf-npc-idle/README.md) remains separate.
+Whole-NPC fixed-face presets and the failed transparent face-layer experiment are excluded. NPC posing is selected through `--include-npcs` in the [idle installer](../hd-high-elf-neutral-idle-pose/README.md).
 
 ## Requirements and model isolation
 
@@ -81,7 +81,7 @@ Every connecting client needs matching appearance data. Build separately against
 
 ## Combining extras
 
-Recommended order: **base High Elf + HD pack → default HD idle (if wanted) → HD appearance → optional NPC routing**. Omit idle to retain the original Blood Elf animations. This appearance installer never applies idle/portrait changes.
+Recommended order: **base High Elf + HD pack → HD idle with optional `--include-npcs` → HD pale eyes**. Omit idle to retain the original Blood Elf animations. This appearance installer never applies idle/portrait changes.
 
 Keep separate receipts and undo layers in reverse order. If eye options were already installed through the older HD idle installer, roll back that bundle and SQL, rebuild/install idle with default appearance settings, then install this extra. The integrated flags remain available for compatibility, but do not apply both routes to the same baseline. Existing face slots 20–29 are rejected instead of duplicating eye sets.
 

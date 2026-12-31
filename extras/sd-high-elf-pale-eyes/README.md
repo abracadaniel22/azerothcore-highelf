@@ -2,7 +2,7 @@
 
 **SD eyes/glow only; idle is optional.** For supported HD assets, choose [HD pale eyes](../hd-high-elf-pale-eyes/README.md). See the [selection and installation guide](../README.md) for combinations and SQL requirements.
 
-Adds NPC-style blue/violet eyes to the original SD High Elf player faces. This is independent of the [SD neutral idle](../neutral-standing-idle/README.md): original Blood Elf animations or an existing High Elf idle/portrait correction are preserved. No HD assets or classless gameplay module is required.
+Adds NPC-style blue/violet eyes to the original SD High Elf player faces. This is independent of the [SD neutral idle](../sd-high-elf-neutral-idle-pose/README.md): original Blood Elf animations or an existing High Elf idle/portrait correction are preserved. No HD assets or classless gameplay module is required.
 
 **Status:** installed on the local classless SD client/realm with the existing idle, portrait fix and reduced glow retained. Structural checks passed; a complete in-game face/skin/animation acceptance matrix remains pending. The installer does not require classless gameplay.
 
@@ -75,7 +75,7 @@ python -B sd_appearance.py rollback --receipt "D:/Backups/high-elf-sd-eyes" --co
 
 Apply that receipt's `rollback.sql` only if installation SQL was applied. Roll back later extras first; file hashes protect unrelated later edits. Receipts restore the exact preceding archive(s), appearance table, models and animations. See shared [recovery notes](../shared-tools/docs/ROLLBACK.md).
 
-Recommended layering: base High Elf + SD assets → optional SD idle → SD appearance → any separately compatible NPC routing. Do not install both SD and HD appearance profiles on the same client. NPC conversion remains a separate extra; the classless SD installation has passed structural/database checks, with representative visual acceptance pending.
+Recommended layering: base High Elf + SD assets → SD idle with optional `--include-npcs` → SD pale eyes. Do not install both SD and HD appearance profiles on the same client. NPC conversion is selected within the idle installer; the classless SD installation has passed structural/database checks, with representative visual acceptance pending.
 
 ## Source and checks
 

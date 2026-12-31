@@ -87,7 +87,7 @@ def prepare(client_data, server_dbc, locale, male_id=40076, female_id=40075):
     return manifest, payloads, server_tables, server
 
 
-def build_bundle(client_data, server_dbc, locale, output, male_id=40076, female_id=40075):
+def build_bundle(client_data, server_dbc, locale, output, male_id=40076, female_id=40075, include_npcs=False, npc_alias_start=60000):
     output = Path(output).resolve()
     if output.exists():
         raise ValueError('Build output must not already exist')
@@ -115,6 +115,9 @@ def build_bundle(client_data, server_dbc, locale, output, male_id=40076, female_
         with (staging / name).open('w', encoding='utf8', newline='\n') as handle:
             handle.write(text)
     manifest['manual_sql'] = {name: digest((staging / name).read_bytes()) for name in ('install.sql', 'rollback.sql')}
+    if include_npcs:
+        from neutral_lib.npc_idle import include_in_bundle
+        include_in_bundle(staging,manifest,male_id,female_id,npc_alias_start)
     json_write(staging / 'manifest.json', manifest)
     os.replace(str(staging), str(output))
     return manifest

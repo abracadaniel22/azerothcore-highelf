@@ -8,12 +8,12 @@ Install and test the [base High Elf race](../README.md#installation) first: char
 
 | I want… | SD client | Supported HD client | Dependency |
 |---|---|---|---|
-| Neutral standing motion for both genders and unit-frame portrait framing | [SD idle](neutral-standing-idle/README.md) | [HD idle](hd-neutral-standing-idle/README.md) | Working base race and matching models |
+| Neutral standing motion for both genders and unit-frame portrait framing | [SD idle](sd-high-elf-neutral-idle-pose/README.md) | [HD idle](hd-high-elf-neutral-idle-pose/README.md) | Working base race and matching models |
 | Blue-eye filtering, two NPC-inspired eye sets and/or reduced glow, keeping my current animations | [SD pale eyes](sd-high-elf-pale-eyes/README.md) | [HD pale eyes](hd-high-elf-pale-eyes/README.md) | Idle is not required |
-| Selected High Elf NPCs to use my installed High Elf stance, retaining outfits, voices and behavior | [NPC routing](high-elf-npc-idle/README.md) | [NPC routing](high-elf-npc-idle/README.md) | Compatible independent idle models already installed |
+| Players and reviewed NPCs to share the neutral stance | SD idle with `--include-npcs` | HD idle with `--include-npcs` | Included in the selected idle build |
 | No visual changes | Keep the base mod | Keep the base mod | No extras |
 
-Idle and portrait framing are one package. Player eyes/glow are a separate package. NPC routing is another package and adds no player customization choices. Each covers both genders. Horde Blood Elf models and appearances remain unchanged.
+Idle and portrait framing are one package, with optional NPC routing through `--include-npcs`. Player eyes/glow remain a separate package. Both genders are included; Horde Blood Elves remain unchanged.
 
 ### SD and HD previews
 
@@ -44,17 +44,18 @@ For new installations, prefer standalone appearance after default idle. Older in
 ## Installation order
 
 1. Install the working base race and intended SD or supported HD assets.
-2. Install the matching **default idle**, if wanted. Leave its appearance flags off when using a separate appearance package.
-3. Install matching **appearance**, if wanted. Skip step 2 to keep base animations.
-4. Install **NPC routing**, if wanted, after the compatible independent idle models and any appearance layer. Its current scope is 149 templates; only eligible High Elf slots change in mixed-race templates.
+2. Install the matching **neutral idle pose**, if wanted. Add `--include-npcs` to check/build to include the 149 reviewed NPC templates. Omit it for players only. Leave integrated appearance flags off when using the separate pale-eye package.
+3. Install matching **High Elf pale eyes**, if wanted. Skip step 2 to keep base animations.
 
-Follow each linked module's check/build/install/verify commands. Build against the preceding installed layer, not an earlier baseline. Use separate output directories and receipts. To add idle later to an appearance-only model-isolation installation, roll back appearance first, then rebuild in the order above.
+NPCs are part of the idle bundle when selected: one file installation, SQL migration and receipt. There is no separate NPC installer or archive-merging step. Only eligible High Elf slots change in mixed-race templates. See the [NPC scope and upgrade notes](shared-tools/npc-idle/README.md).
 
-### Archive layout matters
+Build against the preceding installed layer and keep separate output directories and receipts. To change the NPC option after installation, roll back later appearance layers and the idle bundle before rebuilding. To add idle to an appearance-only model-isolation installation, roll back appearance first.
 
-The SD idle builder creates new global and locale archives above its input stack and refuses a full `Z` stack. Appearance installers merge a selected global archive (default `patch-z.mpq`); `--base-patch` can select another supported archive owning the required routing data. NPC routing currently requires merged global `patch-z.mpq` containing the effective display table and preserves an existing matching SD locale mirror.
+### Archive layout
 
-**A fresh SD idle build is not automatically ready for the NPC installer.** The tested SD NPC layout was already merged into global `patch-z.mpq` and its matching locale mirror. Other layouts need archive-ownership and merge review; this package provides no automatic SD consolidation step. Do not rename or overwrite unrelated archives as a shortcut. Read the module requirements before building.
+SD idle creates new global and locale archives above its input stack; it still refuses a full `Z` stack. HD idle merges its selected global archive, normally `patch-z.mpq`. The optional NPC records are included in those same generated archives, so a fresh SD idle build no longer needs consolidation for NPC support.
+
+The pale-eye installers merge the archive owning the installed routing data. Their default is `patch-z.mpq`; for SD's newly generated archive, supply its actual basename with `--base-patch`. An existing matching SD locale mirror is updated alongside it.
 
 ## Client, server and SQL
 
@@ -65,11 +66,11 @@ These are realm-admin installations. Generated client data and the server's actu
 | SD/HD idle | Independent High Elf models, routing and portrait framing | Matching race/display/model tables | Required |
 | Appearance: eye choices only | Face artwork/selection | Matching appearance table | Not required |
 | Appearance: reduced glow | High Elf-only opacity; isolates models if still shared | Routing tables only when new isolation is needed | Only if the bundle contains `install.sql` |
-| NPC routing | Alias display records using installed idle models | Matching display table | Required |
+| Idle with `--include-npcs` | Player idle plus NPC alias display records | Matching idle/display tables | One combined player/NPC migration |
 
 Close clients and stop worldserver for installation. Back up the world database, inspect the manifest/SQL, install files, apply required `install.sql` to the **world database**, and verify before restarting. File verification does not prove SQL completion. Every connecting client needs compatible data; rebuild for differently modified archives instead of overwriting unrelated changes.
 
-Keep receipts. Roll back layers in reverse order: NPC → appearance → idle, with corresponding rollback SQL when installation SQL was used. Before removing eye sets, return characters using faces 11–20 to faces 1–10 while those records exist. Full steps are in each module README and the [recovery notes](shared-tools/docs/ROLLBACK.md).
+Keep receipts. Roll back layers in reverse order: pale eyes → idle (including NPCs if selected), with corresponding rollback SQL when installation SQL was used. Before removing eye sets, return characters using faces 11–20 to faces 1–10 while those records exist. Full steps are in each module README and the [recovery notes](shared-tools/docs/ROLLBACK.md).
 
 ## Compatibility and testing status
 

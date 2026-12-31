@@ -21,7 +21,7 @@ The eye/face options are also available as a [HD High Elf pale eyes extra](../hd
 
 WoW 3.3.5a build 12340 only. HD model fingerprints must match `profile.json`; other HD packs and game versions are unsupported. The SD profile has its own independent fingerprints. Install the base race first. Choose exactly one idle profile for a particular client. Each module requires the sibling `shared-tools` directory. HD does not require the SD source or patch; the NPC installer also uses shared tools directly.
 
-Follow the [HD installation and rollback instructions](README.md) or the [SD instructions](../neutral-standing-idle/README.md). Build locally with Python 3.8+ and the standard library, close clients and stop the realm for installation, apply the generated world SQL, and retain the installation receipt and SQL rollback. No core rebuild or executable changes are performed. All connecting clients need matching appearance data.
+Follow the [HD installation and rollback instructions](README.md) or the [SD instructions](../sd-high-elf-neutral-idle-pose/README.md). Build locally with Python 3.8+ and the standard library, close clients and stop the realm for installation, apply the generated world SQL, and retain the installation receipt and SQL rollback. No core rebuild or executable changes are performed. All connecting clients need matching appearance data.
 
 ## Validation and limits
 
@@ -31,9 +31,9 @@ Individual hair/armor combinations may still clip; this is a calibrated retarget
 
 The Common-language compatibility correction, NPC model substitutions, whole-NPC player skin experiments, account permissions, and classless gameplay changes are outside the player idle installer. The accepted eye-only conversions are optional; the failed whole-face presets and transparent face-layer experiment are excluded.
 
-The [optional NPC routing extra](../high-elf-npc-idle/README.md) is separate. Its current source scope contains 149 templates / 195 model slots / 164 aliases: the previous 50 plus 99 identity-reviewed templates with local static placements. All previous 68 alias assignments remain stable. Fourteen recommended candidates without static placements remain excluded. Mixed-race templates change only eligible High Elf slots; legacy/unique meshes and excluded identities remain unchanged.
+[Optional NPC routing](../shared-tools/npc-idle/README.md) is included in either idle installer with `--include-npcs`. Its current source scope contains 149 templates / 195 model slots / 164 aliases: the previous 50 plus 99 identity-reviewed templates with local static placements. All previous 68 alias assignments remain stable. Fourteen recommended candidates without static placements remain excluded. Mixed-race templates change only eligible High Elf slots; legacy/unique meshes and excluded identities remain unchanged.
 
-The latest scope passed source, disposable-database, archive preservation and live installation checks on the classless SD realm. It has not been installed on the HD realm; that realm retains the earlier NPC installation. Expanded-roster in-game visual/encounter acceptance remains pending. Previous NPC installations must be rolled back before installing this replacement scope. See the [selection guide](../README.md) for archive-layout limitations and layering order.
+The latest scope passed source, disposable-database, archive preservation and live installation checks on the classless SD realm. It has not been installed on the HD realm; that realm retains the earlier NPC installation. Expanded-roster in-game visual/encounter acceptance remains pending. Previous separate NPC and idle installations must be rolled back before building the combined bundle. See the [selection guide](../README.md) for archive-layout limitations and layering order.
 
 ### Final female right arm
 

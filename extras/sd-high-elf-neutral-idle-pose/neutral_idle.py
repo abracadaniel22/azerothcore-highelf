@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "shared-tools"))
 
 from sd_lib.builder import build_bundle, prepare
 from neutral_lib.install import install_bundle, verify_bundle, rollback
+from neutral_lib.npc_idle import validate_tables
 
 
 def main(argv=None):
@@ -23,6 +24,8 @@ def main(argv=None):
             command.add_argument('--locale', required=True)
             command.add_argument('--male-id', type=int, default=40076)
             command.add_argument('--female-id', type=int, default=40075)
+            command.add_argument('--include-npcs',action='store_true',help='Also route the 149 reviewed NPC templates to the neutral idle models')
+            command.add_argument('--npc-alias-start',type=int,default=60000)
             if action == 'build':
                 command.add_argument('--output', required=True, type=Path)
         else:
@@ -37,9 +40,13 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.action == 'check':
-            result = prepare(args.client_data, args.server_dbc, args.locale, args.male_id, args.female_id)[0]
+            result,payloads,tables,_ = prepare(args.client_data, args.server_dbc, args.locale, args.male_id, args.female_id)
+            if args.include_npcs:
+                scope,aliases=validate_tables(payloads['DBFilesClient/CreatureDisplayInfo.dbc'],tables['CreatureDisplayInfo'],
+                                             args.male_id,args.female_id,args.npc_alias_start)
+                result['npc_scope']=dict(templates=len(scope['templates']),slots=len(scope['slots']),aliases=len(aliases))
         elif args.action == 'build':
-            result = build_bundle(args.client_data, args.server_dbc, args.locale, args.output, args.male_id, args.female_id)
+            result = build_bundle(args.client_data, args.server_dbc, args.locale, args.output, args.male_id, args.female_id,args.include_npcs,args.npc_alias_start)
         elif args.action == 'install':
             result = install_bundle(args.bundle, args.client_data, args.server_dbc, args.receipt)
         elif args.action == 'verify':

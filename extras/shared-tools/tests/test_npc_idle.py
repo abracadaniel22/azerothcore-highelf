@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import uuid
-from npc_idle import alias_table, aliases_for_scope, migration
+from neutral_lib.npc_idle import alias_table, aliases_for_scope, migration, combined_migration, SCOPE
 from neutral_lib.dbc import Dbc
 
 
@@ -35,7 +35,7 @@ class DisplayPreservation(unittest.TestCase):
 
 class ExpandedScope(unittest.TestCase):
     def test_initial_alias_ids_stay_stable(self):
-        here=Path(__file__).resolve().parent
+        here=SCOPE.parent
         expanded=json.loads((here/'scope.json').read_text(encoding='utf-8-sig'))
         new=aliases_for_scope(expanded,60000)
         for name in ('initial-scope.json','curated-50-scope.json'):
@@ -74,7 +74,7 @@ class NpcMysqlTests(unittest.TestCase):
         self.schema='highelf_npc_test_'+uuid.uuid4().hex
         self.sql('CREATE DATABASE `'+self.schema+'`;')
         self.addCleanup(lambda:self.sql('DROP DATABASE `'+self.schema+'`;'))
-        self.scope=json.loads(Path(__file__).with_name('scope.json').read_text(encoding='utf-8-sig'))
+        self.scope=json.loads(SCOPE.read_text(encoding='utf-8-sig'))
         self.aliases=aliases_for_scope(self.scope,60000)
         self.install,self.undo=migration(self.scope,self.aliases)
         self.run_sql('''CREATE TABLE creature_template_model (
@@ -87,14 +87,33 @@ class NpcMysqlTests(unittest.TestCase):
             CombatReach FLOAT NOT NULL, Gender TINYINT UNSIGNED NOT NULL,
             DisplayID_Other_Gender INT UNSIGNED NOT NULL, VerifiedBuild INT
         ) ENGINE=InnoDB;''')
-        for row in self.scope['slots']:
-            self.run_sql('INSERT INTO creature_template_model VALUES (%d,%d,%d,1.1,0.8,12340);' %
-                         (row['CreatureID'],row['Idx'],row['CreatureDisplayID']))
+        self.run_sql('INSERT INTO creature_template_model VALUES '+','.join(
+            '(%d,%d,%d,1.1,0.8,12340)'%(r['CreatureID'],r['Idx'],r['CreatureDisplayID'])
+            for r in self.scope['slots'])+';')
         sources=list(self.aliases)
-        for i,source in enumerate(sources):
-            other=sources[i^1] if i^1<len(sources) else 0
-            self.run_sql('INSERT INTO creature_model_info VALUES (%d,0.3,1.7,%d,%d,12340);' %
-                         (source,i%2,other))
+        self.run_sql('INSERT INTO creature_model_info VALUES '+','.join(
+            '(%d,0.3,1.7,%d,%d,12340)'%(source,i%2,sources[i^1] if i^1<len(sources) else 0)
+            for i,source in enumerate(sources))+';')
+
+    def test_combined_install_and_rollback_are_atomic(self):
+        self.run_sql('INSERT INTO creature_model_info VALUES (15475,.3,1.7,1,15476,12340),(15476,.3,1.7,0,15475,12340);')
+        install,undo=combined_migration(40076,40075,self.scope,self.aliases)
+        self.run_sql('INSERT INTO creature_model_info VALUES (60000,1,1,0,0,0);')
+        collision=self.snapshot()
+        self.run_sql(install,False)
+        self.assertEqual(self.snapshot(),collision)
+        self.assertEqual(self.run_sql('SELECT COUNT(*) FROM highelf_neutral_idle_state;').strip(),'0')
+        self.run_sql('DROP PROCEDURE highelf_idle_install_40076_40075; DELETE FROM creature_model_info WHERE DisplayID=60000;')
+        before=self.snapshot()
+        self.run_sql(install)
+        self.assertEqual(self.run_sql('SELECT COUNT(*) FROM creature_model_info WHERE DisplayID IN (40075,40076);').strip(),'2')
+        self.run_sql('UPDATE creature_model_info SET CombatReach=2 WHERE DisplayID=40075;')
+        changed=self.snapshot()
+        self.run_sql(undo,False)
+        self.assertEqual(self.snapshot(),changed)
+        self.run_sql('DROP PROCEDURE highelf_idle_rollback_40076_40075; UPDATE creature_model_info SET CombatReach=1.7 WHERE DisplayID=40075;')
+        self.run_sql(undo)
+        self.assertEqual(self.snapshot(),before)
 
     def snapshot(self):
         return self.run_sql('SELECT * FROM creature_template_model ORDER BY CreatureID,Idx; SELECT * FROM creature_model_info ORDER BY DisplayID;')

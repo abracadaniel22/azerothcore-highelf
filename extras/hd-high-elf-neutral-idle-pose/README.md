@@ -1,4 +1,4 @@
-# Optional HD High Elf standing idle and portrait extra
+# High Elf neutral idle pose — HD
 
 **Choose this for the supported HD model pack.** Includes both genders and portrait framing. For new installs, use default idle here and the [HD High Elf pale eyes extra](../hd-high-elf-pale-eyes/README.md) only if eyes/glow changes are wanted. See the [selection and installation guide](../README.md).
 
@@ -98,13 +98,21 @@ python -B hd_idle.py check --client-data "C:/Games/WoW/Data" --server-dbc "D:/Re
 python -B hd_idle.py build --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --npc-eye-sets --eye-glow-factor 0.4 --output "D:/Work/hd-high-elf-idle-eyes"
 ```
 
-These commands build the full HD idle extra. To change its integrated appearance settings, roll back the preceding bundle and SQL before rebuilding from the restored baseline. Alternatively, leave its appearance settings at defaults and install the standalone appearance extra afterward. Matching client and server `CharSections.dbc` files are required, and every connecting client needs the generated archive. No additional SQL is introduced by the eye option itself. The separate NPC model-routing extra is not required.
+These commands build the full HD idle extra. To change its integrated appearance settings, roll back the preceding bundle and SQL before rebuilding from the restored baseline. Alternatively, leave its appearance settings at defaults and install the standalone appearance extra afterward. Matching client and server `CharSections.dbc` files are required, and every connecting client needs the generated archive. No additional SQL is introduced by the eye option itself. The optional `--include-npcs` pose setting is independent of the eye options.
 
 Generation reads 302 fingerprinted textures from the supported, locally installed HD pack ([shared eye profile](../shared-tools/neutral_lib/hd_appearance/npc-eye-profile.json)). It produces 600 isolated High Elf face textures and adds 200 face records across the two genders to both client and server tables. The encoder preserves the original opaque palettized BLP2 format, dimensions, mip layout and non-eye colors; unsupported or modified inputs are rejected. No NPC or player game textures are bundled with the source.
 
 The default display/model IDs are male 40076 and female 40075. Both client and server tables must have these IDs free. Use `--male-id` / `--female-id` to choose verified unused IDs if needed. SQL checks database collisions separately when applied.
 
 Build output must be a new directory separate from input installations. Check/build do not write to the client, server, or databases. Output contains a merged global archive, three server DBCs (four with blue-eye filtering or NPC eye sets), a hash manifest with model-preservation reports, and install/rollback SQL.
+
+## Optional NPCs
+
+Add `--include-npcs` to both check and build to give the same neutral pose to the **149 reviewed NPC templates** as well as players. Leave it out for players only. The 195 selected NPC slots retain their original appearance, outfits, voices and behavior; mixed-race templates keep their other model slots.
+
+NPC records are merged into this idle bundle's client archives and server display table. The generated SQL installs and rolls back player and NPC metadata together in one transaction. Use the normal install/verify/rollback commands below; no separate NPC installer is needed. Default NPC aliases are 60000–60163; `--npc-alias-start` selects another free range if required. Both DBC and world-SQL collision checks still apply.
+
+[Scope, NPC screenshots, upgrades and custom NPCs](../shared-tools/npc-idle/README.md).
 
 ## Install
 
