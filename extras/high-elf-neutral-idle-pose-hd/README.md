@@ -2,7 +2,7 @@
 
 Adapts Night Elf standing animations to the High Elf race, giving both genders a distinct silhouette from Blood Elves. Inspired by Vanilla High Elves, which used modified Night Elf models and animations.
 
-Includes both NPC-derived eye sets and 40% blue glow by default. High Elf anatomy, other animations and gameplay stay intact; Horde Blood Elves are unaffected.
+Includes both pale NPC-derived eye sets and 40% blue glow by default. High Elf anatomy, other animations and gameplay stay intact; Horde Blood Elves are unaffected.
 
 ![HD High Elves and Blood Elves](../docs/images/hd-blood-elf-comparison.jpg)
 
@@ -21,43 +21,75 @@ Includes both NPC-derived eye sets and 40% blue glow by default. High Elf anatom
 
 Start from the base High Elf installation. Roll back an existing idle/model-isolation installation before rebuilding. The separate [pale-eye extra](../high-elf-pale-eyes-hd/README.md) is for users who want eyes without the idle.
 
-## Build
+## Installation
 
-Run from this folder, replacing the example paths. Check/build do not change the installation. Use a new output directory.
+### 1. Prepare the base race
 
-```text
-python -B hd_idle.py check --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --include-npcs
-python -B hd_idle.py build --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --output "D:/Work/high-elf-idle-hd" --include-npcs
+Install the base High Elf race and matching HD assets first. Confirm that a High Elf can enter the world. If upgrading an existing idle installation, follow the [upgrade instructions](../shared-tools/npc-idle/README.md#upgrading-older-installations) before continuing.
+
+### 2. Open PowerShell and set paths
+
+Keep `shared-tools/` beside this folder. Open PowerShell in `high-elf-neutral-idle-pose-hd`. Replace the following example paths with your own, then run:
+
+```powershell
+$clientData = "C:\Games\WoW\Data"
+$serverDbc = "D:\Realm\data\dbc"
+$bundle = "D:\Work\high-elf-idle-hd"
+$receipt = "D:\Backups\high-elf-idle-hd"
 ```
 
-These commands include the [149 reviewed High Elf NPC templates](../shared-tools/npc-idle/README.md). Remove `--include-npcs` for players only. Add `--keep-base-appearance` to both commands for the neutral pose with original eyes and glow, or use `--eye-glow-factor` to choose another glow strength.
+`$clientData` is the client's **Data** folder; `$serverDbc` is the server's actual **dbc** folder. Choose new bundle and receipt directories outside the client/server folders. Keep this PowerShell window open for the remaining commands.
 
-The build merges the selected global archive, normally `patch-z.mpq`. Use `--locale` or `--base-patch` for another supported layout.
+### 3. Check compatibility
 
-## Install
-
-1. Back up the realm, close clients and stop worldserver.
-2. Install files with a new receipt directory:
-
-```text
-python -B hd_idle.py install --bundle "D:/Work/high-elf-idle-hd" --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --receipt "D:/Backups/high-elf-idle-hd" --confirm-stopped
+```powershell
+python -B hd_idle.py check --client-data "$clientData" --server-dbc "$serverDbc" --include-npcs
 ```
 
-3. Apply the bundle's `install.sql` to the **world database**, keeping worldserver stopped. It covers players and NPCs when selected. See [SQL instructions](../shared-tools/docs/SERVER-SQL.md).
-4. Give every connecting client compatible generated archives. Verify, then restart:
+If the check fails, resolve the reported problem before continuing.
 
-```text
-python -B hd_idle.py verify --bundle "D:/Work/high-elf-idle-hd" --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc"
+### 4. Build the package
+
+```powershell
+python -B hd_idle.py build --client-data "$clientData" --server-dbc "$serverDbc" --output "$bundle" --include-npcs
 ```
 
-Build separately for differently modified clients. File verification does not apply or verify SQL.
+Check/build leave the installation unchanged. The package includes both genders' neutral idle, both NPC eye sets, 40% glow and the [149 reviewed NPC templates](../shared-tools/npc-idle/README.md).
+
+Remove `--include-npcs` from both commands for players only. Add `--keep-base-appearance` to both for original eyes and glow. Use `--eye-glow-factor` to choose another glow strength.
+
+### 5. Back up and stop the game
+
+Back up the realm's world database, close affected clients and stop worldserver. Keep worldserver stopped until the SQL and verification steps are complete.
+
+### 6. Install the files
+
+```powershell
+python -B hd_idle.py install --bundle "$bundle" --client-data "$clientData" --server-dbc "$serverDbc" --receipt "$receipt" --confirm-stopped
+```
+
+This installs client/server files and saves their backups in `$receipt`. It does not execute database changes.
+
+### 7. Apply the world SQL
+
+Open `install.sql` inside `$bundle` in your database client and execute it against this realm's **world database**. This covers players and NPCs together when selected. Do not use the auth or character database. If SQL fails, keep worldserver stopped and follow the [recovery instructions](../shared-tools/docs/ROLLBACK.md).
+
+### 8. Verify and restart
+
+```powershell
+python -B hd_idle.py verify --bundle "$bundle" --client-data "$clientData" --server-dbc "$serverDbc"
+```
+
+After successful SQL installation and file verification, give every connecting client compatible generated archives, then restart worldserver and launch the client. Build separately for differently modified clients. File verification does not verify SQL completion.
+
+Keep `$bundle` and `$receipt` for rollback.
 
 ## Rollback or change options
 
-Undo any later layers first. If characters use added faces 11–20, return them to faces 1–10 before removing the eye choices. Close clients and stop worldserver, then:
+If using a new PowerShell window, set `$receipt` to the saved receipt path first. Undo any later layers first. If characters use added faces 11–20, return them to faces 1–10 before removing the eye choices. Close clients and stop worldserver, then:
 
 ```text
-python -B hd_idle.py rollback --receipt "D:/Backups/high-elf-idle-hd" --confirm-stopped
+python -B hd_idle.py rollback --receipt "$receipt" --confirm-stopped
 ```
 
 Apply that receipt's `rollback.sql` if installation SQL was used, and restore the matching files on other clients before restarting. Keep receipts for recovery. To change options, rebuild from the restored baseline.

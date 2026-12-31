@@ -29,43 +29,64 @@ The two sets repeat the same facial features; only the eyes differ. Existing bod
 
 Do not stack this over the default idle package: the eye changes are already included. To switch from eyes-only to the full idle package, roll back this extra first.
 
-## Build
+## Installation
 
-Run from this folder with your own paths. This example adds both eye sets and 40% glow:
+### 1. Open PowerShell and set paths
 
-```text
-python -B sd_appearance.py check --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --npc-eye-sets --eye-glow-factor 0.4
-python -B sd_appearance.py build --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --npc-eye-sets --output "D:/Work/high-elf-pale-eyes-sd" --eye-glow-factor 0.4
+Open PowerShell in this folder, with `shared-tools/` beside it. Replace these example paths with your own and keep this window open:
+
+```powershell
+$clientData = "C:\Games\WoW\Data"
+$serverDbc = "D:\Realm\data\dbc"
+$bundle = "D:\Work\high-elf-pale-eyes-sd"
+$receipt = "D:\Backups\high-elf-pale-eyes-sd"
+```
+
+Use the actual client **Data** and server **dbc** folders. Bundle and receipt directories must be new and outside the installation folders.
+
+### 2. Check and build
+
+Run the check first and resolve any reported problem before building. These commands add both eye sets and 40% glow:
+
+```powershell
+python -B sd_appearance.py check --client-data "$clientData" --server-dbc "$serverDbc" --npc-eye-sets --eye-glow-factor 0.4
+python -B sd_appearance.py build --client-data "$clientData" --server-dbc "$serverDbc" --npc-eye-sets --output "$bundle" --eye-glow-factor 0.4
 ```
 
 Omit `--eye-glow-factor` to keep the current glow. Check/build do not change installed files; use a new output directory.
 
 Default locale is enUS and the merged global archive is `patch-z.mpq`. Use `--locale` or `--base-patch` for another supported layout. After SD idle, use the generated global archive's basename with `--base-patch`.
 
-## Install
+### 3. Back up, stop worldserver and install files
 
 Back up the realm, close clients and stop worldserver. Install with a new receipt:
 
-```text
-python -B sd_appearance.py install --bundle "D:/Work/high-elf-pale-eyes-sd" --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --receipt "D:/Backups/high-elf-pale-eyes-sd" --confirm-stopped
+```powershell
+python -B sd_appearance.py install --bundle "$bundle" --client-data "$clientData" --server-dbc "$serverDbc" --receipt "$receipt" --confirm-stopped
 ```
+
+### 4. Apply SQL if generated
 
 **Apply `install.sql` to the world database only if the bundle contains it.** Eye choices alone require no SQL. Glow reduction on a baseline that still shares Blood Elf models creates independent High Elf models and includes the required SQL; installed animations are preserved.
 
-Give every connecting client compatible generated data, verify, then restart:
+### 5. Verify and restart
 
-```text
-python -B sd_appearance.py verify --bundle "D:/Work/high-elf-pale-eyes-sd" --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc"
+Give every connecting client compatible generated data, then verify:
+
+```powershell
+python -B sd_appearance.py verify --bundle "$bundle" --client-data "$clientData" --server-dbc "$serverDbc"
 ```
 
-File verification does not apply or verify SQL. Saved character appearances are not migrated.
+After successful verification and any required SQL, restart worldserver and launch the client. Keep the bundle and receipt. File verification does not apply or verify SQL. Saved character appearances are not migrated.
 
 ## Rollback
 
+If using a new PowerShell window, set `$receipt` to the saved receipt path first.
+
 First return characters using faces 11–20 to faces 1–10. Undo later layers, close clients and stop worldserver:
 
-```text
-python -B sd_appearance.py rollback --receipt "D:/Backups/high-elf-pale-eyes-sd" --confirm-stopped
+```powershell
+python -B sd_appearance.py rollback --receipt "$receipt" --confirm-stopped
 ```
 
 If installation SQL was used, apply the receipt's `rollback.sql`. Restore matching files on other clients before restarting. To change options, roll back and rebuild from the preceding baseline.
