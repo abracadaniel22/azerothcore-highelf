@@ -73,3 +73,13 @@ Set `HIGH_ELF_COMBINED_IDLE_CASES` to a JSON array of local cases with `profile`
 Both idle command-line entrypoints now default to both NPC eye sets with 40% blue glow. `--keep-base-appearance` restores the original face choices and glow. NPC posing remains optional, but the recommended commands include `--include-npcs`. The separate pale-eye installers serve users retaining the original idle.
 
 Fresh full SD and HD bundles passed accepted-eye comparison (800 SD / 600 HD textures), twenty-face checks for each gender and natural skin tone, matched client/server appearance tables, compact file install/verify and exact rollback with NPC support included. The HD model files remain byte-identical to the accepted models; SD's appearance pass preserves the preceding pose/camera/bone records. World SQL remains the same tested combined player/NPC migration. No live installation was changed for this release preparation.
+
+## Upstream installation review
+
+Reconstructed SD/HD baseline fixtures use the unmodified upstream `Patch-7.mpq`, `Patch-a.mpq`, `patch-t.mpq` and server DBCs, with supported local game/model dependencies underneath. Neither starts with `patch-z.mpq`. All four packages built successfully: full idle with NPCs/eyes/40% glow, and standalone eyes/40% glow, for SD and HD. Each passed command-line file installation, generated SQL installation in an isolated database, verification and exact file/database rollback. Receipt SQL matches the tested scripts.
+
+The installers now create the output archive when absent and reconcile equivalent selectable High Elf face IDs without replacing unrelated server appearance rows or their string block. Conflicting definitions, occupied IDs and shadowed output archives are rejected. The standalone appearance profile remains intact when external animation subvariation IDs are read.
+
+Full idle checks compare all 800 SD / 600 HD eye textures with the accepted artwork, preserve the accepted HD models and preceding SD pose records, and verify unrelated server appearance rows. Standalone checks preserve native animations, attachment records and Horde Blood Elf dependencies, reject later operator edits during rollback and restore newly created archives correctly. The source suite and isolated SQL guard tests passed. All local Markdown links resolved and README PowerShell blocks parsed successfully.
+
+This is offline installation validation, not a new live rendering or encounter test. No live client/realm was changed and nothing was pushed.

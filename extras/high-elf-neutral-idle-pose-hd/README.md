@@ -14,7 +14,7 @@ Includes both pale NPC-derived eye sets and 40% blue glow by default. High Elf a
 
 ## Requirements
 
-- Working [base High Elf race](../../README.md), WoW 3.3.5a build 12340 and the supported HD model pack matching the [profile](profile.json).
+- Working [base High Elf race](../../README.md), WoW 3.3.5a build 12340 and the supported [HD model pack](https://github.com/heyitsbench/mod-worgoblin/releases/tag/hd-patch) matching the [profile](profile.json).
 - The upstream eleven-race setup, including High Elves. Additional playable-race mods are unsupported.
 - Python 3.8+ and the sibling `shared-tools/` folder.
 - Access to the client `Data` folder, server `dbc` folder and world database. No core rebuild is needed after the base race is installed.
@@ -29,7 +29,7 @@ Install the base High Elf race and matching HD assets first. Confirm that a High
 
 ### 2. Open PowerShell and set paths
 
-Keep `shared-tools/` beside this folder. Open PowerShell in `high-elf-neutral-idle-pose-hd`. Replace the following example paths with your own, then run:
+Keep `shared-tools/` beside this folder. Use the full repository download so the shared profiles are included. Confirm `python --version` reports Python 3.8 or newer. Open PowerShell in `high-elf-neutral-idle-pose-hd`. Replace the following example paths with your own, then run:
 
 ```powershell
 $clientData = "C:\Games\WoW\Data"
@@ -58,6 +58,8 @@ Check/build leave the installation unchanged. The package includes both genders'
 
 Remove `--include-npcs` from both commands for players only. Add `--keep-base-appearance` to both for original eyes and glow. Use `--eye-glow-factor` to choose another glow strength.
 
+The installer reads the existing archive stack and creates `patch-z.mpq`, or merges it if present. A pre-merged client is not required.
+
 ### 5. Back up and stop the game
 
 Back up the realm's world database, close affected clients and stop worldserver. Keep worldserver stopped until the SQL and verification steps are complete.
@@ -72,7 +74,7 @@ This installs client/server files and saves their backups in `$receipt`. It does
 
 ### 7. Apply the world SQL
 
-Open `install.sql` inside `$bundle` in your database client and execute it against this realm's **world database**. This covers players and NPCs together when selected. Do not use the auth or character database. If SQL fails, keep worldserver stopped and follow the [recovery instructions](../shared-tools/docs/ROLLBACK.md).
+Open `install.sql` inside `$bundle` in your database client and execute the **entire file** (not a selected statement) against this realm's **world database**. Use script mode in a client that supports `DELIMITER` and stored procedures. This covers players and NPCs together when selected. Do not use the auth or character database. If SQL fails, keep worldserver stopped and follow the [recovery instructions](../shared-tools/docs/ROLLBACK.md).
 
 ### 8. Verify and restart
 
@@ -88,7 +90,7 @@ Keep `$bundle` and `$receipt` for rollback.
 
 If using a new PowerShell window, set `$receipt` to the saved receipt path first. Undo any later layers first. If characters use added faces 11–20, return them to faces 1–10 before removing the eye choices. Close clients and stop worldserver, then:
 
-```text
+```powershell
 python -B hd_idle.py rollback --receipt "$receipt" --confirm-stopped
 ```
 

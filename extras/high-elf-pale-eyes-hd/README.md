@@ -25,7 +25,7 @@ The two sets repeat the same facial features; only the eyes differ. Existing bod
 
 - Working base High Elf race on WoW 3.3.5a build 12340, with matching HD assets. Unsupported inputs are rejected against the [model](../shared-tools/neutral_lib/hd_appearance/model-profile.json) and [eye](../shared-tools/neutral_lib/hd_appearance/npc-eye-profile.json) profiles.
 - Python 3.8+ and the sibling `shared-tools/` folder.
-- Matching client/server `CharSections.dbc` and access to the actual client `Data` and server `dbc` folders.
+- Access to the actual client `Data` and server `dbc` folders. Client/server High Elf face definitions must be compatible; differing source record IDs are aligned automatically.
 
 Do not stack this over the default idle package: the eye changes are already included. To switch from eyes-only to the full idle package, roll back this extra first.
 
@@ -33,7 +33,7 @@ Do not stack this over the default idle package: the eye changes are already inc
 
 ### 1. Open PowerShell and set paths
 
-Open PowerShell in this folder, with `shared-tools/` beside it. Replace these example paths with your own and keep this window open:
+Open PowerShell in this folder, with `shared-tools/` beside it. Use the full repository download so the shared profiles are included. Confirm `python --version` reports Python 3.8 or newer. Replace these example paths with your own and keep this window open:
 
 ```powershell
 $clientData = "C:\Games\WoW\Data"
@@ -55,7 +55,7 @@ python -B hd_appearance.py build --client-data "$clientData" --server-dbc "$serv
 
 Omit `--eye-glow-factor` to keep the current glow. Check/build do not change installed files; use a new output directory.
 
-Default locale is enUS and the merged global archive is `patch-z.mpq`. Use `--locale` or `--base-patch` for another supported layout. After SD idle, use the generated global archive's basename with `--base-patch`.
+Default locale is enUS. The installer reads the existing archives and creates `patch-z.mpq`, or merges it if present. Use `--locale` for another language or `--base-patch` for another highest-priority global archive.
 
 ### 3. Back up, stop worldserver and install files
 
@@ -67,7 +67,7 @@ python -B hd_appearance.py install --bundle "$bundle" --client-data "$clientData
 
 ### 4. Apply SQL if generated
 
-**Apply `install.sql` to the world database only if the bundle contains it.** Eye choices alone require no SQL. Glow reduction on a baseline that still shares Blood Elf models creates independent High Elf models and includes the required SQL; installed animations are preserved.
+**Apply the entire `install.sql` file to the world database only if the bundle contains it.** Use script mode in a database client that supports `DELIMITER` and stored procedures. Keep worldserver stopped until verification is complete. Eye choices alone require no SQL. Glow reduction on a baseline that still shares Blood Elf models creates independent High Elf models and includes the required SQL; installed animations are preserved.
 
 ### 5. Verify and restart
 

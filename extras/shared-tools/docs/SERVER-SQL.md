@@ -5,6 +5,9 @@ database in your normal SQL client and apply the generated file with worldserver
 stopped. Do not apply it to auth/characters/playerbots databases, and do not use
 `mysql --force` or a GUI option that continues after errors.
 
+Run the entire file in script mode, using a client that understands `DELIMITER`
+and stored procedures. Executing only the selected statement is insufficient.
+
 Requirements: MySQL/MariaDB support for stored procedures, SIGNAL and RESIGNAL;
 InnoDB tables; permission to create/drop a temporary migration procedure and the
 small persistent snapshot table. The supported AzerothCore schema has

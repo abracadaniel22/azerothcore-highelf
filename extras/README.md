@@ -32,7 +32,7 @@ Each module README has the commands. Build into a new directory, then close clie
 
 Keep the installation receipt. To change options, roll back to the preceding baseline and rebuild. If replacing an eye-only installation with the full idle package, roll back the eye-only package first.
 
-SD idle creates global and locale archives; HD idle normally merges `patch-z.mpq`. The eye-only installer uses `--base-patch` to select a different supported global archive if needed.
+SD idle creates global and locale archives; HD idle creates or merges `patch-z.mpq`. The eye-only installer uses `--base-patch` to select a different supported global archive if needed.
 
 [SQL](shared-tools/docs/SERVER-SQL.md) · [Recovery](shared-tools/docs/ROLLBACK.md) · [Older NPC installations](shared-tools/npc-idle/README.md#upgrading-older-installations) · [Compatibility and checks](VALIDATION.md)
 

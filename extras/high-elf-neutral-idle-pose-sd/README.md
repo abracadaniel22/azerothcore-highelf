@@ -28,7 +28,7 @@ Install the base High Elf race and matching SD assets first. Confirm that a High
 
 ### 2. Open PowerShell and set paths
 
-Keep `shared-tools/` beside this folder. Open PowerShell in `high-elf-neutral-idle-pose-sd`. Replace the following example paths with your own, then run:
+Keep `shared-tools/` beside this folder. Use the full repository download so the shared profiles are included. Confirm `python --version` reports Python 3.8 or newer. Open PowerShell in `high-elf-neutral-idle-pose-sd`. Replace the following example paths with your own, then run:
 
 ```powershell
 $clientData = "C:\Games\WoW\Data"
@@ -71,7 +71,7 @@ This installs client/server files and saves their backups in `$receipt`. It does
 
 ### 7. Apply the world SQL
 
-Open `install.sql` inside `$bundle` in your database client and execute it against this realm's **world database**. This covers players and NPCs together when selected. Do not use the auth or character database. If SQL fails, keep worldserver stopped and follow the [recovery instructions](../shared-tools/docs/ROLLBACK.md).
+Open `install.sql` inside `$bundle` in your database client and execute the **entire file** (not a selected statement) against this realm's **world database**. Use script mode in a client that supports `DELIMITER` and stored procedures. This covers players and NPCs together when selected. Do not use the auth or character database. If SQL fails, keep worldserver stopped and follow the [recovery instructions](../shared-tools/docs/ROLLBACK.md).
 
 ### 8. Verify and restart
 
@@ -87,7 +87,7 @@ Keep `$bundle` and `$receipt` for rollback.
 
 If using a new PowerShell window, set `$receipt` to the saved receipt path first. Undo any later layers first. If characters use added faces 11–20, return them to faces 1–10 before removing the eye choices. Close clients and stop worldserver, then:
 
-```text
+```powershell
 python -B neutral_idle.py rollback --receipt "$receipt" --confirm-stopped
 ```
 
