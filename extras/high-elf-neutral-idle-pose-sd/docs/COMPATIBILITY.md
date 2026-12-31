@@ -16,24 +16,14 @@ The base mod routes race 12 through Blood Elf displays 15476/15475 and models
 male/female display references of race 12, and uses `Character/HighElf/...` paths.
 Race 10 and its model/animation files are never overridden.
 
-Native textures remain at their existing Blood Elf paths. Sharing unchanged
-textures preserves the recipient's appearances without copying selector tables.
-The extra copies required companion skins and external animation files under the
-new model basenames while preserving their bytes. Existing High Elf helmets,
-geoset rules, racial mount conventions and death skeletons remain supplied by
-the base mod.
+Original Blood Elf assets remain at their native paths. Independent High Elf files carry the retargeted pose and default eye changes. Companion skinning files stay unchanged; glow adjustments affect only the High Elf eye-opacity channels, including their owned external animations.
 
 ## Scope
 
-The only patched client/server tables are ChrRaces, CreatureDisplayInfo and
-CreatureModelData. Only new display/model records and the two race-12 display
-fields change. Other rows remain byte-identical; existing strings/offsets remain
+Pose routing changes ChrRaces, CreatureDisplayInfo and CreatureModelData. The default eye package also updates CharSections and adds isolated face textures; `--keep-base-appearance` omits those appearance changes. Within those routing tables, only new display/model records and the two race-12 display fields change. Other routing rows remain byte-identical; existing strings/offsets remain
 stable. The SQL clones original model reach/radius/gender metadata for new displays.
 
-CharSections, hair/facial-hair/barber data, class access, start positions, starting
-outfits, skills, racial spells, languages and character databases are unchanged.
-No race-wide palette restriction, eye intensity adjustment, new racial, class,
-starting zone, Playerbots rotation or classless rule is included.
+Hair/facial-hair/barber data, class access, start positions, starting outfits, skills, racial spells, languages and character databases are unchanged. The default eye package provides both NPC eye sets and 40% blue glow. It changes no gameplay rules.
 
 ## Other modifications
 

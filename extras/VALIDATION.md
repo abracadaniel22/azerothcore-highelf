@@ -67,3 +67,9 @@ The final local matrix completed all 70 distinct checks: shared 22, SD idle 7, H
 The SD/HD idle source folders are now `high-elf-neutral-idle-pose-sd` and `high-elf-neutral-idle-pose-hd`. NPC routing is selected with `--include-npcs` in either installer and stored under shared tooling rather than a separate extra. Player-only remains the default. The combined bundle comparison verifies unchanged models/textures and original display rows, 164 NPC aliases, matching output archives and exact file rollback for both profiles. NPC SQL tests additionally verify that a failed install or rollback restores the entire player/NPC transaction. The previous runtime scope and live-installation limits remain unchanged; no live client or realm was upgraded by this restructuring.
 
 Set `HIGH_ELF_COMBINED_IDLE_CASES` to a JSON array of local cases with `profile` (`SD`/`HD`), `bundle`, `plain` (player-only comparison bundle), `client_data` and `server_dbc` to repeat the combined file checks. NPC SQL tests are now part of the shared suite and retain the existing MySQL opt-in variables.
+
+## Full idle appearance defaults
+
+Both idle command-line entrypoints now default to both NPC eye sets with 40% blue glow. `--keep-base-appearance` restores the original face choices and glow. NPC posing remains optional, but the recommended commands include `--include-npcs`. The separate pale-eye installers serve users retaining the original idle.
+
+Fresh full SD and HD bundles passed accepted-eye comparison (800 SD / 600 HD textures), twenty-face checks for each gender and natural skin tone, matched client/server appearance tables, compact file install/verify and exact rollback with NPC support included. The HD model files remain byte-identical to the accepted models; SD's appearance pass preserves the preceding pose/camera/bone records. World SQL remains the same tested combined player/NPC migration. No live installation was changed for this release preparation.

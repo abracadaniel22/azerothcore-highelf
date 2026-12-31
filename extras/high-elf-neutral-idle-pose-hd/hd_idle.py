@@ -26,6 +26,7 @@ from female_arms import settle_female_arms, correct_female_right_arm
 from neutral_lib.hd_appearance.appearance import blue_faces, glow
 from neutral_lib.hd_appearance import npc_eyes
 from neutral_lib.npc_idle import validate_tables, include_in_bundle
+from neutral_lib.idle_appearance import add_options,resolve
 
 
 def load(args):
@@ -237,10 +238,7 @@ def main(argv=None):
             command.add_argument('--female-id', type=int, default=40075)
             command.add_argument('--include-npcs',action='store_true',help='Also route the 149 reviewed NPC templates to the neutral idle models')
             command.add_argument('--npc-alias-start',type=int,default=60000)
-            command.add_argument('--blue-eyes', action='store_true')
-            command.add_argument('--npc-eye-sets', action='store_true',
-                                 help='Add twenty NPC-style male/female faces on the ten natural skins; includes blue-eye filtering')
-            command.add_argument('--eye-glow-factor', type=float, default=1.)
+            add_options(command)
             if name == 'build':
                 command.add_argument('--output', type=Path, required=True)
         else:
@@ -253,6 +251,7 @@ def main(argv=None):
     command.add_argument('--confirm-stopped', action='store_true', required=True)
     args = parser.parse_args(argv)
     try:
+        if args.action in ('check','build'):resolve(args)
         if args.action == 'check':
             result = load(args)
             result = dict(compatible=True, profile='HD', routing=result['routing'],

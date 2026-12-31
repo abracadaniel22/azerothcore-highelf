@@ -87,7 +87,7 @@ def prepare(client_data, server_dbc, locale, male_id=40076, female_id=40075):
     return manifest, payloads, server_tables, server
 
 
-def build_bundle(client_data, server_dbc, locale, output, male_id=40076, female_id=40075, include_npcs=False, npc_alias_start=60000):
+def build_bundle(client_data, server_dbc, locale, output, male_id=40076, female_id=40075, include_npcs=False, npc_alias_start=60000, blue_eyes=False, npc_eye_sets=False, eye_glow_factor=1.):
     output = Path(output).resolve()
     if output.exists():
         raise ValueError('Build output must not already exist')
@@ -115,6 +115,10 @@ def build_bundle(client_data, server_dbc, locale, output, male_id=40076, female_
         with (staging / name).open('w', encoding='utf8', newline='\n') as handle:
             handle.write(text)
     manifest['manual_sql'] = {name: digest((staging / name).read_bytes()) for name in ('install.sql', 'rollback.sql')}
+    manifest['options']=dict(blue_eyes=bool(blue_eyes or npc_eye_sets),npc_eye_sets=npc_eye_sets,eye_glow_factor=eye_glow_factor)
+    if blue_eyes or npc_eye_sets or eye_glow_factor<1:
+        from neutral_lib.sd_idle_appearance import include_in_bundle
+        include_in_bundle(staging,manifest,client_data,server_dbc,blue_eyes,npc_eye_sets,eye_glow_factor)
     if include_npcs:
         from neutral_lib.npc_idle import include_in_bundle
         include_in_bundle(staging,manifest,male_id,female_id,npc_alias_start)

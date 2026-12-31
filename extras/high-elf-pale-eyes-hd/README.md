@@ -1,6 +1,6 @@
 # High Elf pale eyes (from NPCs) — HD
 
-Adds the softer blue/violet eyes used by High Elf NPCs to player face choices, with optional glow reduction. Works with the base animations or the [neutral idle pose](../high-elf-neutral-idle-pose-hd/README.md).
+Adds the softer blue/violet eyes used by High Elf NPCs to player face choices, with optional glow reduction. Use this when keeping the base animations. The [neutral idle pose package](../high-elf-neutral-idle-pose-hd/README.md) already includes these eyes and 40% glow.
 
 ![HD High Elf faces](../docs/images/hd-player-faces.jpg)
 
@@ -27,18 +27,18 @@ The two sets repeat the same facial features; only the eyes differ. Existing bod
 - Python 3.8+ and the sibling `shared-tools/` folder.
 - Matching client/server `CharSections.dbc` and access to the actual client `Data` and server `dbc` folders.
 
-If idle uses custom display IDs, pass the same `--male-id` and `--female-id`. Install idle first if wanted, then this extra. Do not also enable the same eye options through the HD idle installer. To add idle later, roll back this extra first.
+Do not stack this over the default idle package: the eye changes are already included. To switch from eyes-only to the full idle package, roll back this extra first.
 
 ## Build
 
-Run from this folder with your own paths. This example adds both eye sets and keeps the current glow:
+Run from this folder with your own paths. This example adds both eye sets and 40% glow:
 
 ```text
-python -B hd_appearance.py check --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --npc-eye-sets
-python -B hd_appearance.py build --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --npc-eye-sets --output "D:/Work/high-elf-pale-eyes-hd"
+python -B hd_appearance.py check --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --npc-eye-sets --eye-glow-factor 0.4
+python -B hd_appearance.py build --client-data "C:/Games/WoW/Data" --server-dbc "D:/Realm/data/dbc" --npc-eye-sets --output "D:/Work/high-elf-pale-eyes-hd" --eye-glow-factor 0.4
 ```
 
-Add `--eye-glow-factor 0.4` to both commands for reduced glow. Check/build do not change installed files; use a new output directory.
+Omit `--eye-glow-factor` to keep the current glow. Check/build do not change installed files; use a new output directory.
 
 Default locale is enUS and the merged global archive is `patch-z.mpq`. Use `--locale` or `--base-patch` for another supported layout. After SD idle, use the generated global archive's basename with `--base-patch`.
 

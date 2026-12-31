@@ -1,6 +1,6 @@
 # High Elf visual extras
 
-Give High Elves a distinct silhouette with Night Elf standing animations, inspired by their Night Elf-based Vanilla models. Add pale NPC-style eyes separately if wanted.
+Give High Elves a distinct silhouette with Night Elf standing animations, inspired by their Night Elf-based Vanilla models. The idle package includes pale NPC-style eyes and 40% blue glow. An eye-only package is available for users keeping the original idle.
 
 Install the [base High Elf race](../README.md#installation) first, then choose the extras matching your client's **SD or supported HD models**. These installers use your existing assets; they do not supply an HD model pack.
 
@@ -17,10 +17,12 @@ Install the [base High Elf race](../README.md#installation) first, then choose t
 
 ## Choose your setup
 
-- **Idle only:** install the matching neutral-idle extra. Eye choices and glow stay unchanged.
-- **Players and NPCs:** add `--include-npcs` to the idle check/build commands. This includes the [149 reviewed High Elf NPC templates](shared-tools/npc-idle/README.md), retaining outfits, voices and behavior.
+- **Full idle package:** install the matching idle extra for the pose, both NPC eye sets and 40% blue glow.
+- **Players and NPCs:** the recommended idle commands include `--include-npcs` for the [149 reviewed NPC templates](shared-tools/npc-idle/README.md). Remove it for players only.
 - **Pale eyes only:** install the matching pale-eye extra; it keeps your current animations.
-- **Both:** install idle first, then pale eyes. Choose SD or HD for each, not both versions.
+- **Pose with original eyes:** add `--keep-base-appearance` to the idle check/build commands.
+
+Choose SD or HD to match your client. The default idle package needs no separate eye installation.
 
 Keep [shared-tools/](shared-tools/README.md) beside your selected folders. Requirements are WoW 3.3.5a build 12340, Python 3.8+ and the supported model profiles. No classless module is required. Blood Elves and racial gameplay remain unchanged.
 
@@ -28,9 +30,9 @@ Keep [shared-tools/](shared-tools/README.md) beside your selected folders. Requi
 
 Each module README has the commands. Build into a new directory, then close clients and stop worldserver before installing. Idle requires its generated world SQL; pale eyes requires SQL only when the bundle includes it. Verify before restarting, and give every connecting client compatible generated data.
 
-Keep a separate receipt for each extra. Roll back in reverse order: pale eyes, then idle. To change options or add idle after a pale-eye installation, roll back to the preceding baseline and rebuild.
+Keep the installation receipt. To change options, roll back to the preceding baseline and rebuild. If replacing an eye-only installation with the full idle package, roll back the eye-only package first.
 
-SD idle creates global and locale archives; HD idle normally merges `patch-z.mpq`. When adding pale eyes after SD idle, select its generated global archive with `--base-patch`.
+SD idle creates global and locale archives; HD idle normally merges `patch-z.mpq`. The eye-only installer uses `--base-patch` to select a different supported global archive if needed.
 
 [SQL](shared-tools/docs/SERVER-SQL.md) · [Recovery](shared-tools/docs/ROLLBACK.md) · [Older NPC installations](shared-tools/npc-idle/README.md#upgrading-older-installations) · [Compatibility and checks](VALIDATION.md)
 

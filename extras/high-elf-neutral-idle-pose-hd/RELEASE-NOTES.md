@@ -10,7 +10,7 @@ Optional standing animations for male and female High Elves, installed after the
 - Wider, grounded female stance and adjusted unit-frame portrait framing.
 - Female shoulder/arm anatomical-plane calibration and chest-relative forward collarbone rotation, with animated reach preserved. Four-variant structural, hair, stance and portrait checks passed; the installed refinement awaits the author's in-game visual review.
 - Final female anatomical-right-arm correction from the accepted B pose, retaining the existing shoulders and opposite arm. The preceding six-degree whole-arm relaxation remains the baseline for the left arm.
-- Optional blue-eye face filtering and optional blue glow opacity adjustment; both are disabled by default.
+- Both NPC eye sets and 40% blue glow are included by default. `--keep-base-appearance` retains the original faces and glow.
 - Optional `--npc-eye-sets`: twenty faces per gender on the ten natural skin tones, with both male NPC teal and female NPC violet iris/sclera choices. This includes blue-eye filtering; glow opacity remains a separate option. Textures are generated locally from fingerprinted HD inputs.
 
 Horde Blood Elf models remain unchanged. High Elf anatomy, attachment bindings, non-standing animation sequences, classes, starting zones, racials, and gameplay are preserved. The installer preserves the existing skin palette; the author's separate ten-skin configuration is not imposed on other installations.
